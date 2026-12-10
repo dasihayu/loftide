@@ -6,40 +6,42 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+        'Courier New', monospace;
 
-    /* Brand Teal Palette */
-    --color-primary-50: #f0fdfa;
-    --color-primary-100: #ccfbf1;
-    --color-primary-200: #99f6e4;
-    --color-primary-300: #5eead4;
-    --color-primary-400: #2dd4bf;
-    --color-primary-500: #14b8a6;
-    --color-primary-600: #0d9488;
-    --color-primary-700: #0f766e;
-    --color-primary-800: #115e59;
-    --color-primary-900: #134e4a;
-    --color-primary-950: #042f2e;
+    /* Brand Marine Palette (derived from Loftide logo #113a4c) */
+    --color-primary-50: #f0f6f9;
+    --color-primary-100: #dceaf0;
+    --color-primary-200: #bad5e1;
+    --color-primary-300: #8cb8cb;
+    --color-primary-400: #5594af;
+    --color-primary-500: #2e7391;
+    --color-primary-600: #1e5771;
+    --color-primary-700: #16475d;
+    --color-primary-800: #113a4c;
+    --color-primary-900: #0d2e3d;
+    --color-primary-950: #081e28;
 
     /* Semantic Primary Tokens */
-    --color-primary: var(--color-primary-600);
-    --color-primary-hover: var(--color-primary-700);
+    --color-primary: var(--color-primary-800);
+    --color-primary-hover: var(--color-primary-900);
     --color-primary-soft: var(--color-primary-50);
     --color-primary-foreground: #ffffff;
 
     /* Light Theme Surfaces, Text & Borders */
     --color-surface: #ffffff;
-    --color-surface-subtle: #f4fafa;
-    --color-surface-muted: #e6f4f3;
-    --color-ink: #0f2928;
-    --color-ink-muted: #52706e;
-    --color-line: #d5e6e5;
-    --color-line-strong: #b4d4d2;
+    --color-surface-subtle: #f4f7f9;
+    --color-surface-muted: #e7eff3;
+    --color-ink: #0b2531;
+    --color-ink-muted: #506975;
+    --color-line: #d4e1e8;
+    --color-line-strong: #b4cad6;
 
     /* Feedback Colors */
     --color-danger: #dc2626;
     --color-danger-soft: #fef2f2;
-    --color-success: #0d9488;
-    --color-success-soft: #f0fdfa;
+    --color-success: #0f766e;
+    --color-success-soft: #f0f6f9;
 }
 
 @layer base {

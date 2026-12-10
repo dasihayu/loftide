@@ -9,6 +9,9 @@
 
         <title>{{ $title }}</title>
 
+        <link rel="icon" type="image/jpeg" href="{{ asset('images/loftide.jpeg') }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/loftide.jpeg') }}">
+
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
