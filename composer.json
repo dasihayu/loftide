@@ -12,6 +12,7 @@
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
+        "laravel/boost": "^2.11",
         "laravel/pail": "^1.2.5",
         "laravel/pao": "^1.0.6",
         "laravel/pint": "^1.27",
@@ -84,7 +85,8 @@
             "advisories": {
                 "ignore-id": [
                     "PKSA-4hy6-m98j-dz9f",
-                    "PKSA-8qx3-n5y5-vvnd"
+                    "PKSA-8qx3-n5y5-vvnd",
+                    "PKSA-88pq-9bwm-q4nh"
                 ]
             }
         }

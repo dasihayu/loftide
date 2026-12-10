@@ -6,4 +6,44 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Brand Teal Palette */
+    --color-primary-50: #f0fdfa;
+    --color-primary-100: #ccfbf1;
+    --color-primary-200: #99f6e4;
+    --color-primary-300: #5eead4;
+    --color-primary-400: #2dd4bf;
+    --color-primary-500: #14b8a6;
+    --color-primary-600: #0d9488;
+    --color-primary-700: #0f766e;
+    --color-primary-800: #115e59;
+    --color-primary-900: #134e4a;
+    --color-primary-950: #042f2e;
+
+    /* Semantic Primary Tokens */
+    --color-primary: var(--color-primary-600);
+    --color-primary-hover: var(--color-primary-700);
+    --color-primary-soft: var(--color-primary-50);
+    --color-primary-foreground: #ffffff;
+
+    /* Light Theme Surfaces, Text & Borders */
+    --color-surface: #ffffff;
+    --color-surface-subtle: #f4fafa;
+    --color-surface-muted: #e6f4f3;
+    --color-ink: #0f2928;
+    --color-ink-muted: #52706e;
+    --color-line: #d5e6e5;
+    --color-line-strong: #b4d4d2;
+
+    /* Feedback Colors */
+    --color-danger: #dc2626;
+    --color-danger-soft: #fef2f2;
+    --color-success: #0d9488;
+    --color-success-soft: #f0fdfa;
+}
+
+@layer base {
+    html {
+        color-scheme: light;
+    }
 }
