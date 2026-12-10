@@ -126,13 +126,13 @@
                     <label for="description" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
                         Case Study Narrative
                     </label>
-                    <textarea
+                    <x-dashboard.rich-editor
                         id="description"
                         name="description"
-                        rows="8"
-                        placeholder="Detail the problem statement, architecture decisions, delivery milestones, and results..."
-                        class="mt-1.5 block w-full resize-y rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm leading-relaxed text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
-                    >{{ old('description', $project->description) }}</textarea>
+                        :value="old('description', $project->description)"
+                        placeholder="Detail the problem statement, architecture decisions, delivery milestones, and measurable outcomes..."
+                        minHeight="min-h-[260px]"
+                    />
                     @error('description')
                         <p class="mt-1.5 text-xs text-danger">{{ $message }}</p>
                     @enderror

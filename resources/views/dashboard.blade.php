@@ -124,16 +124,15 @@
             <span>Add Project</span>
         </a>
 
-        <button
-            type="button"
-            data-template-notice="Blog post editor module will be connected next."
-            class="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/30"
+        <a
+            href="{{ route('posts.create') }}"
+            class="inline-flex items-center gap-2 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/30"
         >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
             </svg>
             <span>New Blog Post</span>
-        </button>
+        </a>
     </x-slot:actions>
 
     {{-- Subtle Non-Intrusive Template Feedback Banner (Hidden until triggered) --}}

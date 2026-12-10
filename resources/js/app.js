@@ -467,6 +467,529 @@ function initCoverPreview() {
     });
 }
 
+function escapeHtml(text) {
+    return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function normalizeInitialEditorHtml(raw) {
+    const trimmed = (raw ?? '').trim();
+    if (trimmed === '') {
+        return '';
+    }
+
+    if (/<[a-z][\s\S]*>/i.test(trimmed)) {
+        return trimmed;
+    }
+
+    return trimmed
+        .split(/\n{2,}/)
+        .map((paragraph) => `<p>${escapeHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
+        .join('');
+}
+
+function initRichEditors() {
+    document.querySelectorAll('[data-rich-editor]').forEach((root) => {
+        const surface = root.querySelector('[data-rich-surface]');
+        const source = root.querySelector('[data-rich-source]');
+        const input = root.querySelector('[data-rich-input]');
+        const stats = root.querySelector('[data-rich-stats]');
+        const sourceToggle = root.querySelector('[data-rich-source-toggle]');
+        const linkToggle = root.querySelector('[data-rich-link-toggle]');
+        const linkBar = root.querySelector('[data-rich-link-bar]');
+        const linkInput = root.querySelector('[data-rich-link-input]');
+        const linkApply = root.querySelector('[data-rich-link-apply]');
+        const linkRemove = root.querySelector('[data-rich-link-remove]');
+        const linkCancel = root.querySelector('[data-rich-link-cancel]');
+        const cmdButtons = root.querySelectorAll('[data-rich-cmd]');
+
+        if (!surface || !source || !input) {
+            return;
+        }
+
+        let isSourceMode = false;
+        let savedRange = null;
+
+        const initialHtml = normalizeInitialEditorHtml(input.value);
+        surface.innerHTML = initialHtml;
+        source.value = initialHtml;
+        input.value = initialHtml;
+
+        const updateStats = () => {
+            if (!stats) {
+                return;
+            }
+
+            const plainText = (isSourceMode ? source.value.replace(/<[^>]+>/g, ' ') : surface.textContent) ?? '';
+            const words = plainText.trim().split(/\s+/).filter(Boolean).length;
+            const minutes = Math.max(1, Math.ceil(words / 200));
+            stats.textContent = `${words.toLocaleString()} words · ${minutes} min read`;
+        };
+
+        const syncFromSurface = () => {
+            const cleaned = surface.innerHTML === '<br>' || surface.innerHTML === '<p><br></p>' ? '' : surface.innerHTML;
+            if (cleaned === '') {
+                surface.innerHTML = '';
+            }
+            input.value = cleaned;
+            source.value = cleaned;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            updateStats();
+        };
+
+        const syncFromSource = () => {
+            input.value = source.value;
+            surface.innerHTML = source.value;
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            updateStats();
+        };
+
+        const updateToolbarState = () => {
+            if (isSourceMode) {
+                return;
+            }
+
+            const selection = window.getSelection();
+            const isInside = selection && selection.anchorNode && surface.contains(selection.anchorNode);
+
+            let activeBlock = 'p';
+            if (isInside) {
+                let node = selection.anchorNode;
+                while (node && node !== surface) {
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        const tag = node.nodeName.toLowerCase();
+                        if (['p', 'h2', 'h3', 'blockquote', 'pre'].includes(tag)) {
+                            activeBlock = tag;
+                            break;
+                        }
+                    }
+                    node = node.parentNode;
+                }
+            }
+
+            cmdButtons.forEach((button) => {
+                const cmd = button.getAttribute('data-rich-cmd');
+                const val = button.getAttribute('data-rich-val');
+                let active = false;
+
+                if (isInside) {
+                    if (cmd === 'formatBlock' && val) {
+                        active = activeBlock === val.toLowerCase();
+                    } else if (cmd === 'codeBlock') {
+                        active = activeBlock === 'pre';
+                    } else if (['bold', 'italic', 'underline', 'insertUnorderedList', 'insertOrderedList'].includes(cmd)) {
+                        try {
+                            active = document.queryCommandState(cmd);
+                        } catch {
+                            active = false;
+                        }
+                    }
+                }
+
+                button.setAttribute('data-active', active ? 'true' : 'false');
+            });
+        };
+
+        const saveSelection = () => {
+            const selection = window.getSelection();
+            if (selection && selection.rangeCount > 0 && surface.contains(selection.anchorNode)) {
+                savedRange = selection.getRangeAt(0).cloneRange();
+            }
+        };
+
+        const restoreSelection = () => {
+            if (!savedRange) {
+                surface.focus();
+                return;
+            }
+            surface.focus();
+            const selection = window.getSelection();
+            selection?.removeAllRanges();
+            selection?.addRange(savedRange);
+        };
+
+        const wrapInlineCode = () => {
+            const selection = window.getSelection();
+            if (!selection || selection.rangeCount === 0 || !surface.contains(selection.anchorNode)) {
+                return;
+            }
+            const selectedText = selection.toString();
+            const safeText = escapeHtml(selectedText || 'code');
+            document.execCommand('insertHTML', false, `<code>${safeText}</code>`);
+        };
+
+        const insertCodeBlock = () => {
+            const selection = window.getSelection();
+            const selectedText = selection && surface.contains(selection.anchorNode) ? selection.toString() : '';
+            const safeText = escapeHtml(selectedText || '// code block');
+            document.execCommand('insertHTML', false, `<pre><code>${safeText}</code></pre><p><br></p>`);
+        };
+
+        cmdButtons.forEach((button) => {
+            button.addEventListener('mousedown', (event) => {
+                event.preventDefault();
+            });
+
+            button.addEventListener('click', () => {
+                if (isSourceMode) {
+                    return;
+                }
+
+                surface.focus();
+                try {
+                    document.execCommand('defaultParagraphSeparator', false, 'p');
+                } catch {
+                    // Ignore unsupported command in older engines.
+                }
+
+                const cmd = button.getAttribute('data-rich-cmd');
+                const val = button.getAttribute('data-rich-val');
+
+                if (cmd === 'inlineCode') {
+                    wrapInlineCode();
+                } else if (cmd === 'codeBlock') {
+                    insertCodeBlock();
+                } else if (cmd === 'formatBlock' && val) {
+                    document.execCommand('formatBlock', false, `<${val}>`);
+                } else if (cmd) {
+                    document.execCommand(cmd, false, val ?? undefined);
+                }
+
+                syncFromSurface();
+                updateToolbarState();
+            });
+        });
+
+        const closeLinkBar = () => {
+            linkBar?.classList.add('hidden');
+            linkBar?.classList.remove('flex');
+            linkToggle?.setAttribute('data-active', 'false');
+        };
+
+        linkToggle?.addEventListener('mousedown', (event) => {
+            event.preventDefault();
+            saveSelection();
+        });
+
+        linkToggle?.addEventListener('click', () => {
+            if (isSourceMode || !linkBar || !linkInput) {
+                return;
+            }
+
+            const isHidden = linkBar.classList.contains('hidden');
+            if (!isHidden) {
+                closeLinkBar();
+                return;
+            }
+
+            let existingHref = '';
+            if (savedRange) {
+                let node = savedRange.commonAncestorContainer;
+                while (node && node !== surface) {
+                    if (node.nodeType === Node.ELEMENT_NODE && node.nodeName.toLowerCase() === 'a') {
+                        existingHref = node.getAttribute('href') ?? '';
+                        break;
+                    }
+                    node = node.parentNode;
+                }
+            }
+
+            linkInput.value = existingHref;
+            linkBar.classList.remove('hidden');
+            linkBar.classList.add('flex');
+            linkToggle.setAttribute('data-active', 'true');
+            linkInput.focus();
+            linkInput.select();
+        });
+
+        const applyLink = () => {
+            const rawUrl = linkInput?.value.trim() ?? '';
+            if (rawUrl === '') {
+                closeLinkBar();
+                return;
+            }
+
+            const url = /^(https?:\/\/|mailto:|\/|#)/i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+            restoreSelection();
+            const selection = window.getSelection();
+
+            if (selection && selection.toString().trim() === '') {
+                document.execCommand(
+                    'insertHTML',
+                    false,
+                    `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)}</a>`
+                );
+            } else {
+                document.execCommand('createLink', false, url);
+                surface.querySelectorAll('a').forEach((anchor) => {
+                    if (anchor.getAttribute('href') === url) {
+                        anchor.setAttribute('target', '_blank');
+                        anchor.setAttribute('rel', 'noopener noreferrer');
+                    }
+                });
+            }
+
+            closeLinkBar();
+            syncFromSurface();
+            updateToolbarState();
+        };
+
+        linkApply?.addEventListener('click', applyLink);
+        linkInput?.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                applyLink();
+            } else if (event.key === 'Escape') {
+                event.preventDefault();
+                closeLinkBar();
+                restoreSelection();
+            }
+        });
+
+        linkRemove?.addEventListener('click', () => {
+            restoreSelection();
+            document.execCommand('unlink', false);
+            closeLinkBar();
+            syncFromSurface();
+            updateToolbarState();
+        });
+
+        linkCancel?.addEventListener('click', () => {
+            closeLinkBar();
+            restoreSelection();
+        });
+
+        sourceToggle?.addEventListener('click', () => {
+            isSourceMode = !isSourceMode;
+            sourceToggle.setAttribute('aria-pressed', isSourceMode ? 'true' : 'false');
+            sourceToggle.classList.toggle('bg-primary', isSourceMode);
+            sourceToggle.classList.toggle('border-primary', isSourceMode);
+            sourceToggle.classList.toggle('text-primary-foreground', isSourceMode);
+            sourceToggle.classList.toggle('bg-surface', !isSourceMode);
+            sourceToggle.classList.toggle('text-ink-muted', !isSourceMode);
+
+            if (isSourceMode) {
+                closeLinkBar();
+                source.value = input.value;
+                surface.classList.add('hidden');
+                source.classList.remove('hidden');
+                source.focus();
+            } else {
+                syncFromSource();
+                source.classList.add('hidden');
+                surface.classList.remove('hidden');
+                surface.focus();
+            }
+
+            cmdButtons.forEach((btn) => {
+                btn.disabled = isSourceMode;
+                btn.classList.toggle('opacity-40', isSourceMode);
+            });
+            if (linkToggle) {
+                linkToggle.disabled = isSourceMode;
+                linkToggle.classList.toggle('opacity-40', isSourceMode);
+            }
+            updateStats();
+        });
+
+        surface.addEventListener('paste', (event) => {
+            event.preventDefault();
+            const plain = event.clipboardData?.getData('text/plain') ?? '';
+            if (plain === '') {
+                return;
+            }
+
+            const html = plain
+                .split(/\r?\n{2,}/)
+                .map((block) => `<p>${escapeHtml(block).replace(/\r?\n/g, '<br>')}</p>`)
+                .join('');
+
+            document.execCommand('insertHTML', false, html);
+            syncFromSurface();
+        });
+
+        surface.addEventListener('input', () => {
+            syncFromSurface();
+            updateToolbarState();
+        });
+        surface.addEventListener('keyup', updateToolbarState);
+        surface.addEventListener('mouseup', updateToolbarState);
+        source.addEventListener('input', syncFromSource);
+
+        root.closest('form')?.addEventListener('submit', () => {
+            if (isSourceMode) {
+                syncFromSource();
+            } else {
+                syncFromSurface();
+            }
+        });
+
+        updateStats();
+    });
+}
+
+function initCharCounters() {
+    document.querySelectorAll('[data-char-input]').forEach((input) => {
+        const key = input.getAttribute('data-char-input');
+        const max = input.getAttribute('data-char-max');
+        const counter = document.querySelector(`[data-char-count="${key}"]`);
+
+        if (!counter || !max) {
+            return;
+        }
+
+        const update = () => {
+            counter.textContent = `${input.value.length} / ${max}`;
+        };
+
+        input.addEventListener('input', update);
+        update();
+    });
+}
+
+function serializeFormState(form) {
+    const entries = [];
+    const fields = form.querySelectorAll('input[name], textarea[name], select[name]');
+
+    fields.forEach((field) => {
+        if (field.disabled || field.name === '_token' || field.name === '_method') {
+            return;
+        }
+
+        if (field.type === 'checkbox' || field.type === 'radio') {
+            entries.push(`${field.name}:${field.checked ? '1' : '0'}`);
+        } else if (field.type === 'file') {
+            const files = Array.from(field.files ?? [])
+                .map((file) => `${file.name}:${file.size}`)
+                .join(',');
+            entries.push(`${field.name}:${files}`);
+        } else {
+            entries.push(`${field.name}:${field.value}`);
+        }
+    });
+
+    return entries.join('|');
+}
+
+function initUnsavedFormGuard() {
+    const form = document.querySelector('form[data-unsaved-guard]');
+    if (!form) {
+        return;
+    }
+
+    const modal = document.querySelector('[data-unsaved-modal]');
+    const backdrop = document.querySelector('[data-unsaved-backdrop]');
+    const stayBtn = document.querySelector('[data-unsaved-stay]');
+    const leaveBtn = document.querySelector('[data-unsaved-leave]');
+    const badge = document.querySelector('[data-unsaved-badge]');
+
+    const initialSnapshot = serializeFormState(form);
+    let isDirty = false;
+    let isSubmitting = false;
+    let pendingHref = null;
+
+    const updateDirtyState = () => {
+        if (isSubmitting) {
+            return;
+        }
+
+        isDirty = serializeFormState(form) !== initialSnapshot;
+        if (badge) {
+            badge.classList.toggle('hidden', !isDirty);
+            badge.classList.toggle('inline-flex', isDirty);
+        }
+    };
+
+    const closeModal = () => {
+        pendingHref = null;
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+    };
+
+    const openModal = (href) => {
+        pendingHref = href;
+        if (!modal) {
+            if (window.confirm('Perubahan yang belum disimpan akan hilang. Tinggalkan halaman ini?')) {
+                isSubmitting = true;
+                window.location.href = href;
+            }
+            return;
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        stayBtn?.focus();
+    };
+
+    form.addEventListener('input', updateDirtyState);
+    form.addEventListener('change', updateDirtyState);
+
+    form.addEventListener('submit', () => {
+        isSubmitting = true;
+        isDirty = false;
+    });
+
+    window.addEventListener('beforeunload', (event) => {
+        if (!isDirty || isSubmitting) {
+            return;
+        }
+
+        event.preventDefault();
+        event.returnValue = '';
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!isDirty || isSubmitting) {
+            return;
+        }
+
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+            return;
+        }
+
+        const anchor = event.target instanceof Element ? event.target.closest('a[href]') : null;
+        if (!anchor) {
+            return;
+        }
+
+        const href = anchor.getAttribute('href') ?? '';
+        if (
+            href === '' ||
+            href.startsWith('#') ||
+            href.startsWith('javascript:') ||
+            anchor.hasAttribute('download') ||
+            anchor.getAttribute('target') === '_blank'
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+        openModal(anchor.href);
+    });
+
+    stayBtn?.addEventListener('click', closeModal);
+    backdrop?.addEventListener('click', closeModal);
+
+    leaveBtn?.addEventListener('click', () => {
+        const destination = pendingHref;
+        isSubmitting = true;
+        isDirty = false;
+        closeModal();
+        if (destination) {
+            window.location.href = destination;
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+            closeModal();
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
     const notice = initNoticeBanner();
@@ -475,4 +998,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initEmailComposer(notice);
     initSlugSync();
     initCoverPreview();
+    initRichEditors();
+    initCharCounters();
+    initUnsavedFormGuard();
 });

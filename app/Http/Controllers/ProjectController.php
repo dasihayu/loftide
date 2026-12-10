@@ -6,6 +6,7 @@ use App\Enums\ProjectStatus;
 use App\Http\Requests\Projects\StoreProjectRequest;
 use App\Http\Requests\Projects\UpdateProjectRequest;
 use App\Models\Project;
+use App\Support\HtmlSanitizer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -80,6 +81,7 @@ class ProjectController extends Controller
             $data['cover_image'] = $request->file('cover_image')->store('projects', 'public');
         }
 
+        $data['description'] = HtmlSanitizer::clean($data['description'] ?? null);
         $data['published_at'] = $status === ProjectStatus::Published ? now() : null;
 
         $project = Project::query()->create($data);
@@ -118,6 +120,8 @@ class ProjectController extends Controller
             Storage::disk('public')->delete($project->cover_image);
             $data['cover_image'] = null;
         }
+
+        $data['description'] = HtmlSanitizer::clean($data['description'] ?? null);
 
         if ($status === ProjectStatus::Published && $project->published_at === null) {
             $data['published_at'] = now();

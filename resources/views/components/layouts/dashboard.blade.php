@@ -43,11 +43,11 @@
                 [
                     'key' => 'blog',
                     'label' => 'Blog Posts',
-                    'href' => '#content-ledger',
-                    'badge' => '12',
+                    'href' => route('posts.index'),
+                    'badge' => str_pad((string) \App\Models\Post::query()->count(), 2, '0', STR_PAD_LEFT),
                     'badgeTone' => 'muted',
                     'icon' => 'document',
-                    'ready' => false,
+                    'ready' => true,
                 ],
                 [
                     'key' => 'projects',
@@ -362,6 +362,56 @@
 
                 {{ $slot }}
             </main>
+        </div>
+    </div>
+
+    {{-- Reusable Unsaved Changes Confirmation Modal --}}
+    <div
+        data-unsaved-modal
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="unsaved-modal-title"
+    >
+        <div
+            data-unsaved-backdrop
+            class="fixed inset-0 bg-primary-950/40 backdrop-blur-[1px]"
+            aria-hidden="true"
+        ></div>
+
+        <div class="relative z-10 w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-lg">
+            <div class="flex items-start gap-3.5">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-danger/20 bg-danger-soft text-danger">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                    </svg>
+                </span>
+                <div>
+                    <h2 id="unsaved-modal-title" class="text-base font-semibold tracking-tight text-ink">
+                        Unsaved changes
+                    </h2>
+                    <p class="mt-1 text-sm leading-relaxed text-ink-muted">
+                        Perubahan yang belum disimpan akan hilang jika kamu meninggalkan halaman ini.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-end gap-2.5 border-t border-line pt-4">
+                <button
+                    type="button"
+                    data-unsaved-stay
+                    class="cursor-pointer rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-primary/20"
+                >
+                    Tetap di Halaman
+                </button>
+                <button
+                    type="button"
+                    data-unsaved-leave
+                    class="cursor-pointer rounded-lg bg-danger px-4 py-2 text-sm font-medium text-white transition hover:bg-danger/90 focus:outline-none focus:ring-2 focus:ring-danger/30"
+                >
+                    Tinggalkan Halaman
+                </button>
+            </div>
         </div>
     </div>
 </x-layouts.app>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +24,13 @@ Route::middleware('auth')->group(function () {
         ->names('projects');
     Route::patch('dashboard/projects/{project}/toggle-featured', [ProjectController::class, 'toggleFeatured'])
         ->name('projects.toggle-featured');
+
+    Route::resource('dashboard/blog', PostController::class)
+        ->parameters(['blog' => 'post'])
+        ->except(['show'])
+        ->names('posts');
+    Route::patch('dashboard/blog/{post}/publish', [PostController::class, 'publish'])
+        ->name('posts.publish');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
