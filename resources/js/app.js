@@ -412,10 +412,67 @@ function initEmailComposer(notice) {
     });
 }
 
+function initSlugSync() {
+    const source = document.querySelector('[data-slug-source]');
+    const target = document.querySelector('[data-slug-target]');
+
+    if (!source || !target) {
+        return;
+    }
+
+    let isLocked = target.getAttribute('data-slug-locked') === 'true' || target.value.trim() !== '';
+
+    target.addEventListener('input', () => {
+        isLocked = target.value.trim() !== '';
+    });
+
+    source.addEventListener('input', () => {
+        if (isLocked) {
+            return;
+        }
+
+        target.value = source.value
+            .toLowerCase()
+            .trim()
+            .replace(/[^a-z0-9\s-]/g, '')
+            .replace(/\s+/g, '-')
+            .replace(/-+/g, '-');
+    });
+}
+
+function initCoverPreview() {
+    const input = document.querySelector('[data-cover-input]');
+    const preview = document.querySelector('[data-cover-preview]');
+    const placeholder = document.querySelector('[data-cover-placeholder]');
+
+    if (!input || !preview) {
+        return;
+    }
+
+    input.addEventListener('change', () => {
+        const file = input.files?.[0];
+        if (!file) {
+            return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+            if (typeof event.target?.result === 'string') {
+                preview.src = event.target.result;
+                preview.classList.remove('hidden');
+                placeholder?.classList.add('hidden');
+            }
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
     const notice = initNoticeBanner();
     initTrafficChart();
     initLedgerFilters();
     initEmailComposer(notice);
+    initSlugSync();
+    initCoverPreview();
 });

@@ -113,17 +113,16 @@
     active="dashboard"
 >
     <x-slot:actions>
-        <button
-            type="button"
-            data-template-notice="Project editor module will be connected next."
-            class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:border-line-strong hover:bg-surface-muted/70"
+        <a
+            href="{{ route('projects.create') }}"
+            class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:border-line-strong hover:bg-surface-muted/70"
         >
             <svg class="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="m3 12 9 4.5 9-4.5" />
             </svg>
             <span>Add Project</span>
-        </button>
+        </a>
 
         <button
             type="button"
