@@ -5,6 +5,7 @@ use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\PublicSiteController;
+use App\Http\Controllers\SiteSettingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicSiteController::class, 'home'])->name('home');
@@ -44,6 +45,9 @@ Route::middleware('auth')->group(function () {
         Route::patch('/{inquiry}/status', [InquiryController::class, 'updateStatus'])->name('status');
         Route::delete('/{inquiry}', [InquiryController::class, 'destroy'])->name('destroy');
     });
+
+    Route::get('dashboard/settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('dashboard/settings', [SiteSettingController::class, 'update'])->name('settings.update');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });

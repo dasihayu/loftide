@@ -9,8 +9,8 @@
 
         <title>{{ $title }}</title>
 
-        <link rel="icon" type="image/jpeg" href="{{ asset('images/loftide.jpeg') }}">
-        <link rel="apple-touch-icon" href="{{ asset('images/loftide.jpeg') }}">
+        <link rel="icon" type="{{ $siteSettings->faviconMimeType() }}" href="{{ $siteSettings->faviconUrl() }}">
+        <link rel="apple-touch-icon" href="{{ $siteSettings->faviconUrl() }}">
 
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])

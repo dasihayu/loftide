@@ -1,15 +1,16 @@
 @props([
-    'title' => 'Loftide — Software & Creative Studio',
-    'metaDescription' => 'Loftide is a Software & Creative Studio specializing in Websites, UI/UX, Apps, and Visual Design. Turning ideas into digital experiences.',
+    'title' => null,
+    'metaDescription' => null,
     'ogImage' => null,
     'ogType' => 'website',
 ])
 
 @php
-    $waNumber = preg_replace('/\D+/', '', (string) config('loftide.whatsapp_number', '6281234567890'));
-    $waText = rawurlencode((string) config('loftide.whatsapp_message', 'Hi Loftide team, I would like to discuss a project.'));
-    $whatsappUrl = "https://wa.me/{$waNumber}?text={$waText}";
-    $socials = array_filter((array) config('loftide.socials', []));
+    $resolvedTitle = $title ?: $siteSettings->meta_title;
+    $resolvedDescription = $metaDescription ?: ($siteSettings->meta_description ?: $siteSettings->hero_description);
+    $resolvedOgImage = $ogImage ?: $siteSettings->ogImageUrl();
+    $whatsappUrl = $siteSettings->whatsappUrl();
+    $socials = $siteSettings->socialLinks();
 @endphp
 
 <!DOCTYPE html>
@@ -19,20 +20,23 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ $title }}</title>
-        <meta name="description" content="{{ $metaDescription }}">
-
-        <meta property="og:title" content="{{ $title }}">
-        <meta property="og:description" content="{{ $metaDescription }}">
-        <meta property="og:type" content="{{ $ogType }}">
-        @if ($ogImage)
-            <meta property="og:image" content="{{ $ogImage }}">
-        @else
-            <meta property="og:image" content="{{ asset('images/loftide.jpeg') }}">
+        <title>{{ $resolvedTitle }}</title>
+        @if ($resolvedDescription)
+            <meta name="description" content="{{ $resolvedDescription }}">
+        @endif
+        @if ($siteSettings->meta_keywords)
+            <meta name="keywords" content="{{ $siteSettings->meta_keywords }}">
         @endif
 
-        <link rel="icon" type="image/jpeg" href="{{ asset('images/loftide.jpeg') }}">
-        <link rel="apple-touch-icon" href="{{ asset('images/loftide.jpeg') }}">
+        <meta property="og:title" content="{{ $resolvedTitle }}">
+        @if ($resolvedDescription)
+            <meta property="og:description" content="{{ $resolvedDescription }}">
+        @endif
+        <meta property="og:type" content="{{ $ogType }}">
+        <meta property="og:image" content="{{ $resolvedOgImage }}">
+
+        <link rel="icon" type="{{ $siteSettings->faviconMimeType() }}" href="{{ $siteSettings->faviconUrl() }}">
+        <link rel="apple-touch-icon" href="{{ $siteSettings->faviconUrl() }}">
 
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -44,17 +48,17 @@
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 focus:outline-none sm:gap-3">
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-surface sm:h-9 sm:w-9">
                         <img
-                            src="{{ asset('images/loftide.jpeg') }}"
-                            alt="Loftide logo"
+                            src="{{ $siteSettings->logoUrl() }}"
+                            alt="{{ $siteSettings->site_name }} logo"
                             class="h-full w-full scale-125 object-contain"
                         >
                     </span>
                     <span class="flex flex-col">
                         <span class="text-[15px] font-semibold leading-tight tracking-tight text-ink">
-                            Loftide
+                            {{ $siteSettings->site_name }}
                         </span>
                         <span class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-muted">
-                            Software &amp; Creative
+                            {{ $siteSettings->site_subtitle }}
                         </span>
                     </span>
                 </a>
@@ -85,7 +89,7 @@
                         href="{{ route('home') }}#contact"
                         class="btn-sweep btn-sweep-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
                     >
-                        <span>Start a Project</span>
+                        <span>{{ $siteSettings->hero_primary_cta_label }}</span>
                         <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                     </a>
                 </div>
@@ -127,7 +131,7 @@
                     </a>
                     <div class="pt-2.5">
                         <a href="{{ route('home') }}#contact" class="block w-full rounded-xl bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground transition hover:bg-primary-hover">
-                            Start a Project &rarr;
+                            {{ $siteSettings->hero_primary_cta_label }} &rarr;
                         </a>
                     </div>
                 </nav>
@@ -159,84 +163,77 @@
                         <div class="flex items-center gap-3">
                             <span class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5">
                                 <img
-                                    src="{{ asset('images/loftide.jpeg') }}"
-                                    alt="Loftide"
+                                    src="{{ $siteSettings->logoUrl() }}"
+                                    alt="{{ $siteSettings->site_name }}"
                                     class="h-full w-full scale-125 object-contain"
                                 >
                             </span>
                             <div>
-                                <p class="text-base font-semibold tracking-tight text-white">Loftide</p>
+                                <p class="text-base font-semibold tracking-tight text-white">{{ $siteSettings->site_name }}</p>
                                 <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-primary-300">
-                                    {{ config('loftide.tagline') }}
+                                    {{ $siteSettings->tagline }}
                                 </p>
                             </div>
                         </div>
                         <p class="mt-4 max-w-sm text-sm leading-relaxed text-primary-200/85">
-                            {{ config('loftide.motto') }}
-                            <span class="mt-1.5 block font-mono text-xs text-primary-300">{{ config('loftide.services') }}</span>
+                            {{ $siteSettings->footer_description ?: $siteSettings->hero_headline }}
+                            <span class="mt-1.5 block font-mono text-xs text-primary-300">{{ $siteSettings->services_line }}</span>
                         </p>
 
                         @if ($socials !== [])
                             <div class="mt-5 flex flex-wrap items-center gap-2" aria-label="Social media links">
-                                @if (! empty($socials['instagram']))
+                                @foreach ($socials as $platform => $url)
                                     <a
-                                        href="{{ $socials['instagram'] }}"
+                                        href="{{ $url }}"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        aria-label="Loftide on Instagram"
+                                        aria-label="{{ $siteSettings->site_name }} on {{ ucfirst($platform) }}"
+                                        title="{{ ucfirst($platform) }}"
                                         class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-primary-100 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
                                     >
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                            <rect x="3" y="3" width="18" height="18" rx="5" />
-                                            <circle cx="12" cy="12" r="4" />
-                                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                                        </svg>
+                                        @switch($platform)
+                                            @case('instagram')
+                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                                                    <circle cx="12" cy="12" r="4" />
+                                                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                                                </svg>
+                                                @break
+                                            @case('dribbble')
+                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <circle cx="12" cy="12" r="9" />
+                                                    <path stroke-linecap="round" d="M8.56 3.69c4.37 5.5 6 9.4 7.03 16.57M19.12 7.56c-3.5 3.24-8.1 4.69-16.06 4.74M20.9 13.84c-5.4-1.15-10.35.42-14.25 5.42" />
+                                                </svg>
+                                                @break
+                                            @case('behance')
+                                                <span class="font-mono text-[11px] font-bold">Bē</span>
+                                                @break
+                                            @case('linkedin')
+                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 11v5M8 8v.01M12 16v-5m0 2a2 2 0 0 1 4 0v3" />
+                                                </svg>
+                                                @break
+                                            @case('github')
+                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.59 17.52 2 12 2Z" />
+                                                </svg>
+                                                @break
+                                            @case('x')
+                                                <span class="font-mono text-xs font-bold">X</span>
+                                                @break
+                                            @case('youtube')
+                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <rect x="3" y="6" width="18" height="12" rx="3" />
+                                                    <path fill="currentColor" stroke="none" d="m10 9.5 5 2.5-5 2.5v-5Z" />
+                                                </svg>
+                                                @break
+                                            @case('tiktok')
+                                                <span class="font-mono text-[10px] font-bold">TT</span>
+                                                @break
+                                        @endswitch
                                     </a>
-                                @endif
-
-                                @if (! empty($socials['dribbble']))
-                                    <a
-                                        href="{{ $socials['dribbble'] }}"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Loftide on Dribbble"
-                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-primary-100 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
-                                    >
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                            <circle cx="12" cy="12" r="9" />
-                                            <path stroke-linecap="round" d="M8.56 3.69c4.37 5.5 6 9.4 7.03 16.57M19.12 7.56c-3.5 3.24-8.1 4.69-16.06 4.74M20.9 13.84c-5.4-1.15-10.35.42-14.25 5.42" />
-                                        </svg>
-                                    </a>
-                                @endif
-
-                                @if (! empty($socials['linkedin']))
-                                    <a
-                                        href="{{ $socials['linkedin'] }}"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Loftide on LinkedIn"
-                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-primary-100 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
-                                    >
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                            <rect x="3" y="3" width="18" height="18" rx="3" />
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 11v5M8 8v.01M12 16v-5m0 2a2 2 0 0 1 4 0v3" />
-                                        </svg>
-                                    </a>
-                                @endif
-
-                                @if (! empty($socials['github']))
-                                    <a
-                                        href="{{ $socials['github'] }}"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="Loftide on GitHub"
-                                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-primary-100 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
-                                    >
-                                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.59 17.52 2 12 2Z" />
-                                        </svg>
-                                    </a>
-                                @endif
+                                @endforeach
                             </div>
                         @endif
                     </div>
@@ -249,7 +246,7 @@
                             <li><a href="{{ route('home') }}#capabilities" class="transition hover:text-white">Capabilities</a></li>
                             <li><a href="{{ route('public.projects.index') }}" class="transition hover:text-white">Selected Work</a></li>
                             <li><a href="{{ route('public.blog.index') }}" class="transition hover:text-white">Engineering Blog</a></li>
-                            <li><a href="{{ route('home') }}#contact" class="transition hover:text-white">Start a Project</a></li>
+                            <li><a href="{{ route('home') }}#contact" class="transition hover:text-white">{{ $siteSettings->hero_primary_cta_label }}</a></li>
                         </ul>
                     </div>
 
@@ -264,46 +261,52 @@
                                     <circle cx="12" cy="10" r="2.5" />
                                 </svg>
                                 <div>
-                                    <p class="font-medium text-white">{{ config('loftide.location') }}</p>
-                                    <p class="font-mono text-xs text-primary-300/85">{{ config('loftide.location_detail') }}</p>
+                                    <p class="font-medium text-white">{{ $siteSettings->location }}</p>
+                                    @if ($siteSettings->location_detail)
+                                        <p class="font-mono text-xs text-primary-300/85">{{ $siteSettings->location_detail }}</p>
+                                    @endif
                                 </div>
                             </div>
 
                             <p class="font-mono text-sm text-white">
-                                <a href="mailto:{{ config('loftide.email') }}" class="hover:underline">{{ config('loftide.email') }}</a>
+                                <a href="mailto:{{ $siteSettings->contact_email }}" class="hover:underline">{{ $siteSettings->contact_email }}</a>
                             </p>
 
-                            <p class="font-mono text-xs text-primary-200">
-                                <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-primary-200 transition hover:text-white hover:underline">
-                                    <span>Chat via WhatsApp</span>
-                                    <span aria-hidden="true">&nearr;</span>
-                                </a>
-                            </p>
+                            @if ($whatsappUrl)
+                                <p class="font-mono text-xs text-primary-200">
+                                    <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-primary-200 transition hover:text-white hover:underline">
+                                        <span>Chat via WhatsApp</span>
+                                        <span aria-hidden="true">&nearr;</span>
+                                    </a>
+                                </p>
+                            @endif
                         </div>
                     </div>
                 </div>
 
                 <div class="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/10 pt-6 font-mono text-xs text-primary-300/80 sm:mt-12 sm:flex-row sm:items-center sm:gap-4">
-                    <p>&copy; {{ now()->year }} Loftide Studio. All rights reserved.</p>
-                    <p>{{ config('loftide.location') }}</p>
+                    <p>&copy; {{ now()->year }} {{ $siteSettings->site_name }}. All rights reserved.</p>
+                    <p>{{ $siteSettings->location }}</p>
                 </div>
             </div>
         </footer>
 
         {{-- Floating WhatsApp CTA (Clean Circle on Mobile, Pill on Desktop) --}}
-        <a
-            href="{{ $whatsappUrl }}"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat with Loftide on WhatsApp"
-            class="group fixed right-4 bottom-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-primary text-sm font-medium text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/40 sm:right-5 sm:bottom-5 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-3"
-        >
-            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#25D366] text-white sm:h-6 sm:w-6">
-                <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.46-8.42ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.9 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
-                </svg>
-            </span>
-            <span class="hidden sm:inline">WhatsApp Us</span>
-        </a>
+        @if ($whatsappUrl)
+            <a
+                href="{{ $whatsappUrl }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with {{ $siteSettings->site_name }} on WhatsApp"
+                class="group fixed right-4 bottom-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-primary text-sm font-medium text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/40 sm:right-5 sm:bottom-5 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-3"
+            >
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#25D366] text-white sm:h-6 sm:w-6">
+                    <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.46-8.42ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.9 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+                    </svg>
+                </span>
+                <span class="hidden sm:inline">WhatsApp Us</span>
+            </a>
+        @endif
     </body>
 </html>

@@ -1,35 +1,12 @@
 @php
-    $capabilities = [
-        [
-            'num' => '01',
-            'title' => 'Websites & Web Platforms',
-            'description' => 'Fast marketing websites, custom CMS builds, multi-tenant SaaS platforms, and fault-tolerant APIs engineered for real-world scale.',
-            'tags' => ['Laravel', 'Next.js', 'PostgreSQL', 'REST APIs'],
-        ],
-        [
-            'num' => '02',
-            'title' => 'UI/UX & Design Systems',
-            'description' => 'Product discovery, user journeys, interactive prototypes, and tokenized design systems crafted for clarity, speed, and conversion.',
-            'tags' => ['Figma', 'UX Research', 'Prototyping', 'Design Systems'],
-        ],
-        [
-            'num' => '03',
-            'title' => 'Web & Mobile Apps',
-            'description' => 'End-to-end application engineering for iOS, Android, operational dashboards, and internal portals built for daily reliability.',
-            'tags' => ['Flutter', 'React Native', 'TypeScript', 'Realtime'],
-        ],
-        [
-            'num' => '04',
-            'title' => 'Visual Design & Brand Identity',
-            'description' => 'Cohesive visual direction, brand guidelines, digital collateral, and product art direction that make your digital presence unmistakable.',
-            'tags' => ['Brand Systems', 'Art Direction', 'Visual Identity'],
-        ],
-    ];
+    $capabilities = $siteSettings->resolvedCapabilities();
+    $contactSocials = $siteSettings->socialLinks();
+    $whatsappUrl = $siteSettings->whatsappUrl();
 @endphp
 
 <x-layouts.public
-    title="Loftide — Software & Creative Studio"
-    metaDescription="Loftide is a Software & Creative Studio specializing in Websites, UI/UX, Apps, and Visual Design. Turning ideas into digital experiences."
+    :title="$siteSettings->meta_title"
+    :metaDescription="$siteSettings->meta_description"
 >
     {{-- Hero Section with Staggered Entrance & Animated Ocean Horizon --}}
     <section class="relative overflow-hidden bg-surface pt-10 sm:pt-20">
@@ -47,29 +24,31 @@
                     class="hero-stagger inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-surface-subtle px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-primary-800 sm:px-3.5 sm:text-[11px] sm:tracking-[0.12em]"
                 >
                     <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-success"></span>
-                    <span class="truncate">{{ config('loftide.tagline') }} &middot; {{ config('loftide.location') }}</span>
+                    <span class="truncate">{{ $siteSettings->tagline }} &middot; {{ $siteSettings->location }}</span>
                 </div>
 
                 <h1
                     style="--hero-i: 1;"
                     class="hero-stagger mt-5 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:mt-6 sm:text-5xl sm:leading-[1.06] lg:text-[58px]"
                 >
-                    {{ config('loftide.motto') }}
+                    {{ $siteSettings->hero_headline }}
                 </h1>
 
                 <p
                     style="--hero-i: 2;"
                     class="hero-stagger mt-3.5 font-mono text-xs font-medium tracking-wide text-primary-700 sm:text-sm"
                 >
-                    {{ config('loftide.services') }}
+                    {{ $siteSettings->services_line }}
                 </p>
 
-                <p
-                    style="--hero-i: 3;"
-                    class="hero-stagger mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:mt-5 sm:text-lg"
-                >
-                    Loftide blends product engineering and creative craft — building resilient websites, intuitive UI/UX, scalable apps, and cohesive visual design made to ride every tide of growth.
-                </p>
+                @if ($siteSettings->hero_description)
+                    <p
+                        style="--hero-i: 3;"
+                        class="hero-stagger mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:mt-5 sm:text-lg"
+                    >
+                        {{ $siteSettings->hero_description }}
+                    </p>
+                @endif
 
                 <div
                     style="--hero-i: 4;"
@@ -79,14 +58,14 @@
                         href="#contact"
                         class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 sm:w-auto"
                     >
-                        <span>Start a Project</span>
+                        <span>{{ $siteSettings->hero_primary_cta_label }}</span>
                         <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                     </a>
                     <a
                         href="#work"
                         class="btn-sweep btn-sweep-outline inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium sm:w-auto"
                     >
-                        <span>Explore Selected Work</span>
+                        <span>{{ $siteSettings->hero_secondary_cta_label }}</span>
                         <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                     </a>
                 </div>
@@ -129,12 +108,14 @@
                         Capabilities
                     </p>
                     <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                        Engineering rigor meets creative craft.
+                        {{ $siteSettings->capabilities_heading }}
                     </h2>
                 </div>
-                <p class="max-w-md text-sm leading-relaxed text-primary-100/85">
-                    One multidisciplinary studio from concept and visual identity through UI/UX design and production code — zero lost-in-translation handoffs.
-                </p>
+                @if ($siteSettings->capabilities_description)
+                    <p class="max-w-md text-sm leading-relaxed text-primary-100/85">
+                        {{ $siteSettings->capabilities_description }}
+                    </p>
+                @endif
             </div>
 
             {{-- Full-Row Color Inversion Interactive List --}}
@@ -356,11 +337,13 @@
                             Start a Project
                         </p>
                         <h2 class="mt-3 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
-                            Tell us what you are building next.
+                            {{ $siteSettings->contact_heading }}
                         </h2>
-                        <p class="mt-3 text-sm leading-relaxed text-primary-100/85">
-                            Share your goals, rough timeline, or creative vision. Your note goes straight to our design &amp; engineering leads — never a generic sales queue.
-                        </p>
+                        @if ($siteSettings->contact_description)
+                            <p class="mt-3 text-sm leading-relaxed text-primary-100/85">
+                                {{ $siteSettings->contact_description }}
+                            </p>
+                        @endif
 
                         <ol class="mt-8 space-y-4 border-t border-white/15 pt-6 text-sm">
                             <li class="flex items-start gap-3">
@@ -385,27 +368,26 @@
                                 <circle cx="12" cy="10" r="2.5" />
                             </svg>
                             <div>
-                                <p class="font-medium text-white">{{ config('loftide.location') }}</p>
-                                <p class="font-mono text-[11px] text-primary-300/90">{{ config('loftide.location_detail') }}</p>
+                                <p class="font-medium text-white">{{ $siteSettings->location }}</p>
+                                @if ($siteSettings->location_detail)
+                                    <p class="font-mono text-[11px] text-primary-300/90">{{ $siteSettings->location_detail }}</p>
+                                @endif
                             </div>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 font-mono">
-                            <a href="mailto:{{ config('loftide.email') }}" class="text-white underline underline-offset-2">{{ config('loftide.email') }}</a>
-                            <span class="text-white/30">&middot;</span>
-                            @php
-                                $waNum = preg_replace('/\D+/', '', (string) config('loftide.whatsapp_number', '6281234567890'));
-                                $waMsg = rawurlencode((string) config('loftide.whatsapp_message', 'Hi Loftide team, I would like to discuss a project.'));
-                                $contactSocials = array_filter((array) config('loftide.socials', []));
-                            @endphp
-                            <a
-                                href="https://wa.me/{{ $waNum }}?text={{ $waMsg }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="text-white underline underline-offset-2"
-                            >
-                                WhatsApp &nearr;
-                            </a>
+                            <a href="mailto:{{ $siteSettings->contact_email }}" class="text-white underline underline-offset-2">{{ $siteSettings->contact_email }}</a>
+                            @if ($whatsappUrl)
+                                <span class="text-white/30">&middot;</span>
+                                <a
+                                    href="{{ $whatsappUrl }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="text-white underline underline-offset-2"
+                                >
+                                    WhatsApp &nearr;
+                                </a>
+                            @endif
                         </div>
 
                         @if ($contactSocials !== [])

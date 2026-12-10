@@ -4,8 +4,8 @@
             <div class="mb-6">
                 <div class="mb-4 inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface">
                     <img
-                        src="{{ asset('images/loftide.jpeg') }}"
-                        alt="Loftide logo"
+                        src="{{ $siteSettings->logoUrl() }}"
+                        alt="{{ $siteSettings->site_name }} logo"
                         class="h-full w-full scale-125 object-contain"
                     >
                 </div>

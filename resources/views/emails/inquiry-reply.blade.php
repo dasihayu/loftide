@@ -20,12 +20,16 @@
                         <tr>
                             <td bgcolor="#113a4c" style="background-color:#113a4c;padding:18px 28px;">
                                 <table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+                                    @php
+                                        $emailSettings = $siteSettings ?? \App\Models\SiteSetting::current();
+                                        $emailLogoPath = $emailSettings->logoFilesystemPath();
+                                    @endphp
                                     <tr>
-                                        @if (isset($message) && file_exists(public_path('images/loftide.jpeg')))
+                                        @if (isset($message) && file_exists($emailLogoPath))
                                             <td width="38" height="38" align="center" valign="middle" bgcolor="#ffffff" style="background-color:#ffffff;padding:2px;">
                                                 <img
-                                                    src="{{ $message->embed(public_path('images/loftide.jpeg')) }}"
-                                                    alt="Loftide"
+                                                    src="{{ $message->embed($emailLogoPath) }}"
+                                                    alt="{{ $emailSettings->site_name }}"
                                                     width="34"
                                                     height="34"
                                                     border="0"
@@ -35,9 +39,9 @@
                                             <td width="12" style="font-size:0;line-height:0;">&nbsp;</td>
                                         @endif
                                         <td valign="middle" style="font-family:Arial,Helvetica,sans-serif;color:#ffffff;">
-                                            <strong style="font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;">Loftide</strong>
+                                            <strong style="font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;">{{ $emailSettings->site_name }}</strong>
                                             <br />
-                                            <span style="font-family:'Courier New',Courier,monospace;font-size:10px;line-height:14px;color:#bad5e1;">SOFTWARE &amp; CREATIVE STUDIO</span>
+                                            <span style="font-family:'Courier New',Courier,monospace;font-size:10px;line-height:14px;color:#bad5e1;">{{ strtoupper($emailSettings->tagline) }}</span>
                                         </td>
                                     </tr>
                                 </table>

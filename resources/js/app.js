@@ -855,7 +855,7 @@ function serializeFormState(form) {
     const fields = form.querySelectorAll('input[name], textarea[name], select[name]');
 
     fields.forEach((field) => {
-        if (field.disabled || field.name === '_token' || field.name === '_method') {
+        if (field.disabled || field.name === '_token' || field.name === '_method' || field.name === 'active_tab') {
             return;
         }
 
@@ -1090,6 +1090,115 @@ function initScrollReveals() {
     elements.forEach((el) => observer.observe(el));
 }
 
+function initSettingsWorkspace() {
+    const container = document.querySelector('[data-settings-tabs]');
+    if (!container) {
+        return;
+    }
+
+    const tabs = Array.from(container.querySelectorAll('[data-settings-tab]'));
+    const panels = Array.from(container.querySelectorAll('[data-settings-panel]'));
+    const activeTabInput = container.querySelector('[data-settings-active-tab]');
+    const validKeys = tabs.map((tab) => tab.getAttribute('data-settings-tab')).filter(Boolean);
+
+    const activate = (key, updateHash = true) => {
+        if (!validKeys.includes(key)) {
+            return;
+        }
+
+        if (activeTabInput) {
+            activeTabInput.value = key;
+        }
+
+        if (updateHash && window.history?.replaceState) {
+            window.history.replaceState(null, '', `#${key}`);
+        }
+
+        tabs.forEach((tab) => {
+            const isActive = tab.getAttribute('data-settings-tab') === key;
+            tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            tab.classList.toggle('bg-primary', isActive);
+            tab.classList.toggle('font-semibold', isActive);
+            tab.classList.toggle('text-primary-foreground', isActive);
+            tab.classList.toggle('font-medium', !isActive);
+            tab.classList.toggle('text-ink-muted', !isActive);
+        });
+
+        panels.forEach((panel) => {
+            const isMatch = panel.getAttribute('data-settings-panel') === key;
+            panel.classList.toggle('hidden', !isMatch);
+            if (panel.classList.contains('grid-cols-1')) {
+                panel.classList.toggle('grid', isMatch);
+            }
+        });
+    };
+
+    tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const key = tab.getAttribute('data-settings-tab');
+            if (key) {
+                activate(key);
+            }
+        });
+    });
+
+    // Prioritize: validation error panel -> server-restored tab -> URL hash -> first tab.
+    const errorPanel = panels.find((panel) => panel.querySelector('.text-danger'));
+    const hashKey = window.location.hash.replace('#', '');
+    const serverKey = activeTabInput?.value ?? '';
+    const initialKey =
+        errorPanel?.getAttribute('data-settings-panel') ??
+        (validKeys.includes(serverKey) && serverKey !== 'brand' ? serverKey : null) ??
+        (validKeys.includes(hashKey) ? hashKey : null) ??
+        (validKeys.includes(serverKey) ? serverKey : null) ??
+        validKeys[0];
+
+    if (initialKey) {
+        activate(initialKey, false);
+    }
+
+    // Live previews for Logo, Favicon, and OG Image uploads.
+    container.querySelectorAll('[data-media-input]').forEach((input) => {
+        const key = input.getAttribute('data-media-input');
+        const preview = container.querySelector(`[data-media-preview="${key}"]`);
+        if (!preview) {
+            return;
+        }
+
+        input.addEventListener('change', () => {
+            const file = input.files?.[0];
+            if (!file) {
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                if (typeof event.target?.result === 'string') {
+                    preview.src = event.target.result;
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+    });
+
+    // Live Google SEO snippet preview.
+    const titleInput = container.querySelector('[data-seo-preview-title-input]');
+    const descInput = container.querySelector('[data-seo-preview-desc-input]');
+    const titlePreview = container.querySelector('[data-seo-preview-title]');
+    const descPreview = container.querySelector('[data-seo-preview-desc]');
+
+    titleInput?.addEventListener('input', () => {
+        if (titlePreview) {
+            titlePreview.textContent = titleInput.value;
+        }
+    });
+
+    descInput?.addEventListener('input', () => {
+        if (descPreview) {
+            descPreview.textContent = descInput.value;
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
     const notice = initNoticeBanner();
@@ -1104,4 +1213,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initPublicNav();
     initSmartPublicHeader();
     initScrollReveals();
+    initSettingsWorkspace();
 });

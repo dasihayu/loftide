@@ -81,10 +81,10 @@
                 [
                     'key' => 'settings',
                     'label' => 'Settings',
-                    'href' => '#settings',
+                    'href' => route('settings.edit'),
                     'badge' => null,
                     'icon' => 'sliders',
-                    'ready' => false,
+                    'ready' => true,
                 ],
             ],
         ],
@@ -111,14 +111,14 @@
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 focus:outline-none">
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-surface">
                         <img
-                            src="{{ asset('images/loftide.jpeg') }}"
-                            alt="Loftide logo"
+                            src="{{ $siteSettings->logoUrl() }}"
+                            alt="{{ $siteSettings->site_name }} logo"
                             class="h-full w-full scale-125 object-contain"
                         >
                     </span>
                     <span class="flex flex-col">
                         <span class="text-[15px] font-semibold leading-tight tracking-tight text-ink">
-                            Loftide
+                            {{ $siteSettings->site_name }}
                         </span>
                         <span class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-muted">
                             Studio CMS
