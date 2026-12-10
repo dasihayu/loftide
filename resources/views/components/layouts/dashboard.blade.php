@@ -66,19 +66,11 @@
                 [
                     'key' => 'inbox',
                     'label' => 'Inbox & Leads',
-                    'href' => '#email-dispatch',
-                    'badge' => '03',
-                    'badgeTone' => 'accent',
+                    'href' => route('inquiries.index'),
+                    'badge' => str_pad((string) \App\Models\Inquiry::query()->unread()->count(), 2, '0', STR_PAD_LEFT),
+                    'badgeTone' => \App\Models\Inquiry::query()->unread()->count() > 0 ? 'accent' : 'muted',
                     'icon' => 'inbox',
-                    'ready' => false,
-                ],
-                [
-                    'key' => 'email',
-                    'label' => 'Email Dispatch',
-                    'href' => '#email-dispatch',
-                    'badge' => null,
-                    'icon' => 'mail',
-                    'ready' => false,
+                    'ready' => true,
                 ],
             ],
         ],
@@ -324,16 +316,15 @@
                         </span>
                     </div>
 
-                    <button
-                        type="button"
-                        data-open-composer
-                        class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:border-line-strong hover:bg-surface-muted/70"
+                    <a
+                        href="{{ route('inquiries.index') }}"
+                        class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:border-line-strong hover:bg-surface-muted/70"
                     >
                         <svg class="h-3.5 w-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7m-18 0 2.5 6a1.5 1.5 0 0 0 1.4.9h10.2a1.5 1.5 0 0 0 1.4-.9L21 13m-18 0h5.5l1.5 2.5h4L15.5 13H21" />
                         </svg>
-                        <span>Send Email</span>
-                    </button>
+                        <span>Inbox</span>
+                    </a>
                 </div>
             </header>
 

@@ -341,7 +341,7 @@
                     detail="Oldest inquiry from Nusantara FinTech has been waiting 18h without a reply."
                     timestamp="18h"
                     actionLabel="Open inbox"
-                    actionHref="#email-dispatch"
+                    :actionHref="route('inquiries.index')"
                 />
 
                 <x-dashboard.alert-item
