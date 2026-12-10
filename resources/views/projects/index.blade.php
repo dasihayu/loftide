@@ -96,9 +96,9 @@
         :flush="true"
     >
         <x-slot:headerActions>
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
                 {{-- Status Tabs --}}
-                <div class="inline-flex rounded-lg border border-line bg-surface-subtle p-0.5">
+                <div class="inline-flex max-w-full overflow-x-auto rounded-lg border border-line bg-surface-subtle p-0.5">
                     @foreach ($statusTabs as $tab)
                         @php
                             $isTabActive = $activeStatus === $tab['key'];
@@ -109,7 +109,7 @@
                         @endphp
                         <a
                             href="{{ route('projects.index', $tabParams) }}"
-                            class="rounded-md px-2.5 py-1 font-mono text-xs transition {{ $isTabActive ? 'bg-surface font-semibold text-primary-800 shadow-2xs ring-1 ring-line' : 'font-medium text-ink-muted hover:text-ink' }}"
+                            class="shrink-0 rounded-md px-2.5 py-1 font-mono text-xs transition {{ $isTabActive ? 'bg-surface font-semibold text-primary-800 shadow-2xs ring-1 ring-line' : 'font-medium text-ink-muted hover:text-ink' }}"
                         >
                             {{ $tab['label'] }} ({{ $tab['count'] }})
                         </a>
@@ -117,18 +117,18 @@
                 </div>
 
                 {{-- Search Form --}}
-                <form method="GET" action="{{ route('projects.index') }}" class="flex items-center gap-2">
+                <form method="GET" action="{{ route('projects.index') }}" class="flex w-full items-center gap-2 sm:w-auto">
                     @if ($activeStatus !== 'all')
                         <input type="hidden" name="status" value="{{ $activeStatus }}">
                     @endif
-                    <div class="relative">
+                    <div class="relative flex-1 sm:flex-initial">
                         <input
                             type="search"
                             name="search"
                             value="{{ $search }}"
                             placeholder="Search title, client, slug..."
                             aria-label="Search projects"
-                            class="w-56 rounded-lg border border-line bg-surface py-1.5 pr-3 pl-8 text-xs text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20 sm:w-64"
+                            class="w-full rounded-lg border border-line bg-surface py-1.5 pr-3 pl-8 text-xs text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20 sm:w-64"
                         >
                         <svg class="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <circle cx="11" cy="11" r="7" />

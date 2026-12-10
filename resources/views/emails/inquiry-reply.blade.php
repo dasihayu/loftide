@@ -37,7 +37,7 @@
                                         <td valign="middle" style="font-family:Arial,Helvetica,sans-serif;color:#ffffff;">
                                             <strong style="font-size:16px;line-height:20px;font-weight:bold;color:#ffffff;">Loftide</strong>
                                             <br />
-                                            <span style="font-family:'Courier New',Courier,monospace;font-size:10px;line-height:14px;color:#bad5e1;">SOFTWARE HOUSE</span>
+                                            <span style="font-family:'Courier New',Courier,monospace;font-size:10px;line-height:14px;color:#bad5e1;">SOFTWARE &amp; CREATIVE STUDIO</span>
                                         </td>
                                     </tr>
                                 </table>

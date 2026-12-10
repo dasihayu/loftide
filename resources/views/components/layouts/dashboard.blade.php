@@ -29,11 +29,12 @@
                 [
                     'key' => 'landing',
                     'label' => 'Landing Page',
-                    'href' => '#landing-sections',
+                    'href' => route('home'),
                     'badge' => 'LIVE',
                     'badgeTone' => 'live',
                     'icon' => 'layout',
-                    'ready' => false,
+                    'ready' => true,
+                    'external' => true,
                 ],
             ],
         ],
@@ -91,7 +92,7 @@
 @endphp
 
 <x-layouts.app :title="$title">
-    <div class="flex min-h-screen bg-surface-subtle text-ink">
+    <div class="flex min-h-dvh bg-surface-subtle text-ink">
         {{-- Mobile Sidebar Backdrop --}}
         <div
             data-sidebar-backdrop
@@ -288,12 +289,12 @@
         {{-- Main Shell --}}
         <div class="flex min-w-0 flex-1 flex-col">
             {{-- Top Utility Bar --}}
-            <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-line bg-surface/95 px-4 backdrop-blur-xs sm:px-6 lg:px-8">
-                <div class="flex items-center gap-3">
+            <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-line bg-surface/95 px-4 backdrop-blur-xs sm:px-6 lg:px-8">
+                <div class="flex min-w-0 flex-1 items-center gap-3">
                     <button
                         type="button"
                         data-sidebar-open
-                        class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink transition hover:bg-surface-muted lg:hidden"
+                        class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink transition hover:bg-surface-muted lg:hidden"
                         aria-label="Open navigation"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -301,14 +302,14 @@
                         </svg>
                     </button>
 
-                    <div class="flex items-center gap-2 text-sm">
-                        <span class="font-medium text-ink-muted">{{ $section }}</span>
-                        <span class="text-line-strong">/</span>
-                        <span class="font-semibold text-ink">{{ $heading ?? 'Dashboard' }}</span>
+                    <div class="flex min-w-0 items-center gap-2 text-sm">
+                        <span class="hidden shrink-0 font-medium text-ink-muted sm:inline">{{ $section }}</span>
+                        <span class="hidden shrink-0 text-line-strong sm:inline">/</span>
+                        <span class="truncate font-semibold text-ink">{{ $heading ?? 'Dashboard' }}</span>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2.5">
+                <div class="flex shrink-0 items-center gap-2.5">
                     <div class="hidden items-center gap-2 rounded-lg border border-line bg-surface-subtle px-3 py-1.5 sm:flex">
                         <span class="h-2 w-2 rounded-full bg-success"></span>
                         <span class="font-mono text-xs font-medium text-ink-muted">
