@@ -118,36 +118,59 @@
                 @endif
             </div>
 
-            {{-- Full-Row Color Inversion Interactive List --}}
-            <div data-reveal-group class="mt-8 space-y-3 sm:mt-10 sm:space-y-3.5">
+            {{-- Interactive Expandable Capabilities (Revealed on Hover / Tap) --}}
+            <div data-reveal-group data-capability-list class="mt-8 space-y-3 sm:mt-10 sm:space-y-3.5">
                 @foreach ($capabilities as $item)
-                    <div
+                    <button
+                        type="button"
                         data-reveal="up"
-                        class="capability-row grid grid-cols-1 gap-4 p-5 sm:p-6 lg:grid-cols-12 lg:items-center lg:gap-6"
+                        data-capability-item
+                        aria-expanded="false"
+                        class="capability-row block w-full p-5 text-left focus:outline-none focus:ring-2 focus:ring-white/40 sm:p-6"
                     >
-                        <div class="flex items-baseline gap-4 lg:col-span-4">
-                            <span class="cap-num font-mono text-sm font-semibold tabular-nums">
-                                {{ $item['num'] }}
-                            </span>
-                            <h3 class="text-lg font-semibold tracking-tight">
-                                {{ $item['title'] }}
-                            </h3>
-                        </div>
-
-                        <p class="cap-desc text-sm leading-relaxed lg:col-span-5">
-                            {{ $item['description'] }}
-                        </p>
-
-                        <div class="flex flex-wrap gap-1.5 lg:col-span-3 lg:justify-end">
-                            @foreach ($item['tags'] as $tag)
-                                <span class="cap-tag-pill rounded-md border px-2 py-0.5 font-mono text-[11px]">
-                                    {{ $tag }}
+                        <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-baseline gap-4">
+                                <span class="cap-num font-mono text-sm font-semibold tabular-nums">
+                                    {{ $item['num'] }}
                                 </span>
-                            @endforeach
+                                <h3 class="text-lg font-semibold tracking-tight sm:text-xl">
+                                    {{ $item['title'] }}
+                                </h3>
+                            </div>
+
+                            <span class="cap-plus inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-current/20" aria-hidden="true">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" d="M12 5v14M5 12h14" />
+                                </svg>
+                            </span>
                         </div>
-                    </div>
+
+                        <div class="cap-body">
+                            <div class="cap-body-inner">
+                                <div class="mt-4 grid grid-cols-1 gap-4 border-t border-line/80 pt-4 lg:grid-cols-12 lg:items-center lg:gap-6">
+                                    <p class="cap-desc text-sm leading-relaxed lg:col-span-8 lg:pl-9">
+                                        {{ $item['description'] }}
+                                    </p>
+
+                                    @if (! empty($item['tags']))
+                                        <div class="flex flex-wrap gap-1.5 lg:col-span-4 lg:justify-end">
+                                            @foreach ($item['tags'] as $tag)
+                                                <span class="cap-tag-pill rounded-md border px-2 py-0.5 font-mono text-[11px]">
+                                                    {{ $tag }}
+                                                </span>
+                                            @endforeach
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        </div>
+                    </button>
                 @endforeach
             </div>
+
+            <p class="mt-4 font-mono text-[11px] text-primary-200/75">
+                Hover or tap any capability to reveal details.
+            </p>
         </div>
 
         {{-- Smooth Layered Wave Transition Out of Deep Teal Band --}}

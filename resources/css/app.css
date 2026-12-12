@@ -400,12 +400,13 @@ html.has-reveal-ready [data-reveal].is-in {
     border-color: var(--color-primary);
 }
 
-/* Full-Row Color Inversion on Dark Marine Capabilities */
+/* Interactive Expandable Capabilities with Full-Row Inversion */
 .capability-row {
     border-radius: 1rem;
     border: 1px solid rgba(239, 243, 242, 0.16);
     background-color: rgba(32, 80, 96, 0.36);
     color: #ffffff;
+    cursor: pointer;
     transition:
         background-color var(--dur-short) var(--ease-loftide),
         border-color var(--dur-short) var(--ease-loftide),
@@ -415,46 +416,80 @@ html.has-reveal-ready [data-reveal].is-in {
 }
 
 .capability-row .cap-num,
-.capability-row .cap-tags {
+.capability-row .cap-plus {
     color: var(--color-primary-200);
-    transition: color var(--dur-micro) var(--ease-loftide);
+    transition:
+        color var(--dur-micro) var(--ease-loftide),
+        transform var(--dur-short) var(--ease-loftide);
+}
+
+.capability-row .cap-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+        grid-template-rows var(--dur-short) var(--ease-loftide),
+        opacity var(--dur-micro) var(--ease-loftide);
+}
+
+.capability-row .cap-body-inner {
+    overflow: hidden;
 }
 
 .capability-row .cap-desc {
-    color: rgba(220, 234, 240, 0.85);
-    transition: color var(--dur-micro) var(--ease-loftide);
-}
-
-.capability-row .cap-tag-pill {
-    border-color: rgba(255, 255, 255, 0.16);
-    background-color: rgba(255, 255, 255, 0.06);
-    color: var(--color-primary-100);
-    transition:
-        background-color var(--dur-micro) var(--ease-loftide),
-        border-color var(--dur-micro) var(--ease-loftide),
-        color var(--dur-micro) var(--ease-loftide);
-}
-
-.capability-row:hover {
-    background-color: #ffffff;
-    border-color: #ffffff;
-    color: var(--color-ink);
-    box-shadow: 0 14px 36px rgba(8, 30, 40, 0.28);
-    transform: translate3d(0, -2px, 0);
-}
-
-.capability-row:hover .cap-num {
-    color: var(--color-primary);
-}
-
-.capability-row:hover .cap-desc {
     color: var(--color-ink-muted);
 }
 
-.capability-row:hover .cap-tag-pill {
+.capability-row .cap-tag-pill {
     border-color: var(--color-line);
     background-color: var(--color-primary-soft);
     color: var(--color-primary-800);
+}
+
+.capability-row[aria-expanded='true'] {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: var(--color-ink);
+    box-shadow: 0 14px 36px rgba(7, 25, 35, 0.28);
+    transform: translate3d(0, -2px, 0);
+}
+
+.capability-row[aria-expanded='true'] .cap-num,
+.capability-row[aria-expanded='true'] .cap-plus {
+    color: var(--color-primary);
+}
+
+.capability-row[aria-expanded='true'] .cap-plus {
+    transform: rotate(45deg);
+}
+
+.capability-row[aria-expanded='true'] .cap-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+@media (hover: hover) {
+    .capability-row:hover {
+        background-color: #ffffff;
+        border-color: #ffffff;
+        color: var(--color-ink);
+        box-shadow: 0 14px 36px rgba(7, 25, 35, 0.28);
+        transform: translate3d(0, -2px, 0);
+    }
+
+    .capability-row:hover .cap-num,
+    .capability-row:hover .cap-plus {
+        color: var(--color-primary);
+    }
+
+    .capability-row:hover .cap-plus {
+        transform: rotate(45deg);
+    }
+
+    .capability-row:hover .cap-body {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

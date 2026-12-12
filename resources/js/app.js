@@ -1199,6 +1199,27 @@ function initSettingsWorkspace() {
     });
 }
 
+function initCapabilityAccordion() {
+    const list = document.querySelector('[data-capability-list]');
+    if (!list) {
+        return;
+    }
+
+    const items = Array.from(list.querySelectorAll('[data-capability-item]'));
+
+    items.forEach((item) => {
+        item.addEventListener('click', () => {
+            const wasExpanded = item.getAttribute('aria-expanded') === 'true';
+
+            items.forEach((other) => {
+                other.setAttribute('aria-expanded', 'false');
+            });
+
+            item.setAttribute('aria-expanded', wasExpanded ? 'false' : 'true');
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
     const notice = initNoticeBanner();
@@ -1213,5 +1234,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initPublicNav();
     initSmartPublicHeader();
     initScrollReveals();
+    initCapabilityAccordion();
     initSettingsWorkspace();
 });
