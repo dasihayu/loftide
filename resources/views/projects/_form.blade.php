@@ -24,7 +24,7 @@
                         required
                         autofocus
                         data-slug-source
-                        placeholder="e.g. KaryaPay Merchant Portal & Core API"
+                        placeholder="Contoh: Portal Merchant KaryaPay & Core API"
                         class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     >
                     @error('title')
@@ -47,7 +47,7 @@
                             value="{{ old('slug', $project->slug) }}"
                             data-slug-target
                             data-slug-locked="{{ $isEditing ? 'true' : 'false' }}"
-                            placeholder="auto-generated-from-title"
+                            placeholder="dibuat-otomatis-dari-judul"
                             class="block w-full bg-surface px-3 py-2 font-mono text-sm text-ink outline-none placeholder:text-ink-muted/60"
                         >
                     </div>
@@ -69,7 +69,7 @@
                             name="client_name"
                             type="text"
                             value="{{ old('client_name', $project->client_name) }}"
-                            placeholder="e.g. PT KaryaPay Digital"
+                            placeholder="Contoh: PT KaryaPay Digital"
                             class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                         >
                         @error('client_name')
@@ -87,7 +87,7 @@
                             type="text"
                             list="project-category-options"
                             value="{{ old('category', $project->category) }}"
-                            placeholder="e.g. FinTech, SaaS, Logistics"
+                            placeholder="Contoh: FinTech, SaaS, Logistik"
                             class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                         >
                         <datalist id="project-category-options">
@@ -114,7 +114,7 @@
                         name="summary"
                         rows="3"
                         maxlength="500"
-                        placeholder="One or two crisp sentences describing the system built and measurable impact."
+                        placeholder="Satu atau dua kalimat singkat tentang sistem yang dibangun dan dampaknya."
                         class="mt-1.5 block w-full resize-y rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm leading-relaxed text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     >{{ old('summary', $project->summary) }}</textarea>
                     @error('summary')
@@ -130,7 +130,7 @@
                         id="description"
                         name="description"
                         :value="old('description', $project->description)"
-                        placeholder="Detail the problem statement, architecture decisions, delivery milestones, and measurable outcomes..."
+                        placeholder="Jelaskan masalah, keputusan arsitektur, tahap pengerjaan, dan hasil yang terukur..."
                         minHeight="min-h-[260px]"
                     />
                     @error('description')
@@ -178,7 +178,7 @@
                             name="live_url"
                             type="url"
                             value="{{ old('live_url', $project->live_url) }}"
-                            placeholder="https://client-project.com"
+                            placeholder="https://proyek-klien.com"
                             class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 font-mono text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                         >
                         @error('live_url')
@@ -275,7 +275,7 @@
 
                 @if ($isEditing && $project->published_at)
                     <div class="rounded-lg border border-line bg-surface-subtle px-3.5 py-2.5 font-mono text-xs text-ink-muted">
-                        Published: <span class="text-ink">{{ $project->published_at->format('Y-m-d H:i') }}</span>
+                        Dipublikasikan: <span class="text-ink">{{ $project->published_at->format('Y-m-d H:i') }}</span>
                     </div>
                 @endif
             </div>
@@ -286,13 +286,13 @@
                         href="{{ route('projects.index') }}"
                         class="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
                     >
-                        Cancel
+                        Batal
                     </a>
                     <button
                         type="submit"
                         class="cursor-pointer rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/30"
                     >
-                        {{ $isEditing ? 'Update Project' : 'Create Project' }}
+                        {{ $isEditing ? 'Perbarui Proyek' : 'Buat Proyek' }}
                     </button>
                 </div>
             </x-slot:footer>
@@ -346,7 +346,7 @@
                             @checked(old('remove_cover_image'))
                             class="h-3.5 w-3.5 rounded border-danger/40 accent-danger"
                         >
-                        <span>Remove existing cover image on save</span>
+                        <span>Hapus cover image yang ada saat disimpan</span>
                     </label>
                 @endif
             </div>

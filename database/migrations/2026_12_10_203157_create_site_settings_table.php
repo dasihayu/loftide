@@ -42,7 +42,7 @@ return new class extends Migration
 
             // Location, Contact & WhatsApp
             $table->string('contact_email', 180)->default('hello@loftide.com');
-            $table->string('location', 120)->default('Bandung, Indonesia');
+            $table->string('location', 120)->default('Semarang, Indonesia');
             $table->string('location_detail', 180)->nullable();
             $table->string('whatsapp_number', 40)->nullable();
             $table->string('whatsapp_message', 255)->nullable();

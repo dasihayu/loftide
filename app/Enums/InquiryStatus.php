@@ -12,10 +12,10 @@ enum InquiryStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Unread => 'Unread',
-            self::Read => 'Read',
-            self::Replied => 'Replied',
-            self::Archived => 'Archived',
+            self::Unread => 'Belum dibaca',
+            self::Read => 'Sudah dibaca',
+            self::Replied => 'Sudah dibalas',
+            self::Archived => 'Diarsipkan',
         };
     }
 

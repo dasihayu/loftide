@@ -67,7 +67,7 @@ class ProjectManagementTest extends TestCase
         $this->actingAs($user)
             ->get(route('projects.create'))
             ->assertOk()
-            ->assertSee('New Project');
+            ->assertSee('Proyek Baru');
 
         $response = $this->actingAs($user)->post(route('projects.store'), [
             'title' => 'ArgoFleet Dispatch Console',

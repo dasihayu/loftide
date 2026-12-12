@@ -1,17 +1,17 @@
 <x-layouts.public
-    title="Engineering Blog — Loftide"
-    metaDescription="Technical articles, architecture notes, and delivery lessons from the Loftide engineering team."
+    title="Blog Engineering — Loftide"
+    metaDescription="Artikel teknis, catatan arsitektur, dan pelajaran pengiriman produk dari tim engineering Loftide."
 >
     <section class="border-b border-line bg-surface">
         <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
             <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                Engineering Blog
+                Blog Engineering
             </p>
             <h1 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Field Notes &amp; Architecture
+                Catatan Lapangan &amp; Arsitektur
             </h1>
             <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
-                Practical lessons on Laravel, distributed queues, database resilience, and shipping calm software products.
+                Pelajaran praktis seputar Laravel, antrean terdistribusi, ketahanan database, dan cara merilis produk software dengan tenang.
             </p>
 
             @if ($categories->isNotEmpty())
@@ -20,7 +20,7 @@
                         href="{{ route('public.blog.index') }}"
                         class="shrink-0 rounded-lg border px-3 py-1.5 font-mono text-xs transition {{ $selectedCategory === '' ? 'border-primary bg-primary text-primary-foreground' : 'border-line bg-surface-subtle text-ink-muted hover:text-ink' }}"
                     >
-                        All
+                        Semua
                     </a>
                     @foreach ($categories as $category)
                         <a
@@ -38,7 +38,7 @@
     <section class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         @if ($posts->isEmpty())
             <div class="rounded-2xl border border-line bg-surface p-12 text-center text-sm text-ink-muted">
-                No published articles found for this category.
+                Tidak ada artikel yang dipublikasikan untuk kategori ini.
             </div>
         @else
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -58,7 +58,7 @@
                             <div>
                                 <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
                                     <span class="text-primary-700">{{ $post->category ?: 'Engineering' }}</span>
-                                    <span class="tabular-nums">{{ $post->reading_time_minutes }} min read</span>
+                                    <span class="tabular-nums">{{ $post->reading_time_minutes }} mnt baca</span>
                                 </div>
 
                                 <h2 class="mt-3 text-base font-semibold leading-snug tracking-tight text-ink transition group-hover:text-primary">
@@ -76,13 +76,13 @@
 
                             <div class="mt-5 flex items-center justify-between border-t border-line pt-4 font-mono text-xs">
                                 <span class="tabular-nums text-ink-muted">
-                                    {{ ($post->published_at ?? $post->created_at)?->format('M d, Y') }}
+                                    {{ ($post->published_at ?? $post->created_at)?->locale('id')->translatedFormat('j F Y') }}
                                 </span>
                                 <a
                                     href="{{ route('public.blog.show', $post) }}"
                                     class="font-medium text-primary transition hover:text-primary-hover"
                                 >
-                                    Read &rarr;
+                                    Baca &rarr;
                                 </a>
                             </div>
                         </div>

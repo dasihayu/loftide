@@ -52,7 +52,7 @@
     >
         <div class="flex items-center gap-2.5">
             <span class="h-2 w-2 shrink-0 rounded-full bg-white"></span>
-            <span data-agent-queue-alert-text>New customer ticket activity detected.</span>
+            <span data-agent-queue-alert-text>Ada aktivitas tiket pelanggan baru.</span>
         </div>
         <a
             href="{{ route('dashboard.support.index', ['filter' => $activeFilter]) }}"
@@ -89,7 +89,7 @@
                         type="search"
                         name="search"
                         value="{{ $search }}"
-                        placeholder="Search code, email, phone..."
+                        placeholder="Cari kode, email, telepon..."
                         class="block w-full rounded-lg border border-line bg-surface-subtle px-3 py-1.5 text-xs text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary/20"
                     >
                 </form>
@@ -223,7 +223,7 @@
                                     title="Open customer chat view"
                                     class="rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 font-mono text-xs text-ink-muted transition hover:text-ink"
                                 >
-                                    Customer View &nearr;
+                                    Tampilan Customer &nearr;
                                 </a>
                             </div>
                         </div>
@@ -300,7 +300,7 @@
                                 rows="1"
                                 required
                                 data-chat-input
-                                placeholder="Reply to {{ $activeTicket->customerDisplayName() }}... (Enter to send)"
+                                placeholder="Balas ke {{ $activeTicket->customerDisplayName() }}... (Enter untuk kirim)"
                                 class="max-h-32 min-h-[42px] flex-1 resize-none rounded-xl border border-line bg-surface-subtle px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary/20"
                             ></textarea>
                             <button
@@ -308,7 +308,7 @@
                                 data-chat-submit
                                 class="inline-flex h-[42px] shrink-0 cursor-pointer items-center justify-center rounded-xl bg-primary px-4 text-sm font-medium text-white transition hover:bg-primary-hover disabled:opacity-50"
                             >
-                                Send Reply
+                                Kirim Balasan
                             </button>
                         </form>
                         <p data-chat-error class="mt-1.5 hidden text-xs text-danger"></p>

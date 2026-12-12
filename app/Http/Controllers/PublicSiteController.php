@@ -165,6 +165,6 @@ class PublicSiteController extends Controller
 
         return redirect()
             ->to(route('home').'#contact')
-            ->with('inquiry_sent', 'Thanks for reaching out. Our engineering team received your inquiry and will reply within one business day.');
+            ->with('inquiry_sent', 'Terima kasih sudah menghubungi kami. Tim kami sudah menerima pertanyaan Anda dan akan membalas dalam 1 hari kerja.');
     }
 }

@@ -122,7 +122,7 @@ class SupportDeskController extends Controller
 
         return redirect()
             ->route('dashboard.support.show', $ticket)
-            ->with('status', "Ticket {$ticket->ticket_code} assigned to you.");
+            ->with('status', "Tiket {$ticket->ticket_code} ditugaskan ke Anda.");
     }
 
     /**
@@ -200,7 +200,7 @@ class SupportDeskController extends Controller
 
         return redirect()
             ->route('dashboard.support.show', $ticket)
-            ->with('status', "Ticket {$ticket->ticket_code} marked as resolved. Customer prompted for rating.");
+            ->with('status', "Tiket {$ticket->ticket_code} ditandai selesai. Pelanggan diminta memberi penilaian.");
     }
 
     /**
@@ -228,7 +228,7 @@ class SupportDeskController extends Controller
 
         return redirect()
             ->route('dashboard.support.show', $ticket)
-            ->with('status', "Ticket {$ticket->ticket_code} reopened.");
+            ->with('status', "Tiket {$ticket->ticket_code} dibuka kembali.");
     }
 
     /**
@@ -243,7 +243,7 @@ class SupportDeskController extends Controller
 
         $label = $user->is_available ? 'Online & Accepting Chats' : 'Away';
 
-        return back()->with('status', "Your CS status is now {$label}.");
+        return back()->with('status', "Status CS Anda sekarang {$label}.");
     }
 
     /**

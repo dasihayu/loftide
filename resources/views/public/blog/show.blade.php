@@ -1,6 +1,6 @@
 <x-layouts.public
-    :title="($post->meta_title ?: $post->title) . ' — Loftide Blog'"
-    :metaDescription="$post->meta_description ?: ($post->excerpt ?: 'Engineering note by Loftide Software Studio.')"
+    :title="($post->meta_title ?: $post->title) . ' — Blog Loftide'"
+    :metaDescription="$post->meta_description ?: ($post->excerpt ?: 'Catatan engineering oleh Loftide Software Studio.')"
     :ogImage="$post->coverImageUrl()"
     ogType="article"
 >
@@ -9,7 +9,7 @@
             href="{{ route('public.blog.index') }}"
             class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
         >
-            &larr; All Engineering Notes
+            &larr; Semua Catatan Engineering
         </a>
 
         <header class="mt-6">
@@ -19,12 +19,12 @@
                         {{ $post->category }}
                     </span>
                 @endif
-                <span class="tabular-nums">{{ ($post->published_at ?? $post->created_at)?->format('F d, Y') }}</span>
+                <span class="tabular-nums">{{ ($post->published_at ?? $post->created_at)?->locale('id')->translatedFormat('j F Y') }}</span>
                 <span>&middot;</span>
-                <span class="tabular-nums">{{ $post->reading_time_minutes }} min read</span>
+                <span class="tabular-nums">{{ $post->reading_time_minutes }} mnt baca</span>
                 @if ($post->author)
                     <span>&middot;</span>
-                    <span>By <strong class="font-medium text-ink">{{ $post->author->name }}</strong></span>
+                    <span>Oleh <strong class="font-medium text-ink">{{ $post->author->name }}</strong></span>
                 @endif
             </div>
 
@@ -68,7 +68,7 @@
         @if ($relatedPosts->isNotEmpty())
             <section class="mt-14 border-t border-line pt-10">
                 <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                    Further Reading
+                    Bacaan Lanjutan
                 </h2>
                 <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
                     @foreach ($relatedPosts as $related)

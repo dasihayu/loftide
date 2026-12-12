@@ -1,8 +1,8 @@
 <x-layouts.dashboard
-    :title="'New Blog Post - ' . config('app.name', 'Loftide')"
+    :title="'Artikel Baru - ' . config('app.name', 'Loftide')"
     section="Blog Posts"
-    heading="New Blog Post"
-    description="Draft and publish an engineering article or studio update for loftide.com."
+    heading="Artikel Baru"
+    description="Tulis dan publikasikan artikel engineering atau kabar studio untuk loftide.com."
     active="blog"
 >
     <x-slot:actions>
@@ -17,7 +17,7 @@
             href="{{ route('posts.index') }}"
             class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
         >
-            &larr; Back to Blog Posts
+            &larr; Kembali ke Artikel Blog
         </a>
     </x-slot:actions>
 

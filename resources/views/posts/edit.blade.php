@@ -1,7 +1,7 @@
 <x-layouts.dashboard
     :title="'Edit ' . $post->title . ' - ' . config('app.name', 'Loftide')"
     section="Blog Posts"
-    heading="Edit Blog Post"
+    heading="Edit Artikel Blog"
     :description="'Updating /blog/' . $post->slug"
     active="blog"
 >
@@ -17,7 +17,7 @@
             href="{{ route('posts.index') }}"
             class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
         >
-            &larr; Back to Blog Posts
+            &larr; Kembali ke Artikel Blog
         </a>
     </x-slot:actions>
 

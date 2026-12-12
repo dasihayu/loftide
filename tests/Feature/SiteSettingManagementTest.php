@@ -26,7 +26,7 @@ class SiteSettingManagementTest extends TestCase
         $this->actingAs($user)
             ->get(route('settings.edit'))
             ->assertOk()
-            ->assertSee('Site Settings')
+            ->assertSee('Pengaturan Situs')
             ->assertSee('Brand & Media')
             ->assertSee('SEO & Metadata');
 
@@ -66,10 +66,10 @@ class SiteSettingManagementTest extends TestCase
             'whatsapp_enabled' => '1',
             'whatsapp_number' => '6289912345678',
             'whatsapp_message' => 'Hello Loftide Digital!',
-            'instagram_url' => 'https://instagram.com/loftide.digital',
+            'instagram_url' => 'https://instagram.com/loftidestudio',
             'behance_url' => 'https://behance.net/loftide',
             'dribbble_url' => '',
-            'linkedin_url' => 'https://linkedin.com/company/loftide-digital',
+            'linkedin_url' => 'https://linkedin.com/company/loftide-studio/',
             'github_url' => '',
             'x_url' => 'https://x.com/loftide',
         ]);
@@ -90,7 +90,7 @@ class SiteSettingManagementTest extends TestCase
             ->assertSee('Jakarta, Indonesia')
             ->assertSee('studio@loftide.com')
             ->assertSee('https://wa.me/6289912345678')
-            ->assertSee('https://instagram.com/loftide.digital')
+            ->assertSee('https://instagram.com/loftidestudio')
             ->assertSee('https://behance.net/loftide')
             ->assertSee('https://x.com/loftide')
             ->assertDontSee('dribbble.com');

@@ -25,7 +25,7 @@
                         required
                         autofocus
                         data-slug-source
-                        placeholder="e.g. Designing Zero-Downtime Payment Pipelines"
+                        placeholder="Contoh: Merancang Pipeline Pembayaran Tanpa Downtime"
                         class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     >
                     @error('title')
@@ -48,7 +48,7 @@
                             value="{{ old('slug', $post->slug) }}"
                             data-slug-target
                             data-slug-locked="{{ $isEditing ? 'true' : 'false' }}"
-                            placeholder="auto-generated-from-title"
+                            placeholder="dibuat-otomatis-dari-judul"
                             class="block w-full bg-surface px-3 py-2 font-mono text-sm text-ink outline-none placeholder:text-ink-muted/60"
                         >
                     </div>
@@ -71,7 +71,7 @@
                             type="text"
                             list="post-category-options"
                             value="{{ old('category', $post->category) }}"
-                            placeholder="e.g. Architecture, Engineering"
+                            placeholder="Contoh: Arsitektur, Engineering"
                             class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                         >
                         <datalist id="post-category-options">
@@ -117,7 +117,7 @@
                         name="excerpt"
                         rows="3"
                         maxlength="500"
-                        placeholder="Short summary displayed on the blog index and newsletter digest."
+                        placeholder="Ringkasan singkat yang tampil di halaman daftar blog."
                         class="mt-1.5 block w-full resize-y rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm leading-relaxed text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     >{{ old('excerpt', $post->excerpt) }}</textarea>
                     @error('excerpt')
@@ -133,7 +133,7 @@
                         id="content"
                         name="content"
                         :value="old('content', $post->content)"
-                        placeholder="Write your engineering article with headings, lists, quotes, and code blocks..."
+                        placeholder="Tulis artikel engineering dengan judul, daftar, kutipan, dan blok kode..."
                         minHeight="min-h-[340px]"
                         :showReadingStats="true"
                     />
@@ -169,7 +169,7 @@
                         data-char-input="meta_title"
                         data-char-max="160"
                         value="{{ old('meta_title', $post->meta_title) }}"
-                        placeholder="Defaults to article title if left blank"
+                        placeholder="Otomatis pakai judul artikel jika dikosongkan"
                         class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     >
                     @error('meta_title')
@@ -196,7 +196,7 @@
                         maxlength="320"
                         data-char-input="meta_description"
                         data-char-max="320"
-                        placeholder="Concise 140-160 character summary for search results and link previews."
+                        placeholder="Ringkasan 140-160 karakter untuk hasil pencarian dan pratinjau tautan."
                         class="mt-1.5 block w-full resize-y rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm leading-relaxed text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     >{{ old('meta_description', $post->meta_description) }}</textarea>
                     @error('meta_description')
@@ -277,13 +277,13 @@
                         href="{{ route('posts.index') }}"
                         class="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
                     >
-                        Cancel
+                        Batal
                     </a>
                     <button
                         type="submit"
                         class="cursor-pointer rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/30"
                     >
-                        {{ $isEditing ? 'Update Post' : 'Save Post' }}
+                        {{ $isEditing ? 'Perbarui Artikel' : 'Simpan Artikel' }}
                     </button>
                 </div>
             </x-slot:footer>
@@ -337,7 +337,7 @@
                             @checked(old('remove_cover_image'))
                             class="h-3.5 w-3.5 rounded border-danger/40 accent-danger"
                         >
-                        <span>Remove existing cover image on save</span>
+                        <span>Hapus cover image yang ada saat disimpan</span>
                     </label>
                 @endif
             </div>

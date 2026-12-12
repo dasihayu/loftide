@@ -1,7 +1,7 @@
 <x-layouts.dashboard
-    :title="'New Project - ' . config('app.name', 'Loftide')"
+    :title="'Proyek Baru - ' . config('app.name', 'Loftide')"
     section="Projects"
-    heading="New Project"
+    heading="Proyek Baru"
     description="Add a new client case study or product build to the Loftide portfolio."
     active="projects"
 >
@@ -17,7 +17,7 @@
             href="{{ route('projects.index') }}"
             class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
         >
-            &larr; Back to Projects
+            &larr; Kembali ke Proyek
         </a>
     </x-slot:actions>
 

@@ -202,7 +202,7 @@
                     data-rich-stats
                     class="font-mono text-[11px] tabular-nums text-ink-muted"
                 >
-                    0 words · 1 min read
+                    0 kata · 1 mnt baca
                 </span>
             @endif
 
@@ -234,21 +234,21 @@
             data-rich-link-apply
             class="cursor-pointer rounded-md bg-primary px-2.5 py-1 font-mono text-xs font-medium text-primary-foreground transition hover:bg-primary-hover"
         >
-            Apply
+            Terapkan
         </button>
         <button
             type="button"
             data-rich-link-remove
             class="cursor-pointer rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-xs text-danger transition hover:bg-danger-soft"
         >
-            Unlink
+            Lepas Link
         </button>
         <button
             type="button"
             data-rich-link-cancel
             class="cursor-pointer rounded-md px-2 py-1 font-mono text-xs text-ink-muted hover:text-ink"
         >
-            Cancel
+            Batal
         </button>
     </div>
 

@@ -210,7 +210,7 @@ class PublicSupportController extends Controller
 
         return redirect()
             ->route('support.show', $ticket)
-            ->with('status', 'Thank you for rating our support team!');
+            ->with('status', 'Terima kasih sudah memberi penilaian untuk tim dukungan kami!');
     }
 
     /**

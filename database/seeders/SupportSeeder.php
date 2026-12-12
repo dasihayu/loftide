@@ -44,14 +44,14 @@ class SupportSeeder extends Seeder
             return;
         }
 
-        // 1. Open Unassigned Ticket (ready to be claimed in CS Desk)
+        // 1. Tiket terbuka tanpa petugas yang siap ditangani tim layanan.
         $openTicket = SupportTicket::query()->create([
             'ticket_code' => 'LFT-OPEN01',
             'customer_name' => 'Clara Wijaya',
             'customer_email' => 'clara@meridian.example.com',
             'customer_phone' => '081234500112',
-            'subject' => 'Custom UI/UX redesign & mobile app timeline',
-            'category' => 'UI/UX & Design',
+            'subject' => 'Desain ulang UI/UX dan jadwal aplikasi mobile',
+            'category' => 'UI/UX & Desain',
             'status' => TicketStatus::Open,
             'last_message_at' => now()->subMinutes(12),
             'created_at' => now()->subMinutes(14),

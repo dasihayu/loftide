@@ -96,7 +96,7 @@ class PostController extends Controller
 
         return redirect()
             ->route('posts.index')
-            ->with('status', "Post \"{$post->title}\" created.");
+            ->with('status', "Artikel \"{$post->title}\" berhasil dibuat.");
     }
 
     /**
@@ -139,7 +139,7 @@ class PostController extends Controller
 
         return redirect()
             ->route('posts.index')
-            ->with('status', "Post \"{$post->title}\" updated.");
+            ->with('status', "Artikel \"{$post->title}\" berhasil diperbarui.");
     }
 
     /**
@@ -154,7 +154,7 @@ class PostController extends Controller
                 : now(),
         ]);
 
-        return back()->with('status', "Post \"{$post->title}\" is now published.");
+        return back()->with('status', "Artikel \"{$post->title}\" sekarang sudah dipublikasikan.");
     }
 
     /**
@@ -172,7 +172,7 @@ class PostController extends Controller
 
         return redirect()
             ->route('posts.index')
-            ->with('status', "Post \"{$title}\" deleted.");
+            ->with('status', "Artikel \"{$title}\" dihapus.");
     }
 
     /**

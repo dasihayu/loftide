@@ -1,17 +1,17 @@
 <x-layouts.public
-    title="Selected Work — Loftide"
-    metaDescription="Explore production web platforms, APIs, and product case studies engineered by Loftide."
+    title="Karya Pilihan — Loftide"
+    metaDescription="Jelajahi platform web produksi, API, dan studi kasus produk yang direkayasa oleh Loftide."
 >
     <section class="border-b border-line bg-surface">
         <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
             <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                Portfolio
+                Portofolio
             </p>
             <h1 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Selected Work
+                Karya Pilihan
             </h1>
             <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
-                Production platforms, financial pipelines, and operational systems engineered alongside ambitious product teams.
+                Platform produksi, alur keuangan, dan sistem operasional yang dibangun bersama tim produk yang ambisius.
             </p>
 
             @if ($categories->isNotEmpty())
@@ -20,7 +20,7 @@
                         href="{{ route('public.projects.index') }}"
                         class="shrink-0 rounded-lg border px-3 py-1.5 font-mono text-xs transition {{ $selectedCategory === '' ? 'border-primary bg-primary text-primary-foreground' : 'border-line bg-surface-subtle text-ink-muted hover:text-ink' }}"
                     >
-                        All
+                        Semua
                     </a>
                     @foreach ($categories as $category)
                         <a
@@ -38,7 +38,7 @@
     <section class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         @if ($projects->isEmpty())
             <div class="rounded-2xl border border-line bg-surface p-12 text-center text-sm text-ink-muted">
-                No published projects found for this category.
+                Tidak ada proyek yang dipublikasikan untuk kategori ini.
             </div>
         @else
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -58,7 +58,7 @@
                                         <path fill="none" stroke="#507080" stroke-width="1.2" d="M0,195 C100,155 180,230 280,190 C340,165 375,180 400,170" />
                                     </svg>
                                     <span class="relative font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-200">
-                                        {{ $project->category ?: 'Case Study' }}
+                                        {{ $project->category ?: 'Studi Kasus' }}
                                     </span>
                                     <span class="relative font-mono text-2xl font-bold tracking-tight text-white/90">
                                         {{ mb_strtoupper(mb_substr($project->title, 0, 2)) }}<span class="text-primary-300">.</span>
@@ -69,7 +69,7 @@
 
                         <div class="flex flex-1 flex-col p-5">
                             <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
-                                <span>{{ $project->client_name ?: 'Client Engagement' }}</span>
+                                <span>{{ $project->client_name ?: 'Kolaborasi Klien' }}</span>
                                 @if ($project->category)
                                     <span class="rounded border border-line bg-surface-subtle px-1.5 py-0.5 text-[10px] text-primary-700">
                                         {{ $project->category }}

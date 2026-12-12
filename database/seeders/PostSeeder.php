@@ -19,52 +19,52 @@ class PostSeeder extends Seeder
         $posts = [
             [
                 'author_id' => $authorId,
-                'title' => 'Designing Zero-Downtime Payment Pipelines',
+                'title' => 'Membangun Payment Pipeline Tanpa Downtime',
                 'slug' => 'designing-zero-downtime-payment-pipelines',
-                'excerpt' => 'How we structure idempotent webhook consumers, ledger locks, and graceful deployments for high-throughput FinTech clients.',
+                'excerpt' => 'Cara kami menyusun consumer webhook yang idempotent, lock ledger, dan deployment yang mulus untuk klien FinTech bervolume tinggi.',
                 'content' => <<<'HTML'
-<p>High-volume payment systems fail quietly when <strong>idempotency keys</strong> and database isolation levels are treated as afterthoughts.</p>
-<h2>Core Reliability Principles</h2>
-<p>In production FinTech workloads, Loftide structures settlement writes around three non-negotiable guarantees:</p>
+<p>Sistem pembayaran bervolume tinggi gagal tanpa terasa ketika <strong>idempotency key</strong> dan isolation level database dianggap urusan belakangan.</p>
+<h2>Prinsip Reliabilitas Utama</h2>
+<p>Di beban kerja FinTech produksi, Loftide menyusun penulisan settlement di atas tiga jaminan yang tidak bisa ditawar:</p>
 <ul>
-<li><strong>Deterministic idempotency keys</strong> verified before any balance mutation occurs.</li>
-<li><strong>Transactional outbox tables</strong> so downstream webhooks never drift from ledger commits.</li>
-<li><strong>Expand-and-contract migrations</strong> that allow mid-day releases without locking hot tables.</li>
+<li><strong>Idempotency key deterministik</strong> yang diverifikasi sebelum saldo diubah.</li>
+<li><strong>Tabel transactional outbox</strong> supaya webhook hilir tidak pernah berbeda dari commit ledger.</li>
+<li><strong>Migrasi expand-and-contract</strong> yang memungkinkan rilis di tengah hari tanpa mengunci tabel yang sibuk.</li>
 </ul>
-<blockquote><p>If a webhook consumer cannot safely replay the same payload ten times, it is not ready for production money movement.</p></blockquote>
-<h3>Idempotent Ledger Pattern</h3>
+<blockquote><p>Kalau sebuah consumer webhook tidak bisa memutar ulang payload yang sama sepuluh kali dengan aman, sistem itu belum siap menangani uang produksi.</p></blockquote>
+<h3>Pola Ledger Idempotent</h3>
 <pre><code>DB::transaction(function () use ($payload): void {
     $event = WebhookEvent::firstOrCreate(['external_id' => $payload['id']]);
     if ($event->wasRecentlyCreated) {
         LedgerEntry::recordSettlement($payload);
     }
 });</code></pre>
-<p>Combine this with five-minute automated reconciliation sweeps and dead-letter queue alerts to surface anomalies before merchants notice.</p>
+<p>Gabungkan dengan reconciliation otomatis tiap lima menit dan alert dead-letter queue untuk menangkap anomali sebelum merchant menyadarinya.</p>
 HTML,
-                'category' => 'Architecture',
+                'category' => 'Arsitektur',
                 'tags' => ['Laravel', 'PostgreSQL', 'FinTech', 'Reliability'],
                 'cover_image' => null,
-                'meta_title' => 'Zero-Downtime Payment Pipelines in Laravel | Loftide',
-                'meta_description' => 'Practical patterns for idempotent webhooks, double-entry ledgers, and zero-downtime migrations in production FinTech systems.',
+                'meta_title' => 'Payment Pipeline Tanpa Downtime di Laravel | Loftide',
+                'meta_description' => 'Pola praktis untuk webhook idempotent, double-entry ledger, dan migrasi tanpa downtime di sistem FinTech produksi.',
                 'status' => PostStatus::Published,
                 'published_at' => now()->subDays(2),
             ],
             [
                 'author_id' => $authorId,
-                'title' => 'Scalable Laravel Queues in Production',
+                'title' => 'Queue Laravel yang Scalable di Produksi',
                 'slug' => 'scalable-laravel-queues-in-production',
-                'excerpt' => 'Partitioning Horizon supervisors, isolating slow third-party webhooks, and keeping transactional emails sub-second.',
+                'excerpt' => 'Memisahkan supervisor Horizon, mengisolasi webhook pihak ketiga yang lambat, dan menjaga email transaksional tetap di bawah satu detik.',
                 'content' => <<<'HTML'
-<p>Putting every background job onto a single <code>default</code> queue is the fastest way to turn a slow CSV export into a delayed password-reset email.</p>
-<h2>Baseline Queue Topology</h2>
-<p>Across client deployments, we separate workloads by latency tolerance and failure profile:</p>
+<p>Menaruh semua background job di satu queue <code>default</code> adalah cara tercepat mengubah export CSV yang lambat menjadi email reset password yang tertunda.</p>
+<h2>Topologi Queue Dasar</h2>
+<p>Di berbagai deployment klien, kami memisahkan beban kerja berdasarkan toleransi latensi dan profil kegagalannya:</p>
 <ol>
-<li><code>mail-critical</code> — OTP, login alerts, and transactional receipts (&lt; 2s SLA).</li>
-<li><code>webhooks</code> — external payment and logistics callbacks with exponential backoff.</li>
-<li><code>reports</code> — heavy PDF/CSV exports isolated to dedicated low-priority workers.</li>
+<li><code>mail-critical</code> — OTP, alert login, dan receipt transaksional (&lt; 2 detik SLA).</li>
+<li><code>webhooks</code> — callback pembayaran dan logistik eksternal dengan exponential backoff.</li>
+<li><code>reports</code> — export PDF/CSV berat yang diisolasi ke worker prioritas rendah.</li>
 </ol>
-<blockquote><p>Always isolate third-party HTTP calls from internal domain jobs so an upstream outage never starves your core app.</p></blockquote>
-<p>Configure explicit <code>$tries</code>, <code>$backoff</code>, and <code>maxExceptions</code> on every job class rather than relying on global worker defaults.</p>
+<blockquote><p>Selalu pisahkan panggilan HTTP pihak ketiga dari job domain internal supaya gangguan di upstream tidak membuat aplikasi inti kelaparan.</p></blockquote>
+<p>Setel <code>$tries</code>, <code>$backoff</code>, dan <code>maxExceptions</code> secara eksplisit di setiap job class, jangan bergantung pada default worker global.</p>
 HTML,
                 'category' => 'Engineering',
                 'tags' => ['Laravel', 'Redis', 'Queues', 'DevOps'],
@@ -76,40 +76,40 @@ HTML,
             ],
             [
                 'author_id' => $authorId,
-                'title' => 'Why We Default to Monolithic Modular Architectures First',
+                'title' => 'Kenapa Kami Mulai dari Monolith Modular',
                 'slug' => 'why-we-default-to-monolithic-modular-architectures-first',
-                'excerpt' => 'Avoiding premature microservices overhead while preserving clean domain boundaries for growing product teams.',
+                'excerpt' => 'Menghindari beban microservices yang terlalu dini sambil menjaga batas domain tetap rapi untuk tim produk yang terus tumbuh.',
                 'content' => <<<'HTML'
-<p>Early-stage and mid-market engineering teams rarely suffer from single-node throughput limits — they suffer from <strong>coordination overhead</strong>.</p>
-<h2>Enforcing Boundaries Without Network Hops</h2>
-<p>Inside a modular Laravel monolith, we isolate each business domain using:</p>
+<p>Tim engineering tahap awal dan mid-market jarang terhambat oleh batas throughput satu node. Yang mereka rasakan justru <strong>coordination overhead</strong>.</p>
+<h2>Menjaga Batas Tanpa Loncatan Jaringan</h2>
+<p>Di dalam monolith Laravel yang modular, kami memisahkan setiap domain bisnis dengan:</p>
 <ul>
-<li>Dedicated service classes and typed DTOs for cross-module communication.</li>
-<li>Explicit database table ownership with zero cross-domain ad-hoc joins.</li>
-<li>Automated architecture tests that verify namespace boundaries on every pull request.</li>
+<li>Service class khusus dan DTO bertipe untuk komunikasi antar modul.</li>
+<li>Kepemilikan tabel database yang jelas, tanpa join lintas domain secara ad-hoc.</li>
+<li>Architecture test otomatis yang memeriksa batas namespace di setiap pull request.</li>
 </ul>
-<p>Teams ship twice as fast while retaining the freedom to extract a hot path into an independent service only when telemetry truly demands it.</p>
+<p>Tim bisa merilis dua kali lebih cepat, sambil tetap bebas memecah jalur yang panas menjadi service terpisah hanya ketika telemetry benar-benar menuntutnya.</p>
 HTML,
-                'category' => 'Architecture',
+                'category' => 'Arsitektur',
                 'tags' => ['Architecture', 'Domain Design', 'Engineering'],
                 'cover_image' => null,
-                'meta_title' => 'Modular Monoliths for Product Teams | Loftide',
-                'meta_description' => 'How Loftide structures modular monoliths to keep delivery fast without sacrificing long-term maintainability.',
+                'meta_title' => 'Monolith Modular untuk Tim Produk | Loftide',
+                'meta_description' => 'Cara Loftide menyusun monolith modular agar pengiriman tetap cepat tanpa mengorbankan kemudahan perawatan jangka panjang.',
                 'status' => PostStatus::Published,
                 'published_at' => now()->subDays(14),
             ],
             [
                 'author_id' => $authorId,
-                'title' => 'Multi-Tenant Billing Architecture Notes',
+                'title' => 'Catatan Arsitektur Billing Multi-Tenant',
                 'slug' => 'multi-tenant-billing-architecture-notes',
-                'excerpt' => 'Working draft on seat-based metering, usage rollups, and proration edge cases for B2B SaaS platforms.',
+                'excerpt' => 'Draf awal soal metering berbasis seat, rollup pemakaian, dan kasus proration untuk platform B2B SaaS.',
                 'content' => <<<'HTML'
-<p>Working engineering notes covering recurring B2B SaaS billing primitives before final review.</p>
-<h2>Draft Outline</h2>
+<p>Catatan engineering untuk membahas primitif billing B2B SaaS berulang sebelum review final.</p>
+<h2>Kerangka Draf</h2>
 <ul>
-<li>Immutable invoice line items and tax snapshot storage.</li>
-<li>Mid-cycle seat upgrades with deterministic proration math.</li>
-<li>Grace periods, dunning retries, and webhook replay protection.</li>
+<li>Invoice line item yang immutable dan penyimpanan snapshot pajak.</li>
+<li>Upgrade seat di tengah siklus dengan perhitungan proration yang deterministik.</li>
+<li>Grace period, retry dunning, dan proteksi replay webhook.</li>
 </ul>
 HTML,
                 'category' => 'Product',
@@ -122,23 +122,23 @@ HTML,
             ],
             [
                 'author_id' => $authorId,
-                'title' => 'Loftide Q4 Engineering & Delivery Retrospective',
+                'title' => 'Retrospektif Engineering & Delivery Loftide Q4',
                 'slug' => 'loftide-q4-engineering-delivery-retrospective',
-                'excerpt' => 'Key latency wins, client launches, and tooling upgrades shipped across our engineering squads this quarter.',
+                'excerpt' => 'Perbaikan latensi, peluncuran klien, dan upgrade tooling yang dikerjakan tim engineering kami sepanjang kuartal ini.',
                 'content' => <<<'HTML'
-<p>Scheduled end-of-quarter roundup highlighting client production launches and internal stack upgrades at <strong>Loftide</strong>.</p>
-<h2>Quarter Highlights</h2>
+<p>Rangkuman akhir kuartal yang dijadwalkan, menyoroti peluncuran produksi klien dan upgrade stack internal di <strong>Loftide</strong>.</p>
+<h2>Sorotan Kuartal</h2>
 <ul>
-<li><strong>KaryaPay Core API:</strong> sustained <code>120k+</code> daily transactions with zero settlement drift.</li>
-<li><strong>MedLink Platform:</strong> cut patient booking drop-off by <strong>34%</strong> post-redesign.</li>
-<li><strong>Starter Stack:</strong> standardized new engagements on Laravel 13, Tailwind CSS v4, and strict Pint/PHPUnit CI gates.</li>
+<li><strong>KaryaPay Core API:</strong> stabil di <code>120k+</code> transaksi harian tanpa selisih settlement.</li>
+<li><strong>MedLink Platform:</strong> menurunkan drop-off booking pasien sebesar <strong>34%</strong> setelah redesign.</li>
+<li><strong>Starter Stack:</strong> menstandarkan proyek baru di Laravel 13, Tailwind CSS v4, dan gate CI Pint/PHPUnit yang ketat.</li>
 </ul>
 HTML,
-                'category' => 'Company',
+                'category' => 'Perusahaan',
                 'tags' => ['Loftide', 'Retrospective', 'Delivery'],
                 'cover_image' => null,
-                'meta_title' => 'Q4 Engineering Retrospective | Loftide',
-                'meta_description' => 'Highlights from Loftide Q4 client deliveries, performance optimizations, and stack upgrades.',
+                'meta_title' => 'Retrospektif Engineering Q4 | Loftide',
+                'meta_description' => 'Sorotan pengiriman klien, optimasi performa, dan upgrade stack Loftide di Q4.',
                 'status' => PostStatus::Scheduled,
                 'published_at' => now()->addDays(4),
             ],
