@@ -59,6 +59,15 @@
                     'icon' => 'layers',
                     'ready' => true,
                 ],
+                [
+                    'key' => 'short',
+                    'label' => 'Short Links',
+                    'href' => route('short.index'),
+                    'badge' => str_pad((string) \App\Models\ShortPage::query()->count(), 2, '0', STR_PAD_LEFT),
+                    'badgeTone' => 'muted',
+                    'icon' => 'link',
+                    'ready' => true,
+                ],
             ],
         ],
         [
@@ -202,6 +211,12 @@
                                                     <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" />
+                                                    </svg>
+                                                    @break
+                                                @case('link')
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                                                     </svg>
                                                     @break
                                                 @case('chat')

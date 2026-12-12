@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" fill="none">
+    <defs>
+      <linearGradient id="bm" x1="0" y1="0" x2="1200" y2="420" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#064E3B"/><stop offset="0.52" stop-color="#0E7A56"/><stop offset="1" stop-color="#14533C"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#bm)"/>
+    <circle cx="170" cy="360" r="240" fill="#D2E823" fill-opacity="0.16"/>
+    <circle cx="1040" cy="70" r="250" fill="#6EE7B7" fill-opacity="0.16"/>
+    <path d="M0 320 Q 320 220 620 290 T 1200 230" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2" fill="none"/>
+    <text x="600" y="196" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.92" font-family="system-ui, sans-serif" font-weight="800" font-size="56" letter-spacing="14">LOFTIDE</text>
+    <text x="600" y="246" text-anchor="middle" fill="#D1FAE5" font-family="system-ui, sans-serif" font-weight="600" font-size="20" letter-spacing="5">OFFICIAL LINKS &amp; STOREFRONT</text>
+  </svg>
