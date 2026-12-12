@@ -2,15 +2,15 @@
     $tabs = [
         ['key' => 'brand', 'label' => 'Brand & Media'],
         ['key' => 'seo', 'label' => 'SEO & Metadata'],
-        ['key' => 'landing', 'label' => 'Landing Copy'],
-        ['key' => 'contact', 'label' => 'Contact & Socials'],
+        ['key' => 'landing', 'label' => 'Copy Landing Page'],
+        ['key' => 'contact', 'label' => 'Kontak & Sosial Media'],
     ];
 
     $socialFields = [
-        ['name' => 'instagram_url', 'label' => 'Instagram', 'placeholder' => 'https://instagram.com/loftide'],
+        ['name' => 'instagram_url', 'label' => 'Instagram', 'placeholder' => 'https://instagram.com/loftidestudio'],
         ['name' => 'dribbble_url', 'label' => 'Dribbble', 'placeholder' => 'https://dribbble.com/loftide'],
         ['name' => 'behance_url', 'label' => 'Behance', 'placeholder' => 'https://behance.net/loftide'],
-        ['name' => 'linkedin_url', 'label' => 'LinkedIn', 'placeholder' => 'https://linkedin.com/company/loftide'],
+        ['name' => 'linkedin_url', 'label' => 'LinkedIn', 'placeholder' => 'https://linkedin.com/company/loftide-studio/'],
         ['name' => 'github_url', 'label' => 'GitHub', 'placeholder' => 'https://github.com/loftide'],
         ['name' => 'x_url', 'label' => 'X / Twitter', 'placeholder' => 'https://x.com/loftide'],
         ['name' => 'youtube_url', 'label' => 'YouTube', 'placeholder' => 'https://youtube.com/@loftide'],
@@ -31,10 +31,10 @@
 @endphp
 
 <x-layouts.dashboard
-    :title="'Site Settings - ' . $settings->site_name"
-    section="System"
-    heading="Site Settings"
-    description="Customize logo, favicon, SEO metadata, landing page copy, location, WhatsApp, and social links."
+    :title="'Pengaturan Situs - ' . $settings->site_name"
+    section="Sistem"
+    heading="Pengaturan Situs"
+    description="Atur logo, favicon, SEO metadata, copy landing page, lokasi, WhatsApp, dan link sosial media."
     active="settings"
 >
     <x-slot:actions>
@@ -43,7 +43,7 @@
             class="hidden items-center gap-1.5 rounded-lg border border-danger/25 bg-danger-soft px-2.5 py-1.5 font-mono text-xs font-medium text-danger"
         >
             <span class="h-1.5 w-1.5 rounded-full bg-danger"></span>
-            Unsaved changes
+            Perubahan belum disimpan
         </span>
         <a
             href="{{ route('home') }}"
@@ -51,7 +51,7 @@
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
         >
-            <span>View Site</span>
+            <span>Lihat Situs</span>
             <span aria-hidden="true">&nearr;</span>
         </a>
     </x-slot:actions>
@@ -73,7 +73,7 @@
             role="alert"
             class="mb-6 rounded-xl border border-danger/25 border-l-4 border-l-danger bg-danger-soft px-4 py-3 text-sm text-danger"
         >
-            Please check the highlighted fields below — some settings need attention before saving.
+            Ada isian yang perlu diperiksa. Beberapa pengaturan belum benar sebelum disimpan.
         </div>
     @endif
 
@@ -92,7 +92,7 @@
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div
                 role="tablist"
-                aria-label="Settings sections"
+                aria-label="Bagian pengaturan"
                 class="inline-flex max-w-full overflow-x-auto rounded-xl border border-line bg-surface p-1"
             >
                 @foreach ($tabs as $tab)
@@ -115,7 +115,7 @@
                 type="submit"
                 class="cursor-pointer rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/30"
             >
-                Save All Settings
+                Simpan Semua Pengaturan
             </button>
         </div>
 
@@ -123,14 +123,14 @@
         <div data-settings-panel="brand" class="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <x-dashboard.panel
                 class="lg:col-span-7"
-                title="Studio Identity"
-                subtitle="Name, subtitle, tagline, and services shown across navbar, hero, footer, and emails."
+                title="Identitas Studio"
+                subtitle="Nama, subtitle, tagline, dan layanan yang tampil di navbar, hero, footer, dan email."
             >
                 <div class="space-y-5">
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <label for="site_name" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Brand Name <span class="text-danger">*</span>
+                                Nama Brand <span class="text-danger">*</span>
                             </label>
                             <input
                                 id="site_name"
@@ -147,7 +147,7 @@
 
                         <div>
                             <label for="site_subtitle" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Navbar Subtitle <span class="text-danger">*</span>
+                                Subtitle Navbar <span class="text-danger">*</span>
                             </label>
                             <input
                                 id="site_subtitle"
@@ -165,7 +165,7 @@
 
                     <div>
                         <label for="tagline" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                            Studio Tagline <span class="text-danger">*</span>
+                            Tagline Studio <span class="text-danger">*</span>
                         </label>
                         <input
                             id="tagline"
@@ -183,7 +183,7 @@
 
                     <div>
                         <label for="services_line" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                            Services Highlight Line <span class="text-danger">*</span>
+                            Baris Highlight Layanan <span class="text-danger">*</span>
                         </label>
                         <input
                             id="services_line"
@@ -205,7 +205,7 @@
                 {{-- Logo Upload --}}
                 <x-dashboard.panel
                     title="Logo &amp; Favicon"
-                    subtitle="Upload custom brand assets. Applied to navbar, dashboard, login, favicon, and emails."
+                    subtitle="Upload aset brand. Dipakai di navbar, dashboard, halaman login, favicon, dan email."
                 >
                     <div class="space-y-5">
                         {{-- Logo --}}
@@ -214,13 +214,13 @@
                                 <img
                                     data-media-preview="logo"
                                     src="{{ $settings->logoUrl() }}"
-                                    alt="Current logo"
+                                    alt="Logo saat ini"
                                     class="h-full w-full object-contain"
                                 >
                             </div>
                             <div class="min-w-0 flex-1">
                                 <label for="logo" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                    Brand Logo
+                                    Logo Brand
                                 </label>
                                 <input
                                     id="logo"
@@ -233,7 +233,7 @@
                                 @if ($settings->logo_path)
                                     <label class="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs text-danger">
                                         <input type="checkbox" name="remove_logo" value="1" class="h-3.5 w-3.5 accent-danger">
-                                        <span>Reset logo to default</span>
+                                        <span>Reset logo ke default</span>
                                     </label>
                                 @endif
                                 @error('logo')
@@ -248,7 +248,7 @@
                                 <img
                                     data-media-preview="favicon"
                                     src="{{ $settings->faviconUrl() }}"
-                                    alt="Current favicon"
+                                    alt="Favicon saat ini"
                                     class="h-full w-full object-contain"
                                 >
                             </div>
@@ -267,7 +267,7 @@
                                 @if ($settings->favicon_path)
                                     <label class="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs text-danger">
                                         <input type="checkbox" name="remove_favicon" value="1" class="h-3.5 w-3.5 accent-danger">
-                                        <span>Reset favicon to logo</span>
+                                        <span>Reset favicon ke logo</span>
                                     </label>
                                 @endif
                                 @error('favicon')
@@ -279,13 +279,13 @@
                         {{-- Default OG Image --}}
                         <div class="border-t border-line pt-4">
                             <label for="og_image" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Default Social Share (OG) Image
+                                Gambar Default untuk Social Share (OG)
                             </label>
                             <div class="mt-2 aspect-[16/9] w-full overflow-hidden rounded-xl border border-dashed border-line-strong bg-surface-subtle">
                                 <img
                                     data-media-preview="og_image"
                                     src="{{ $settings->ogImageUrl() }}"
-                                    alt="Default OpenGraph preview"
+                                    alt="Preview OpenGraph default"
                                     class="h-full w-full object-cover"
                                 >
                             </div>
@@ -300,7 +300,7 @@
                             @if ($settings->og_image_path)
                                 <label class="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs text-danger">
                                     <input type="checkbox" name="remove_og_image" value="1" class="h-3.5 w-3.5 accent-danger">
-                                    <span>Reset OG image to logo</span>
+                                    <span>Reset gambar OG ke logo</span>
                                 </label>
                             @endif
                             @error('og_image')
@@ -316,14 +316,14 @@
         <div data-settings-panel="seo" class="hidden grid-cols-1 gap-6 lg:grid-cols-12">
             <x-dashboard.panel
                 class="lg:col-span-7"
-                title="Default SEO Metadata"
-                subtitle="Meta title, description, and keywords used on the home page and fallback pages."
+                title="SEO Metadata Default"
+                subtitle="Meta title, description, dan keywords untuk halaman utama serta halaman cadangan."
             >
                 <div class="space-y-5">
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <label for="meta_title" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Default Meta Title <span class="text-danger">*</span>
+                                Meta Title Default <span class="text-danger">*</span>
                             </label>
                             <span data-char-count="settings_meta_title" class="font-mono text-[11px] tabular-nums text-ink-muted">
                                 {{ mb_strlen((string) old('meta_title', $settings->meta_title)) }} / 160
@@ -349,7 +349,7 @@
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <label for="meta_description" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Default Meta Description
+                                Meta Description Default
                             </label>
                             <span data-char-count="settings_meta_description" class="font-mono text-[11px] tabular-nums text-ink-muted">
                                 {{ mb_strlen((string) old('meta_description', $settings->meta_description ?? '')) }} / 320
@@ -372,7 +372,7 @@
 
                     <div>
                         <label for="meta_keywords" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                            Meta Keywords (comma-separated)
+                            Meta Keywords (pisahkan dengan koma)
                         </label>
                         <input
                             id="meta_keywords"
@@ -392,8 +392,8 @@
 
             <x-dashboard.panel
                 class="lg:col-span-5"
-                title="Search Engine Preview"
-                subtitle="Approximate appearance on Google search results."
+                title="Preview di Search Engine"
+                subtitle="Perkiraan tampilan di hasil pencarian Google."
             >
                 <div class="rounded-xl border border-line bg-surface-subtle p-4">
                     <p class="font-mono text-xs text-ink-muted">{{ config('app.url', 'https://loftide.com') }}</p>
@@ -412,13 +412,13 @@
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
                 <x-dashboard.panel
                     class="lg:col-span-7"
-                    title="Hero Section"
-                    subtitle="Headline, intro copy, and primary call-to-action labels."
+                    title="Bagian Hero"
+                    subtitle="Headline, copy pembuka, dan label tombol utama."
                 >
                     <div class="space-y-4">
                         <div>
                             <label for="hero_headline" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Hero Headline <span class="text-danger">*</span>
+                                Headline Hero <span class="text-danger">*</span>
                             </label>
                             <input
                                 id="hero_headline"
@@ -435,7 +435,7 @@
 
                         <div>
                             <label for="hero_description" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Hero Description
+                                Deskripsi Hero
                             </label>
                             <textarea
                                 id="hero_description"
@@ -451,7 +451,7 @@
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
                                 <label for="hero_primary_cta_label" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                    Primary CTA Label <span class="text-danger">*</span>
+                                    Label CTA Utama <span class="text-danger">*</span>
                                 </label>
                                 <input
                                     id="hero_primary_cta_label"
@@ -464,7 +464,7 @@
                             </div>
                             <div>
                                 <label for="hero_secondary_cta_label" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                    Secondary CTA Label <span class="text-danger">*</span>
+                                    Label CTA Sekunder <span class="text-danger">*</span>
                                 </label>
                                 <input
                                     id="hero_secondary_cta_label"
@@ -481,13 +481,13 @@
 
                 <x-dashboard.panel
                     class="lg:col-span-5"
-                    title="Contact &amp; Footer Copy"
-                    subtitle="Headings and blurbs for the contact panel and footer."
+                    title="Copy Kontak &amp; Footer"
+                    subtitle="Judul dan teks singkat untuk panel kontak dan footer."
                 >
                     <div class="space-y-4">
                         <div>
                             <label for="contact_heading" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Contact Heading <span class="text-danger">*</span>
+                                Judul Kontak <span class="text-danger">*</span>
                             </label>
                             <input
                                 id="contact_heading"
@@ -501,7 +501,7 @@
 
                         <div>
                             <label for="contact_description" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Contact Description
+                                Deskripsi Kontak
                             </label>
                             <textarea
                                 id="contact_description"
@@ -513,7 +513,7 @@
 
                         <div>
                             <label for="footer_description" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Footer Motto / Blurb
+                                Motto / Teks Footer
                             </label>
                             <input
                                 id="footer_description"
@@ -529,13 +529,13 @@
 
             {{-- Capabilities Editor --}}
             <x-dashboard.panel
-                title="Capabilities Section"
-                subtitle="Heading, summary, and service rows rendered in the deep marine Capabilities band."
+                title="Bagian Capabilities"
+                subtitle="Judul, ringkasan, dan baris layanan yang tampil di band Capabilities."
             >
                 <div class="grid grid-cols-1 gap-4 border-b border-line pb-5 sm:grid-cols-2">
                     <div>
                         <label for="capabilities_heading" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                            Section Heading <span class="text-danger">*</span>
+                            Judul Bagian <span class="text-danger">*</span>
                         </label>
                         <input
                             id="capabilities_heading"
@@ -548,7 +548,7 @@
                     </div>
                     <div>
                         <label for="capabilities_description" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                            Section Summary
+                            Ringkasan Bagian
                         </label>
                         <input
                             id="capabilities_description"
@@ -564,13 +564,13 @@
                     @foreach ($capabilityInputs as $index => $cap)
                         <div class="rounded-xl border border-line bg-surface-subtle p-4">
                             <p class="font-mono text-xs font-semibold text-primary-700">
-                                Service {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
+                                Layanan {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
                             </p>
 
                             <div class="mt-3 space-y-3">
                                 <div>
                                     <label class="block text-[11px] font-medium uppercase tracking-wider text-ink-muted">
-                                        Title
+                                        Judul
                                     </label>
                                     <input
                                         type="text"
@@ -581,7 +581,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-medium uppercase tracking-wider text-ink-muted">
-                                        Description
+                                        Deskripsi
                                     </label>
                                     <textarea
                                         name="capabilities[{{ $index }}][description]"
@@ -591,7 +591,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-medium uppercase tracking-wider text-ink-muted">
-                                        Tags (comma-separated)
+                                        Tags (pisahkan dengan koma)
                                     </label>
                                     <input
                                         type="text"
@@ -611,13 +611,13 @@
         <div data-settings-panel="contact" class="hidden grid-cols-1 gap-6 lg:grid-cols-12">
             <x-dashboard.panel
                 class="lg:col-span-6"
-                title="Location, Email &amp; WhatsApp CTA"
-                subtitle="Direct studio contact channels shown in the hero badge, contact card, footer, and floating WhatsApp button."
+                title="Lokasi, Email &amp; CTA WhatsApp"
+                subtitle="Kanal kontak studio yang tampil di badge hero, kartu kontak, footer, dan tombol WhatsApp."
             >
                 <div class="space-y-4">
                     <div>
                         <label for="contact_email" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                            Public Contact Email <span class="text-danger">*</span>
+                            Email Kontak Publik <span class="text-danger">*</span>
                         </label>
                         <input
                             id="contact_email"
@@ -635,7 +635,7 @@
                     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
                             <label for="location" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Studio Location <span class="text-danger">*</span>
+                                Lokasi Studio <span class="text-danger">*</span>
                             </label>
                             <input
                                 id="location"
@@ -643,7 +643,7 @@
                                 type="text"
                                 required
                                 value="{{ old('location', $settings->location) }}"
-                                placeholder="Bandung, Indonesia"
+                                placeholder="Semarang, Indonesia"
                                 class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                             >
                             @error('location')
@@ -653,7 +653,7 @@
 
                         <div>
                             <label for="location_detail" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Location Subtitle / Timezone
+                                Subtitle Lokasi / Timezone
                             </label>
                             <input
                                 id="location_detail"
@@ -676,22 +676,22 @@
                                 class="mt-0.5 h-4 w-4 rounded border-line-strong accent-primary"
                             >
                             <span>
-                                <span class="block text-sm font-medium text-ink">Enable WhatsApp CTA</span>
-                                <span class="mt-0.5 block text-xs text-ink-muted">Show the floating WhatsApp button and contact links on public pages.</span>
+                                <span class="block text-sm font-medium text-ink">Aktifkan CTA WhatsApp</span>
+                                <span class="mt-0.5 block text-xs text-ink-muted">Tampilkan tombol WhatsApp mengambang dan link kontak di halaman publik.</span>
                             </span>
                         </label>
                     </div>
 
                     <div>
                         <label for="whatsapp_number" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                            WhatsApp Number (international format without +)
+                            Nomor WhatsApp (format internasional tanpa +)
                         </label>
                         <input
                             id="whatsapp_number"
                             name="whatsapp_number"
                             type="text"
                             value="{{ old('whatsapp_number', $settings->whatsapp_number) }}"
-                            placeholder="6281234567890"
+                            placeholder="6285117116361"
                             class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 font-mono text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                         >
                         @error('whatsapp_number')
@@ -701,14 +701,14 @@
 
                     <div>
                         <label for="whatsapp_message" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                            Prefilled WhatsApp Message
+                            Pesan WhatsApp Otomatis
                         </label>
                         <input
                             id="whatsapp_message"
                             name="whatsapp_message"
                             type="text"
                             value="{{ old('whatsapp_message', $settings->whatsapp_message) }}"
-                            placeholder="Hi Loftide team, I would like to discuss a project."
+                            placeholder="Halo tim Loftide, saya ingin berdiskusi tentang sebuah proyek."
                             class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                         >
                     </div>
@@ -717,8 +717,8 @@
 
             <x-dashboard.panel
                 class="lg:col-span-6"
-                title="Social Media Profiles"
-                subtitle="Leave any URL blank to hide that platform from the footer and contact section."
+                title="Profil Sosial Media"
+                subtitle="Biarkan URL kosong untuk menyembunyikan platform itu dari footer dan bagian kontak."
             >
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     @foreach ($socialFields as $social)

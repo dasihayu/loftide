@@ -105,7 +105,7 @@ class SupportReportController extends Controller
 
         return redirect()
             ->route('dashboard.support.reports')
-            ->with('status', "Support account created for {$agent->name} ({$agent->role->label()}).");
+            ->with('status', "Akun dukungan dibuat untuk {$agent->name} ({$agent->role->label()}).");
     }
 
     /**

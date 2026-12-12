@@ -528,7 +528,7 @@ function initRichEditors() {
             const plainText = (isSourceMode ? source.value.replace(/<[^>]+>/g, ' ') : surface.textContent) ?? '';
             const words = plainText.trim().split(/\s+/).filter(Boolean).length;
             const minutes = Math.max(1, Math.ceil(words / 200));
-            stats.textContent = `${words.toLocaleString()} words · ${minutes} min read`;
+            stats.textContent = `${words.toLocaleString('id-ID')} kata · ${minutes} mnt baca`;
         };
 
         const syncFromSurface = () => {

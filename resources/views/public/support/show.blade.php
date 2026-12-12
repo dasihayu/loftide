@@ -4,7 +4,7 @@
 
 <x-layouts.public
     :title="$ticket->ticket_code . ' — Live Support — ' . $siteSettings->site_name"
-    :metaDescription="'Live support session ' . $ticket->ticket_code . ' with ' . $siteSettings->site_name"
+    :metaDescription="'Sesi dukungan langsung ' . $ticket->ticket_code . ' dengan ' . $siteSettings->site_name"
 >
     <section class="mx-auto max-w-4xl px-4 pt-6 sm:px-6 sm:pt-10 lg:px-8">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -16,7 +16,7 @@
             </a>
 
             <span class="font-mono text-xs text-ink-muted">
-                Bookmark this URL to resume anytime
+                Simpan URL ini untuk melanjutkan kapan saja
             </span>
         </div>
 
@@ -56,11 +56,11 @@
 
                 <div class="flex shrink-0 flex-col items-start text-left font-mono text-[11px] sm:items-end sm:text-right">
                     <span data-chat-agent class="text-primary-100">
-                        {{ $ticket->assignee ? 'Specialist: ' . $ticket->assignee->name : 'Waiting for specialist...' }}
+                        {{ $ticket->assignee ? 'Spesialis: ' . $ticket->assignee->name : 'Menunggu spesialis...' }}
                     </span>
                     <span data-chat-connection class="mt-0.5 inline-flex items-center gap-1.5 text-primary-200">
                         <span class="h-1.5 w-1.5 rounded-full bg-primary-300"></span>
-                        <span>Connecting realtime...</span>
+                        <span>Menghubungkan realtime...</span>
                     </span>
                 </div>
             </div>
@@ -82,7 +82,7 @@
                             <div class="max-w-[82%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-sm text-white sm:max-w-[72%]">
                                 <p class="whitespace-pre-line leading-relaxed">{{ $msg->body }}</p>
                                 <p class="mt-1 text-right font-mono text-[10px] text-primary-200">
-                                    You &middot; {{ $msg->created_at?->format('H:i') }}
+                                    Anda &middot; {{ $msg->created_at?->format('H:i') }}
                                 </p>
                             </div>
                         </div>
@@ -110,10 +110,10 @@
                 <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
-                            Rate Your Support Experience
+                            Nilai Pengalaman Support Anda
                         </p>
                         <p class="mt-0.5 text-sm text-ink-muted">
-                            How did {{ $ticket->assignee?->name ?? 'our support specialist' }} handle your ticket?
+                            Bagaimana {{ $ticket->assignee?->name ?? 'spesialis dukungan kami' }} menangani tiket Anda?
                         </p>
                     </div>
                 </div>
@@ -132,14 +132,14 @@
                             <button
                                 type="button"
                                 data-rating-star="{{ $star }}"
-                                aria-label="Rate {{ $star }} out of 5 stars"
+                                aria-label="Beri nilai {{ $star }} dari 5 bintang"
                                 class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-primary bg-primary text-lg text-white transition hover:scale-105"
                             >
                                 &#9733;
                             </button>
                         @endfor
                         <span data-rating-label class="ml-2 font-mono text-xs font-semibold text-primary">
-                            5 / 5 — Excellent
+                            5 / 5 — Sangat baik
                         </span>
                     </div>
 
@@ -156,7 +156,7 @@
                         <textarea
                             name="feedback"
                             rows="2"
-                            placeholder="Optional feedback for our specialist..."
+                            placeholder="Masukan opsional untuk spesialis kami..."
                             class="block w-full resize-none rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                         >{{ old('feedback') }}</textarea>
                     </div>
@@ -165,7 +165,7 @@
                         type="submit"
                         class="btn-sweep btn-sweep-primary inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium"
                     >
-                        <span>Submit Rating &amp; Close Ticket</span>
+                        <span>Kirim Penilaian &amp; Tutup Tiket</span>
                         <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                     </button>
                 </form>
@@ -176,7 +176,7 @@
                 <div class="border-t border-line bg-primary-soft/50 px-5 py-4 sm:px-6">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <p class="font-mono text-xs font-semibold text-primary">
-                            Rated {{ $ticket->rating->score }}/5 &#9733; &mdash; Thank you for your feedback!
+                            Nilai {{ $ticket->rating->score }}/5 &#9733; &mdash; Terima kasih atas masukan Anda!
                         </p>
                         @if (is_array($ticket->rating->tags) && count($ticket->rating->tags) > 0)
                             <div class="flex flex-wrap gap-1.5">
@@ -210,7 +210,7 @@
                         rows="1"
                         required
                         data-chat-input
-                        placeholder="Type your message... (Enter to send)"
+                        placeholder="Ketik pesan Anda... (Enter untuk kirim)"
                         class="max-h-32 min-h-[42px] flex-1 resize-none rounded-xl border border-line bg-surface-subtle px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary/20"
                     ></textarea>
                     <button
@@ -218,7 +218,7 @@
                         data-chat-submit
                         class="inline-flex h-[42px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-medium text-white transition hover:bg-primary-hover disabled:opacity-50"
                     >
-                        <span>Send</span>
+                        <span>Kirim</span>
                     </button>
                 </form>
                 <p data-chat-error class="mt-1.5 hidden text-xs text-danger"></p>
@@ -226,13 +226,13 @@
 
             <div data-chat-closed-wrap class="{{ $ticket->isChatOpen() ? 'hidden' : '' }} flex flex-col items-center justify-between gap-3 border-t border-line bg-surface px-5 py-4 sm:flex-row sm:px-6">
                 <p class="font-mono text-xs text-ink-muted">
-                    This support ticket is closed. Need more help?
+                    Tiket dukungan ini sudah ditutup. Butuh bantuan lagi?
                 </p>
                 <a
                     href="{{ route('support.index') }}"
                     class="rounded-lg bg-primary px-3.5 py-2 text-xs font-medium text-white transition hover:bg-primary-hover"
                 >
-                    Open New Ticket
+                    Buka Tiket Baru
                 </a>
             </div>
         </div>

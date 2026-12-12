@@ -17,7 +17,7 @@
             href="{{ route('inquiries.index') }}"
             class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
         >
-            &larr; Back to Inbox
+            &larr; Kembali ke Inbox
         </a>
     </x-slot:actions>
 
@@ -38,7 +38,7 @@
         <div class="space-y-6 lg:col-span-8">
             <x-dashboard.panel
                 title="Client Message"
-                :subtitle="'Received ' . $inquiry->created_at?->format('Y-m-d H:i') . ' (' . $inquiry->created_at?->diffForHumans() . ')'"
+                :subtitle="'Diterima ' . $inquiry->created_at?->format('Y-m-d H:i') . ' (' . $inquiry->created_at?->locale('id')->diffForHumans() . ')'"
             >
                 <x-slot:headerActions>
                     <span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-subtle px-2.5 py-1 font-mono text-xs font-medium {{ $inquiry->status->textClass() }}">
@@ -52,8 +52,8 @@
 
             @if ($inquiry->replied_at && $inquiry->reply_body)
                 <x-dashboard.panel
-                    title="Latest Reply Sent"
-                    :subtitle="'Sent ' . $inquiry->replied_at->format('Y-m-d H:i') . ($inquiry->replier ? ' by ' . $inquiry->replier->name : '')"
+                    title="Balasan Terakhir Terkirim"
+                    :subtitle="'Dikirim ' . $inquiry->replied_at->format('Y-m-d H:i') . ($inquiry->replier ? ' oleh ' . $inquiry->replier->name : '')"
                 >
                     <x-slot:headerActions>
                         <span class="rounded-md border border-primary-200 bg-primary-soft px-2 py-0.5 font-mono text-[11px] font-medium text-primary-800">
@@ -81,7 +81,7 @@
             >
                 @csrf
                 <x-dashboard.panel
-                    :title="$inquiry->replied_at ? 'Send Follow-Up Reply' : 'Reply via Email'"
+                    :title="$inquiry->replied_at ? 'Kirim Balasan Lanjutan' : 'Balas lewat Email'"
                     :subtitle="'Dispatches directly to ' . $inquiry->email . ' via configured mail transport.'"
                 >
                     <div class="space-y-5">
@@ -115,13 +115,13 @@
 
                         <div>
                             <label for="reply_body" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Reply Message <span class="text-danger">*</span>
+                                Pesan Balasan <span class="text-danger">*</span>
                             </label>
                             <x-dashboard.rich-editor
                                 id="reply_body"
                                 name="reply_body"
                                 :value="old('reply_body', '')"
-                                placeholder="Write your response, proposed timeline, or discovery call details..."
+                                placeholder="Tulis balasan, usulan jadwal, atau detail panggilan diskusi..."
                                 minHeight="min-h-[220px]"
                             />
                             @error('reply_body')
@@ -142,7 +142,7 @@
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
                                 </svg>
-                                <span>Send Reply</span>
+                                <span>Kirim Balasan</span>
                             </button>
                         </div>
                     </x-slot:footer>
@@ -154,11 +154,11 @@
         <div class="space-y-6 lg:col-span-4">
             <x-dashboard.panel
                 title="Lead Profile"
-                subtitle="Sender identity and thread timestamps."
+                subtitle="Identitas pengirim dan waktu percakapan."
             >
                 <dl class="space-y-3.5 text-sm">
                     <div class="flex items-start justify-between gap-3 border-b border-line pb-3">
-                        <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Name</dt>
+                        <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Nama</dt>
                         <dd class="text-right font-medium text-ink">{{ $inquiry->name }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-3 border-b border-line pb-3">
@@ -178,9 +178,9 @@
                         </dd>
                     </div>
                     <div class="flex items-start justify-between gap-3">
-                        <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Last Reply</dt>
+                        <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Balasan Terakhir</dt>
                         <dd class="text-right font-mono text-xs tabular-nums text-ink-muted">
-                            {{ $inquiry->replied_at ? $inquiry->replied_at->format('Y-m-d H:i') : 'Not yet replied' }}
+                            {{ $inquiry->replied_at ? $inquiry->replied_at->format('Y-m-d H:i') : 'Belum dibalas' }}
                         </dd>
                     </div>
                 </dl>
@@ -234,7 +234,7 @@
                     <form
                         method="POST"
                         action="{{ route('inquiries.destroy', $inquiry) }}"
-                        onsubmit="return confirm('Delete inquiry from {{ addslashes($inquiry->name) }}? This action cannot be undone.');"
+                        onsubmit="return confirm('Hapus pertanyaan dari {{ addslashes($inquiry->name) }}? Tindakan ini tidak bisa dibatalkan.');"
                     >
                         @csrf
                         @method('DELETE')
@@ -242,7 +242,7 @@
                             type="submit"
                             class="w-full cursor-pointer rounded-lg border border-danger/25 bg-danger-soft px-3.5 py-2 text-left font-mono text-xs font-medium text-danger transition hover:bg-danger hover:text-white"
                         >
-                            Delete Inquiry
+                            Hapus Pertanyaan
                         </button>
                     </form>
                 </div>

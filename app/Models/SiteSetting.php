@@ -84,30 +84,30 @@ class SiteSetting extends Model
     {
         return [
             'site_name' => 'Loftide',
-            'site_subtitle' => 'Software & Creative',
-            'tagline' => (string) config('loftide.tagline', 'Software & Creative Studio'),
-            'services_line' => (string) config('loftide.services', 'Websites • UI/UX • Apps • Visual Design'),
+            'site_subtitle' => 'Teknologi & Kreativitas',
+            'tagline' => 'Software & Creative Studio',
+            'services_line' => 'Website • UI/UX • Aplikasi • Desain Visual',
             'logo_path' => null,
             'favicon_path' => null,
             'og_image_path' => null,
             'meta_title' => 'Loftide — Software & Creative Studio',
-            'meta_description' => 'Loftide is a Software & Creative Studio specializing in Websites, UI/UX, Apps, and Visual Design. Turning ideas into digital experiences.',
-            'meta_keywords' => 'software studio, creative studio, web development, ui ux design, mobile apps, visual design',
-            'hero_headline' => (string) config('loftide.motto', 'Turning ideas into digital experiences.'),
-            'hero_description' => 'Loftide blends product engineering and creative craft — building resilient websites, intuitive UI/UX, scalable apps, and cohesive visual design made to ride every tide of growth.',
-            'hero_primary_cta_label' => 'Start a Project',
-            'hero_secondary_cta_label' => 'Explore Selected Work',
-            'capabilities_heading' => 'Engineering rigor meets creative craft.',
-            'capabilities_description' => 'One multidisciplinary studio from concept and visual identity through UI/UX design and production code — zero lost-in-translation handoffs.',
+            'meta_description' => 'Loftide adalah software dan creative studio yang fokus pada website, UI/UX, aplikasi, dan desain visual. Kami mengubah ide menjadi pengalaman digital.',
+            'meta_keywords' => 'studio software, creative studio, web development, desain ui ux, aplikasi mobile, desain visual',
+            'hero_headline' => 'Mengubah ide menjadi pengalaman digital.',
+            'hero_description' => 'Loftide menggabungkan engineering produk dan kreativitas untuk membangun website yang andal, UI/UX yang intuitif, aplikasi yang siap berkembang, dan desain visual yang mendukung pertumbuhan.',
+            'hero_primary_cta_label' => 'Mulai Proyek',
+            'hero_secondary_cta_label' => 'Lihat Karya Kami',
+            'capabilities_heading' => 'Engineering yang solid, dengan sentuhan kreatif.',
+            'capabilities_description' => 'Studio multidisiplin yang mengerjakan semuanya, dari konsep dan identitas visual sampai desain UI/UX dan kode siap produksi.',
             'capabilities' => self::defaultCapabilities(),
-            'contact_heading' => 'Tell us what you are building next.',
-            'contact_description' => 'Share your goals, rough timeline, or creative vision. Your note goes straight to our design & engineering leads — never a generic sales queue.',
-            'footer_description' => 'Turning ideas into digital experiences.',
-            'contact_email' => (string) config('loftide.email', 'hello@loftide.com'),
-            'location' => (string) config('loftide.location', 'Bandung, Indonesia'),
-            'location_detail' => (string) config('loftide.location_detail', 'Serving clients worldwide · GMT+7 (WIB)'),
-            'whatsapp_number' => (string) config('loftide.whatsapp_number', '6281234567890'),
-            'whatsapp_message' => (string) config('loftide.whatsapp_message', 'Hi Loftide team, I would like to discuss a project.'),
+            'contact_heading' => 'Ceritakan rencana proyek Anda.',
+            'contact_description' => 'Bagikan tujuan, perkiraan waktu, atau visi kreatif Anda. Pesan akan langsung diterima tim desain dan engineering kami.',
+            'footer_description' => 'Mengubah ide menjadi pengalaman digital.',
+            'contact_email' => (string) config('loftide.email', 'loftides@gmail.com'),
+            'location' => (string) config('loftide.location', 'Semarang, Indonesia'),
+            'location_detail' => 'Melayani klien di seluruh dunia · GMT+7 (WIB)',
+            'whatsapp_number' => (string) config('loftide.whatsapp_number', '6285117116361'),
+            'whatsapp_message' => 'Halo tim Loftide, saya ingin berdiskusi tentang sebuah proyek.',
             'whatsapp_enabled' => true,
             'instagram_url' => config('loftide.socials.instagram'),
             'dribbble_url' => config('loftide.socials.dribbble'),
@@ -130,26 +130,26 @@ class SiteSetting extends Model
         return [
             [
                 'num' => '01',
-                'title' => 'Websites & Web Platforms',
-                'description' => 'Fast marketing websites, custom CMS builds, multi-tenant SaaS platforms, and fault-tolerant APIs engineered for real-world scale.',
+                'title' => 'Website & Web Platform',
+                'description' => 'Website marketing yang cepat, CMS custom, platform SaaS multi-tenant, dan API yang andal untuk kebutuhan nyata.',
                 'tags' => ['Laravel', 'Next.js', 'PostgreSQL', 'REST APIs'],
             ],
             [
                 'num' => '02',
-                'title' => 'UI/UX & Design Systems',
-                'description' => 'Product discovery, user journeys, interactive prototypes, and tokenized design systems crafted for clarity, speed, and conversion.',
+                'title' => 'UI/UX & Design System',
+                'description' => 'Riset produk, user flow, prototipe interaktif, dan design system yang jelas, cepat, dan efektif.',
                 'tags' => ['Figma', 'UX Research', 'Prototyping', 'Design Systems'],
             ],
             [
                 'num' => '03',
-                'title' => 'Web & Mobile Apps',
-                'description' => 'End-to-end application engineering for iOS, Android, operational dashboards, and internal portals built for daily reliability.',
+                'title' => 'Aplikasi Web & Mobile',
+                'description' => 'Pengembangan aplikasi end-to-end untuk iOS, Android, dashboard operasional, dan portal internal yang andal dipakai setiap hari.',
                 'tags' => ['Flutter', 'React Native', 'TypeScript', 'Realtime'],
             ],
             [
                 'num' => '04',
-                'title' => 'Visual Design & Brand Identity',
-                'description' => 'Cohesive visual direction, brand guidelines, digital collateral, and product art direction that make your digital presence unmistakable.',
+                'title' => 'Desain Visual & Brand Identity',
+                'description' => 'Arahan visual, brand guideline, materi digital, dan art direction produk yang membuat kehadiran digital Anda mudah dikenali.',
                 'tags' => ['Brand Systems', 'Art Direction', 'Visual Identity'],
             ],
         ];
@@ -271,7 +271,7 @@ class SiteSetting extends Model
             return null;
         }
 
-        $text = rawurlencode((string) ($this->whatsapp_message ?: 'Hi, I would like to discuss a project.'));
+        $text = rawurlencode((string) ($this->whatsapp_message ?: 'Halo tim Loftide, saya ingin berdiskusi tentang sebuah proyek.'));
 
         return "https://wa.me/{$digits}?text={$text}";
     }

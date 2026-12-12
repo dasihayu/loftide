@@ -1,16 +1,16 @@
 @php
     $statusTabs = [
-        ['key' => 'all', 'label' => 'All', 'count' => $counts['all']],
-        ['key' => 'published', 'label' => 'Published', 'count' => $counts['published']],
-        ['key' => 'draft', 'label' => 'Draft', 'count' => $counts['draft']],
-        ['key' => 'archived', 'label' => 'Archived', 'count' => $counts['archived']],
+        ['key' => 'all', 'label' => 'Semua', 'count' => $counts['all']],
+        ['key' => 'published', 'label' => 'Dipublikasikan', 'count' => $counts['published']],
+        ['key' => 'draft', 'label' => 'Draf', 'count' => $counts['draft']],
+        ['key' => 'archived', 'label' => 'Diarsipkan', 'count' => $counts['archived']],
     ];
 @endphp
 
 <x-layouts.dashboard
-    :title="'Projects - ' . config('app.name', 'Loftide')"
+    :title="'Proyek - ' . config('app.name', 'Loftide')"
     section="Publishing"
-    heading="Projects"
+    heading="Proyek"
     description="Manage portfolio case studies, featured landing showcase, and publication status."
     active="projects"
 >
@@ -22,7 +22,7 @@
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
             </svg>
-            <span>New Project</span>
+            <span>Proyek Baru</span>
         </a>
     </x-slot:actions>
 
@@ -41,7 +41,7 @@
     {{-- Top 3-Column KPI Strip --}}
     <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
         <x-dashboard.kpi-card
-            label="Total Projects"
+            label="Total Proyek"
             :value="str_pad((string) $counts['all'], 2, '0', STR_PAD_LEFT)"
             unit="entries"
             :subvalue="$counts['draft'] . ' draft · ' . $counts['archived'] . ' archived'"
@@ -57,7 +57,7 @@
         </x-dashboard.kpi-card>
 
         <x-dashboard.kpi-card
-            label="Published Live"
+            label="Sudah Live"
             :value="str_pad((string) $counts['published'], 2, '0', STR_PAD_LEFT)"
             unit="live"
             subvalue="Ready for loftide.com showcase"
@@ -126,8 +126,8 @@
                             type="search"
                             name="search"
                             value="{{ $search }}"
-                            placeholder="Search title, client, slug..."
-                            aria-label="Search projects"
+                            placeholder="Cari judul, klien, slug..."
+                            aria-label="Cari proyek"
                             class="w-full rounded-lg border border-line bg-surface py-1.5 pr-3 pl-8 text-xs text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20 sm:w-64"
                         >
                         <svg class="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -156,10 +156,10 @@
                     </svg>
                 </span>
                 <h3 class="mt-4 text-base font-semibold text-ink">
-                    {{ $search !== '' || $activeStatus !== 'all' ? 'No matching projects found' : 'No projects yet' }}
+                    {{ $search !== '' || $activeStatus !== 'all' ? 'Tidak ada proyek yang cocok' : 'Belum ada proyek' }}
                 </h3>
                 <p class="mt-1 max-w-sm text-sm text-ink-muted">
-                    {{ $search !== '' || $activeStatus !== 'all' ? 'Try adjusting your search query or switching status filter.' : 'Create your first client project case study to showcase on loftide.com.' }}
+                    {{ $search !== '' || $activeStatus !== 'all' ? 'Coba ubah kata kunci pencarian atau ganti filter status.' : 'Buat studi kasus proyek klien pertama Anda untuk ditampilkan di loftide.com.' }}
                 </p>
                 <div class="mt-5 flex items-center gap-2.5">
                     @if ($search !== '' || $activeStatus !== 'all')
@@ -174,7 +174,7 @@
                         href="{{ route('projects.create') }}"
                         class="rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover"
                     >
-                        New Project
+                        Proyek Baru
                     </a>
                 </div>
             </div>
@@ -189,7 +189,7 @@
                             <th class="px-4 py-3 text-center">Featured</th>
                             <th class="px-4 py-3">Status</th>
                             <th class="px-4 py-3 text-right">Order</th>
-                            <th class="px-5 py-3 text-right">Actions</th>
+                            <th class="px-5 py-3 text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -307,7 +307,7 @@
                                         <form
                                             method="POST"
                                             action="{{ route('projects.destroy', $project) }}"
-                                            onsubmit="return confirm('Delete project {{ addslashes($project->title) }}? This action cannot be undone.');"
+                                            onsubmit="return confirm('Hapus proyek {{ addslashes($project->title) }}? Tindakan ini tidak bisa dibatalkan.');"
                                         >
                                             @csrf
                                             @method('DELETE')

@@ -86,6 +86,6 @@ class SiteSettingController extends Controller
         return redirect()
             ->route('settings.edit')
             ->with('active_tab', $activeTab)
-            ->with('status', 'Site settings updated and applied across Loftide.');
+            ->with('status', 'Pengaturan situs diperbarui dan diterapkan di seluruh Loftide.');
     }
 }

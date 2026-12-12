@@ -75,7 +75,7 @@
                     class="hero-stagger mt-10 hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted sm:inline-flex"
                 >
                     <a href="#capabilities" class="inline-flex items-center gap-2 transition hover:text-primary">
-                        <span>Scroll to explore</span>
+                        <span>Gulir untuk jelajahi</span>
                         <span class="scroll-cue-arrow" aria-hidden="true">&darr;</span>
                     </a>
                 </div>
@@ -105,7 +105,7 @@
             <div data-reveal="up" class="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-6">
                 <div>
                     <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
-                        Capabilities
+                        Layanan
                     </p>
                     <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                         {{ $siteSettings->capabilities_heading }}
@@ -169,7 +169,7 @@
             </div>
 
             <p class="mt-4 font-mono text-[11px] text-primary-200/75">
-                Hover or tap any capability to reveal details.
+                Arahkan kursor atau ketuk layanan untuk melihat detailnya.
             </p>
         </div>
 
@@ -192,10 +192,10 @@
         <div data-reveal="up" class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
                 <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                    Selected Work
+                    Karya Pilihan
                 </p>
                 <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                    Recent digital experiences shipped to production.
+                    Pengalaman digital terbaru yang sudah kami luncurkan.
                 </h2>
             </div>
 
@@ -203,14 +203,14 @@
                 href="{{ route('public.projects.index') }}"
                 class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
             >
-                <span>View all projects</span>
+                <span>Lihat semua proyek</span>
                 <span aria-hidden="true">&rarr;</span>
             </a>
         </div>
 
         @if ($featuredProjects->isEmpty())
             <div data-reveal="up" class="mt-8 rounded-2xl border border-line bg-surface p-10 text-center text-sm text-ink-muted">
-                Published case studies will appear here automatically once added from the Loftide console.
+                Studi kasus yang sudah dipublikasikan akan muncul di sini otomatis setelah ditambahkan dari dashboard Loftide.
             </div>
         @else
             <div data-reveal-group class="mt-8 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -245,7 +245,7 @@
 
                         <div class="flex flex-1 flex-col p-5">
                             <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
-                                <span>{{ $project->client_name ?: 'Client Engagement' }}</span>
+                                <span>{{ $project->client_name ?: 'Kolaborasi Klien' }}</span>
                                 @if ($project->category)
                                     <span class="rounded border border-line bg-surface-subtle px-1.5 py-0.5 text-[10px] text-primary-700">
                                         {{ $project->category }}
@@ -286,10 +286,10 @@
         <div data-reveal="up" class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
                 <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                    Journal &amp; Notes
+                    Jurnal &amp; Catatan
                 </p>
                 <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                    Field notes from our design &amp; engineering desk.
+                    Catatan lapangan dari tim desain &amp; engineering kami.
                 </h2>
             </div>
 
@@ -297,14 +297,14 @@
                 href="{{ route('public.blog.index') }}"
                 class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
             >
-                <span>Read all articles</span>
+                <span>Baca semua artikel</span>
                 <span aria-hidden="true">&rarr;</span>
             </a>
         </div>
 
         @if ($latestPosts->isEmpty())
             <div data-reveal="up" class="mt-8 rounded-2xl border border-line bg-surface p-10 text-center text-sm text-ink-muted">
-                Articles published from the CMS will appear here automatically.
+                Artikel yang dipublikasikan dari CMS akan muncul di sini secara otomatis.
             </div>
         @else
             <div data-reveal-group class="mt-8 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">
@@ -316,7 +316,7 @@
                         <div>
                             <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
                                 <span class="text-primary-700">{{ $post->category ?: 'Engineering' }}</span>
-                                <span class="tabular-nums">{{ $post->reading_time_minutes }} min read</span>
+                                <span class="tabular-nums">{{ $post->reading_time_minutes }} mnt baca</span>
                             </div>
 
                             <h3 class="mt-3 text-base font-semibold leading-snug tracking-tight text-ink transition group-hover:text-primary">
@@ -334,13 +334,13 @@
 
                         <div class="mt-5 flex items-center justify-between border-t border-line pt-4 font-mono text-xs">
                             <span class="tabular-nums text-ink-muted">
-                                {{ ($post->published_at ?? $post->created_at)?->format('M d, Y') }}
+                                {{ ($post->published_at ?? $post->created_at)?->locale('id')->translatedFormat('j F Y') }}
                             </span>
                             <a
                                 href="{{ route('public.blog.show', $post) }}"
                                 class="font-medium text-primary transition hover:text-primary-hover"
                             >
-                                Read &rarr;
+                                Baca &rarr;
                             </a>
                         </div>
                     </article>
@@ -357,7 +357,7 @@
                 <div class="flex flex-col justify-between border-b border-line bg-primary p-5 text-white sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-10">
                     <div>
                         <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
-                            Start a Project
+                            Mulai Proyek
                         </p>
                         <h2 class="mt-3 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
                             {{ $siteSettings->contact_heading }}
@@ -371,15 +371,15 @@
                         <ol class="mt-8 space-y-4 border-t border-white/15 pt-6 text-sm">
                             <li class="flex items-start gap-3">
                                 <span class="font-mono text-xs font-semibold text-primary-300">01</span>
-                                <span class="text-primary-100">Discovery call within 24 hours.</span>
+                                <span class="text-primary-100">Panggilan diskusi awal dalam 24 jam.</span>
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="font-mono text-xs font-semibold text-primary-300">02</span>
-                                <span class="text-primary-100">Clear design &amp; architecture proposal with milestones.</span>
+                                <span class="text-primary-100">Proposal desain &amp; arsitektur yang jelas dengan target tahap.</span>
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="font-mono text-xs font-semibold text-primary-300">03</span>
-                                <span class="text-primary-100">Weekly demos across Figma, staging, and production.</span>
+                                <span class="text-primary-100">Demo mingguan di Figma, staging, dan production.</span>
                             </li>
                         </ol>
                     </div>
@@ -459,7 +459,7 @@
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
                                 <label for="inquiry-name" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                    Full Name <span class="text-danger">*</span>
+                                    Nama Lengkap <span class="text-danger">*</span>
                                 </label>
                                 <input
                                     id="inquiry-name"
@@ -467,7 +467,7 @@
                                     type="text"
                                     required
                                     value="{{ old('name') }}"
-                                    placeholder="Alex Morgan"
+                                    placeholder="Budi Santoso"
                                     class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                                 >
                                 @error('name')
@@ -477,7 +477,7 @@
 
                             <div>
                                 <label for="inquiry-email" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                    Work Email <span class="text-danger">*</span>
+                                    Email Kerja <span class="text-danger">*</span>
                                 </label>
                                 <input
                                     id="inquiry-email"
@@ -485,7 +485,7 @@
                                     type="email"
                                     required
                                     value="{{ old('email') }}"
-                                    placeholder="alex@company.com"
+                                    placeholder="budi@perusahaan.com"
                                     class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 font-mono text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                                 >
                                 @error('email')
@@ -497,14 +497,14 @@
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
                                 <label for="inquiry-company" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                    Company / Organization
+                                    Perusahaan / Organisasi
                                 </label>
                                 <input
                                     id="inquiry-company"
                                     name="company"
                                     type="text"
                                     value="{{ old('company') }}"
-                                    placeholder="Acme Corp"
+                                    placeholder="PT Contoh"
                                     class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                                 >
                                 @error('company')
@@ -514,7 +514,7 @@
 
                             <div>
                                 <label for="inquiry-subject" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                    Project Topic <span class="text-danger">*</span>
+                                    Topik Proyek <span class="text-danger">*</span>
                                 </label>
                                 <input
                                     id="inquiry-subject"
@@ -522,7 +522,7 @@
                                     type="text"
                                     required
                                     value="{{ old('subject') }}"
-                                    placeholder="Website redesign, UI/UX, or app build"
+                                    placeholder="Redesign website, UI/UX, atau pembuatan aplikasi"
                                     class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                                 >
                                 @error('subject')
@@ -540,7 +540,7 @@
                                 name="message"
                                 rows="5"
                                 required
-                                placeholder="Share what you're looking to design or build, target timeline, and any context..."
+                                placeholder="Ceritakan apa yang ingin Anda desain atau bangun, target waktu, dan konteks lainnya..."
                                 class="mt-1.5 block w-full resize-y rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm leading-relaxed text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                             >{{ old('message') }}</textarea>
                             @error('message')
@@ -550,13 +550,13 @@
 
                         <div class="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                             <span class="text-center font-mono text-xs text-ink-muted sm:text-left">
-                                Direct to Loftide Inbox
+                                Langsung ke Inbox Loftide
                             </span>
                             <button
                                 type="submit"
                                 class="btn-sweep btn-sweep-primary inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 sm:w-auto sm:py-2.5"
                             >
-                                <span>Send Inquiry</span>
+                                <span>Kirim Pertanyaan</span>
                                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                             </button>
                         </div>

@@ -1,4 +1,4 @@
-<x-layouts.app :title="'Log in - ' . config('app.name', 'Laravel')">
+<x-layouts.app :title="'Masuk - ' . config('app.name', 'Laravel')">
     <div class="flex min-h-screen flex-col items-center justify-center px-6 py-12">
         <div class="w-full max-w-md rounded-2xl border border-line bg-surface p-8 shadow-sm">
             <div class="mb-6">
@@ -11,10 +11,10 @@
                 </div>
 
                 <h1 class="text-xl font-semibold tracking-tight text-ink">
-                    Log in
+                    Masuk
                 </h1>
                 <p class="mt-1 text-sm text-ink-muted">
-                    Sign in with your account credentials to continue.
+                    Masuk dengan akun Anda untuk melanjutkan.
                 </p>
             </div>
 
@@ -81,7 +81,7 @@
                     type="submit"
                     class="w-full cursor-pointer rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-xs transition hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/30"
                 >
-                    Log in
+                    Masuk
                 </button>
             </form>
         </div>

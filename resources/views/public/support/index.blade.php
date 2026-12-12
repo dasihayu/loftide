@@ -10,14 +10,14 @@
 
 <x-layouts.public
     :title="'Live Support — ' . $siteSettings->site_name"
-    :metaDescription="'Open a live support ticket with ' . $siteSettings->site_name . ' using just your email and phone number. No account required.'"
+    :metaDescription="'Buka tiket support langsung dengan ' . $siteSettings->site_name . ' hanya dengan email dan nomor telepon. Tanpa perlu akun.'"
 >
     <section class="border-b border-line bg-surface">
         <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
             <div class="inline-flex items-center gap-2 rounded-full border border-line bg-surface-subtle px-3 py-1 font-mono text-[11px] font-medium text-primary">
                 <span class="h-1.5 w-1.5 rounded-full {{ $availableAgentsCount > 0 ? 'bg-success' : 'bg-line-strong' }}"></span>
                 <span>
-                    {{ $availableAgentsCount > 0 ? "{$availableAgentsCount} Support Specialist" . ($availableAgentsCount > 1 ? 's' : '') . ' Online' : 'Support Team Offline · Tickets Queued' }}
+                    {{ $availableAgentsCount > 0 ? $availableAgentsCount . ' Support Specialist Online' : 'Tim Dukungan Sedang Offline — Tiket Akan Diantrikan' }}
                 </span>
             </div>
 
@@ -25,7 +25,7 @@
                 Live Support Desk
             </h1>
             <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-                Start a realtime conversation with our team — no registration or password required. Just enter your email and phone number to open a private ticket.
+                Mulai percakapan real-time dengan tim kami — tanpa daftar atau kata sandi. Cukup masukkan email dan nomor telepon untuk membuka tiket privat.
             </p>
         </div>
     </section>
@@ -47,7 +47,7 @@
                         {{ $activeTicket->subject }}
                     </p>
                     <p class="mt-0.5 font-mono text-xs text-ink-muted">
-                        Your recent support session is still saved on this browser.
+                        Sesi support terbaru Anda masih tersimpan di browser ini.
                     </p>
                 </div>
 
@@ -55,7 +55,7 @@
                     href="{{ route('support.show', $activeTicket) }}"
                     class="btn-sweep btn-sweep-primary inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium sm:w-auto"
                 >
-                    <span>Resume Live Chat</span>
+                    <span>Lanjutkan Live Chat</span>
                     <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                 </a>
             </div>
@@ -67,40 +67,40 @@
                 <div class="flex flex-col justify-between border-b border-line bg-primary p-6 text-white sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0">
                     <div>
                         <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
-                            How It Works
+                            Cara Kerjanya
                         </p>
                         <h2 class="mt-3 text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">
-                            Direct access to real specialists.
+                            Akses langsung ke specialist sungguhan.
                         </h2>
 
                         <ol class="mt-6 space-y-4 border-t border-white/15 pt-6 text-sm text-primary-100">
                             <li class="flex items-start gap-3">
                                 <span class="font-mono text-xs font-semibold text-primary-300">01</span>
-                                <span>Enter your email, phone number, and topic — zero account setup needed.</span>
+                                <span>Masukkan email, nomor telepon, dan topik — tanpa perlu buat akun.</span>
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="font-mono text-xs font-semibold text-primary-300">02</span>
-                                <span>Chat in real time inside your private ticket room powered by WebSockets.</span>
+                                <span>Chat secara real-time di ruang tiket privat Anda.</span>
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="font-mono text-xs font-semibold text-primary-300">03</span>
-                                <span>Once resolved, rate your specialist so we keep our quality bar high.</span>
+                                <span>Setelah selesai, beri penilaian agar kualitas layanan kami tetap terjaga.</span>
                             </li>
                         </ol>
                     </div>
 
                     <div class="mt-8 border-t border-white/15 pt-5 font-mono text-xs text-primary-200">
-                        Target first response: <strong class="text-white">&lt; 5 minutes</strong> during studio hours.
+                        Target respons pertama: <strong class="text-white">&lt; 5 menit</strong> selama jam kerja studio.
                     </div>
                 </div>
 
                 {{-- Right New Ticket Form --}}
                 <div class="p-6 sm:p-8 lg:col-span-7">
                     <h2 class="text-lg font-semibold tracking-tight text-ink">
-                        Open a New Support Ticket
+                        Buka Tiket Support Baru
                     </h2>
                     <p class="mt-1 text-xs text-ink-muted">
-                        Your chat link is secured with a private token unique to this ticket.
+                        Link chat Anda diamankan dengan token privat yang unik untuk tiket ini.
                     </p>
 
                     <form method="POST" action="{{ route('support.store') }}" class="mt-6 space-y-4">
@@ -122,7 +122,7 @@
                                     type="email"
                                     required
                                     value="{{ old('customer_email') }}"
-                                    placeholder="you@company.com"
+                                    placeholder="anda@perusahaan.com"
                                     class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 font-mono text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                                 >
                                 @error('customer_email')
@@ -132,7 +132,7 @@
 
                             <div>
                                 <label for="customer_phone" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                    Phone / WhatsApp <span class="text-danger">*</span>
+                                    Telepon / WhatsApp <span class="text-danger">*</span>
                                 </label>
                                 <input
                                     id="customer_phone"
@@ -152,14 +152,14 @@
                         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
                                 <label for="customer_name" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                    Your Name (Optional)
+                                    Nama Anda (Opsional)
                                 </label>
                                 <input
                                     id="customer_name"
                                     name="customer_name"
                                     type="text"
                                     value="{{ old('customer_name') }}"
-                                    placeholder="Alex Morgan"
+                                    placeholder="Budi Santoso"
                                     class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                                 >
                                 @error('customer_name')
@@ -169,7 +169,7 @@
 
                             <div>
                                 <label for="category" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                    Topic <span class="text-danger">*</span>
+                                    Topik <span class="text-danger">*</span>
                                 </label>
                                 <select
                                     id="category"
@@ -215,7 +215,7 @@
                                 name="message"
                                 rows="4"
                                 required
-                                placeholder="Describe how our team can help you..."
+                                placeholder="Jelaskan bagaimana tim kami bisa membantu Anda..."
                                 class="mt-1.5 block w-full resize-y rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm leading-relaxed text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                             >{{ old('message') }}</textarea>
                             @error('message')
@@ -228,7 +228,7 @@
                                 type="submit"
                                 class="btn-sweep btn-sweep-primary inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium sm:w-auto"
                             >
-                                <span>Start Live Chat</span>
+                                <span>Mulai Live Chat</span>
                                 <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                             </button>
                         </div>

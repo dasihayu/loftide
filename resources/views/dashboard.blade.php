@@ -121,7 +121,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
                 <path stroke-linecap="round" stroke-linejoin="round" d="m3 12 9 4.5 9-4.5" />
             </svg>
-            <span>Add Project</span>
+            <span>Tambah Proyek</span>
         </a>
 
         <a
@@ -131,7 +131,7 @@
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
             </svg>
-            <span>New Blog Post</span>
+            <span>Artikel Baru</span>
         </a>
     </x-slot:actions>
 
@@ -159,7 +159,7 @@
         {{-- Top Row: 3 KPI Cards (4 Columns Each) --}}
         <x-dashboard.kpi-card
             class="lg:col-span-4"
-            label="Published Assets"
+            label="Aset Terpublikasi"
             value="20"
             unit="live"
             subvalue="12 blog · 08 projects"
@@ -249,11 +249,11 @@
                 <div class="flex items-center gap-4 text-xs text-ink-muted">
                     <span class="inline-flex items-center gap-2">
                         <span class="h-2.5 w-2.5 rounded-xs bg-primary"></span>
-                        <span>Page Views</span>
+                        <span>Kunjungan Halaman</span>
                     </span>
                     <span class="inline-flex items-center gap-2">
                         <span class="h-0.5 w-3.5 rounded-full bg-primary-400"></span>
-                        <span>Inquiry Trend</span>
+                        <span>Tren Inquiry</span>
                     </span>
                 </div>
 
@@ -261,7 +261,7 @@
                     data-chart-readout
                     class="font-mono text-xs tabular-nums text-ink-muted"
                 >
-                    Hover chart to inspect daily metrics
+                    Hover chart untuk melihat metrik harian
                 </div>
             </div>
 
@@ -312,7 +312,7 @@
                     </div>
                     <div class="border-l border-line pl-4">
                         <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                            Lead Inquiries
+                            Pertanyaan Masuk
                         </p>
                         <p data-stat-leads class="mt-1 font-mono text-sm font-semibold tabular-nums text-primary-700">
                             56 leads
@@ -337,7 +337,7 @@
             <div class="space-y-3">
                 <x-dashboard.alert-item
                     variant="danger"
-                    title="3 Unanswered Client Inquiries"
+                    title="3 Pertanyaan Klien Belum Dijawab"
                     detail="Oldest inquiry from Nusantara FinTech has been waiting 18h without a reply."
                     timestamp="18h"
                     actionLabel="Open inbox"
@@ -364,7 +364,7 @@
 
                 <x-dashboard.alert-item
                     variant="neutral"
-                    title="Landing Hero Copy Draft"
+                    title="Draf Teks Hero Landing Page"
                     detail="Updated enterprise stack highlights saved as draft pending review."
                     timestamp="2d ago"
                 />
@@ -382,7 +382,7 @@
             <x-slot:headerActions>
                 <div
                     role="tablist"
-                    aria-label="Filter content type"
+                    aria-label="Filter jenis konten"
                     class="inline-flex rounded-lg border border-line bg-surface-subtle p-0.5"
                 >
                     <button
@@ -392,7 +392,7 @@
                         data-ledger-filter="all"
                         class="cursor-pointer rounded-md bg-surface px-2.5 py-1 font-mono text-xs font-semibold text-primary-800 shadow-2xs ring-1 ring-line transition"
                     >
-                        All (6)
+                        Semua (6)
                     </button>
                     <button
                         type="button"
@@ -410,7 +410,7 @@
                         data-ledger-filter="project"
                         class="cursor-pointer rounded-md px-2.5 py-1 font-mono text-xs font-medium text-ink-muted transition hover:text-ink"
                     >
-                        Projects (3)
+                        Proyek (3)
                     </button>
                 </div>
             </x-slot:headerActions>
@@ -419,11 +419,11 @@
                 <table class="w-full border-collapse text-left text-sm">
                     <thead>
                         <tr class="border-b border-line bg-surface-subtle/70 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
-                            <th class="px-5 py-3">Entry</th>
-                            <th class="px-4 py-3">Type</th>
+                            <th class="px-5 py-3">Entri</th>
+                            <th class="px-4 py-3">Tipe</th>
                             <th class="px-4 py-3">Status</th>
-                            <th class="px-4 py-3 text-right">Views</th>
-                            <th class="px-5 py-3 text-right">Updated</th>
+                            <th class="px-4 py-3 text-right">Dilihat</th>
+                            <th class="px-5 py-3 text-right">Diperbarui</th>
                         </tr>
                     </thead>
                     <tbody data-ledger-body>
@@ -574,7 +574,7 @@
                         Compose Email
                     </h2>
                     <p class="font-mono text-[11px] text-ink-muted">
-                        From: hello@loftide.com
+                        From: loftides@gmail.com
                     </p>
                 </div>
 
@@ -601,7 +601,7 @@
                             name="channel"
                             class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                         >
-                            <option value="direct">Direct Client Reply</option>
+                            <option value="direct">Balasan Langsung ke Klien</option>
                             <option value="broadcast">Newsletter Broadcast (184 contacts)</option>
                             <option value="proposal">Project Proposal Follow-Up</option>
                         </select>
@@ -653,7 +653,7 @@
                         data-close-composer
                         class="cursor-pointer rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
                     >
-                        Cancel
+                        Batal
                     </button>
                     <button
                         type="submit"

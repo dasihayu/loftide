@@ -18,7 +18,7 @@ class AuthenticationTest extends TestCase
 
         $response
             ->assertOk()
-            ->assertSee('Log in')
+            ->assertSee('Masuk')
             ->assertDontSee('Register');
     }
 

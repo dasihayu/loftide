@@ -100,7 +100,7 @@ class InquiryController extends Controller
 
         return redirect()
             ->route('inquiries.show', $inquiry)
-            ->with('status', "Reply sent to {$inquiry->email}.");
+            ->with('status', "Balasan terkirim ke {$inquiry->email}.");
     }
 
     /**
@@ -123,7 +123,7 @@ class InquiryController extends Controller
             'read_at' => $newStatus === InquiryStatus::Unread ? null : ($inquiry->read_at ?? now()),
         ]);
 
-        return back()->with('status', "Inquiry marked as {$newStatus->label()}.");
+        return back()->with('status', "Pertanyaan ditandai sebagai {$newStatus->label()}.");
     }
 
     /**
@@ -136,6 +136,6 @@ class InquiryController extends Controller
 
         return redirect()
             ->route('inquiries.index')
-            ->with('status', "Inquiry from {$sender} deleted.");
+            ->with('status', "Pertanyaan dari {$sender} dihapus.");
     }
 }

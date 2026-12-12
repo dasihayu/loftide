@@ -76,7 +76,7 @@ class PostManagementTest extends TestCase
         $this->actingAs($user)
             ->get(route('posts.create'))
             ->assertOk()
-            ->assertSee('New Blog Post');
+            ->assertSee('Artikel Baru');
 
         $response = $this->actingAs($user)->post(route('posts.store'), [
             'title' => 'Modular Monoliths in Laravel 13',

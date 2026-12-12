@@ -20,7 +20,7 @@
             'items' => [
                 [
                     'key' => 'dashboard',
-                    'label' => 'Overview',
+                    'label' => 'Ringkasan',
                     'href' => route('dashboard'),
                     'badge' => null,
                     'icon' => 'grid',
@@ -28,7 +28,7 @@
                 ],
                 [
                     'key' => 'landing',
-                    'label' => 'Landing Page',
+                    'label' => 'Halaman Utama',
                     'href' => route('home'),
                     'badge' => 'LIVE',
                     'badgeTone' => 'live',
@@ -39,11 +39,11 @@
             ],
         ],
         [
-            'label' => 'Publishing',
+            'label' => 'Publikasi',
             'items' => [
                 [
                     'key' => 'blog',
-                    'label' => 'Blog Posts',
+                    'label' => 'Artikel Blog',
                     'href' => route('posts.index'),
                     'badge' => str_pad((string) \App\Models\Post::query()->count(), 2, '0', STR_PAD_LEFT),
                     'badgeTone' => 'muted',
@@ -52,7 +52,7 @@
                 ],
                 [
                     'key' => 'projects',
-                    'label' => 'Projects',
+                    'label' => 'Proyek',
                     'href' => route('projects.index'),
                     'badge' => str_pad((string) \App\Models\Project::query()->count(), 2, '0', STR_PAD_LEFT),
                     'badgeTone' => 'muted',
@@ -62,7 +62,7 @@
             ],
         ],
         [
-            'label' => 'Communication',
+            'label' => 'Komunikasi',
             'items' => [
                 [
                     'key' => 'support',
@@ -75,7 +75,7 @@
                 ],
                 [
                     'key' => 'support_reports',
-                    'label' => 'CS KPI Reports',
+                    'label' => 'Laporan KPI CS',
                     'href' => route('dashboard.support.reports'),
                     'badge' => null,
                     'icon' => 'chart',
@@ -83,7 +83,7 @@
                 ],
                 [
                     'key' => 'inbox',
-                    'label' => 'Inbox & Leads',
+                    'label' => 'Inbox & Prospek',
                     'href' => route('inquiries.index'),
                     'badge' => str_pad((string) \App\Models\Inquiry::query()->unread()->count(), 2, '0', STR_PAD_LEFT),
                     'badgeTone' => \App\Models\Inquiry::query()->unread()->count() > 0 ? 'accent' : 'muted',
@@ -93,11 +93,11 @@
             ],
         ],
         [
-            'label' => 'System',
+            'label' => 'Sistem',
             'items' => [
                 [
                     'key' => 'settings',
-                    'label' => 'Settings',
+                    'label' => 'Pengaturan',
                     'href' => route('settings.edit'),
                     'badge' => null,
                     'icon' => 'sliders',
@@ -138,7 +138,7 @@
                             {{ $siteSettings->site_name }}
                         </span>
                         <span class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-muted">
-                            Studio CMS
+                            CMS Studio
                         </span>
                     </span>
                 </a>
@@ -299,8 +299,8 @@
                             @csrf
                             <button
                                 type="submit"
-                                title="Log out"
-                                aria-label="Log out"
+                                title="Keluar"
+                                aria-label="Keluar"
                                 class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink-muted transition hover:border-danger/30 hover:bg-danger-soft hover:text-danger"
                             >
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">

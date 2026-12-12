@@ -13,11 +13,11 @@ enum TicketStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Open => 'Open',
-            self::InProgress => 'In Progress',
-            self::WaitingCustomer => 'Waiting Customer',
-            self::Resolved => 'Resolved',
-            self::Closed => 'Closed',
+            self::Open => 'Baru',
+            self::InProgress => 'Sedang diproses',
+            self::WaitingCustomer => 'Menunggu pelanggan',
+            self::Resolved => 'Selesai',
+            self::Closed => 'Ditutup',
         };
     }
 

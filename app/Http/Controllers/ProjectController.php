@@ -88,7 +88,7 @@ class ProjectController extends Controller
 
         return redirect()
             ->route('projects.index')
-            ->with('status', "Project \"{$project->title}\" created.");
+            ->with('status', "Proyek \"{$project->title}\" berhasil dibuat.");
     }
 
     /**
@@ -133,7 +133,7 @@ class ProjectController extends Controller
 
         return redirect()
             ->route('projects.index')
-            ->with('status', "Project \"{$project->title}\" updated.");
+            ->with('status', "Proyek \"{$project->title}\" berhasil diperbarui.");
     }
 
     /**
@@ -167,6 +167,6 @@ class ProjectController extends Controller
 
         return redirect()
             ->route('projects.index')
-            ->with('status', "Project \"{$title}\" deleted.");
+            ->with('status', "Proyek \"{$title}\" dihapus.");
     }
 }

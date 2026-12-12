@@ -18,11 +18,11 @@ class ExampleTest extends TestCase
             ->assertOk()
             ->assertSee('Loftide')
             ->assertSee('Software & Creative Studio')
-            ->assertSee('Turning ideas into digital experiences.')
-            ->assertSee('Start a Project')
+            ->assertSee('Mengubah ide menjadi pengalaman digital.')
+            ->assertSee('Mulai Proyek')
             ->assertSee(config('loftide.location'))
             ->assertSee('wa.me/')
-            ->assertSee('instagram.com/loftide')
+            ->assertSee('instagram.com/loftidestudio')
             ->assertDontSee('Tide Telemetry');
     }
 

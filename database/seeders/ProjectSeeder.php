@@ -19,17 +19,17 @@ class ProjectSeeder extends Seeder
                 'slug' => 'karyapay-merchant-portal-core-api',
                 'client_name' => 'PT KaryaPay Digital',
                 'category' => 'FinTech',
-                'summary' => 'Real-time settlement portal, webhook orchestration, and ledger reconciliation engine handling 120k+ daily merchant transactions.',
+                'summary' => 'Portal penyelesaian transaksi real-time, orkestrasi webhook, dan rekonsiliasi buku besar yang menangani lebih dari 120 ribu transaksi harian.',
                 'description' => <<<'HTML'
-<h2>Challenge</h2>
-<p>KaryaPay needed to replace a fragmented legacy settlement system that struggled during end-of-month merchant payout spikes and lacked reliable webhook auditing.</p>
-<h2>Engineering Solution</h2>
+<h2>Tantangan</h2>
+<p>KaryaPay perlu mengganti sistem penyelesaian transaksi lama yang terpecah-pecah, kewalahan saat lonjakan pembayaran akhir bulan, dan tidak memiliki audit webhook yang andal.</p>
+<h2>Solusi Rekayasa</h2>
 <ul>
-<li>Designed an <strong>idempotent webhook ingestion pipeline</strong> backed by Redis queues and PostgreSQL advisory locks.</li>
-<li>Implemented a double-entry settlement ledger with automated reconciliation checks every 5 minutes.</li>
-<li>Built a sub-second merchant operations dashboard with exportable payout statements.</li>
+<li>Merancang <strong>jalur pemrosesan webhook idempoten</strong> dengan antrean Redis dan kunci advisory PostgreSQL.</li>
+<li>Menerapkan buku besar penyelesaian transaksi berpasangan dengan pemeriksaan rekonsiliasi otomatis setiap 5 menit.</li>
+<li>Membangun dashboard operasional pedagang dengan waktu respons di bawah satu detik dan laporan pembayaran yang dapat diunduh.</li>
 </ul>
-<blockquote><p>Result: 99.98% settlement SLA across 120,000+ daily transactions with zero reconciliation drift.</p></blockquote>
+<blockquote><p>Hasil: SLA penyelesaian transaksi 99,98% untuk lebih dari 120.000 transaksi harian tanpa selisih rekonsiliasi.</p></blockquote>
 HTML,
                 'tech_stack' => ['Laravel', 'PostgreSQL', 'Redis', 'Tailwind CSS'],
                 'live_url' => 'https://karyapay.example.com',
@@ -44,15 +44,15 @@ HTML,
                 'slug' => 'medlink-telehealth-platform-redesign',
                 'client_name' => 'Velora Health',
                 'category' => 'HealthTech',
-                'summary' => 'HIPAA-aligned patient booking, clinician scheduling, and e-prescription workspace built for multi-clinic networks.',
+                'summary' => 'Pemesanan pasien, jadwal tenaga medis, dan ruang kerja resep elektronik yang dirancang untuk jaringan multiklinik.',
                 'description' => <<<'HTML'
-<h2>Overview</h2>
-<p>Modernized MedLink's legacy booking portal into a unified multi-clinic telehealth workspace connecting patients, physicians, and partner pharmacies.</p>
-<h2>Key Deliverables</h2>
+<h2>Gambaran Umum</h2>
+<p>Memodernisasi portal pemesanan lama MedLink menjadi ruang kerja telemedis multiklinik terpadu yang menghubungkan pasien, dokter, dan apotek mitra.</p>
+<h2>Hasil Utama</h2>
 <ul>
-<li>Streamlined mobile-first intake flow that cut patient booking drop-off by <strong>34%</strong>.</li>
-<li>Real-time clinician schedule matrix with automatic timezone and slot conflict guards.</li>
-<li>Encrypted consultation notes and structured e-prescription fulfillment tracking.</li>
+<li>Menyederhanakan alur pendaftaran yang mengutamakan mobile dan mengurangi pasien batal memesan sebesar <strong>34%</strong>.</li>
+<li>Menyediakan jadwal tenaga medis real-time dengan pengaturan zona waktu dan pencegahan benturan jadwal otomatis.</li>
+<li>Mengenkripsi catatan konsultasi dan menyediakan pelacakan pemenuhan resep elektronik.</li>
 </ul>
 HTML,
                 'tech_stack' => ['Laravel', 'Livewire', 'MySQL', 'WebRTC'],

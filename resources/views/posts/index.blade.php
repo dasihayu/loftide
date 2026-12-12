@@ -1,17 +1,17 @@
 @php
     $filterTabs = [
-        ['key' => 'all', 'label' => 'All', 'count' => $counts['all']],
-        ['key' => 'published', 'label' => 'Published', 'count' => $counts['published']],
-        ['key' => 'draft', 'label' => 'Draft', 'count' => $counts['draft']],
-        ['key' => 'scheduled', 'label' => 'Scheduled', 'count' => $counts['scheduled']],
+        ['key' => 'all', 'label' => 'Semua', 'count' => $counts['all']],
+        ['key' => 'published', 'label' => 'Dipublikasikan', 'count' => $counts['published']],
+        ['key' => 'draft', 'label' => 'Draf', 'count' => $counts['draft']],
+        ['key' => 'scheduled', 'label' => 'Terjadwal', 'count' => $counts['scheduled']],
         ['key' => 'missing_seo', 'label' => 'Missing SEO', 'count' => $counts['missing_seo']],
     ];
 @endphp
 
 <x-layouts.dashboard
-    :title="'Blog Posts - ' . config('app.name', 'Loftide')"
+    :title="'Artikel Blog - ' . config('app.name', 'Loftide')"
     section="Publishing"
-    heading="Blog Posts"
+    heading="Artikel Blog"
     description="Write engineering notes, manage publication schedules, and audit SEO metadata for loftide.com."
     active="blog"
 >
@@ -23,7 +23,7 @@
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
             </svg>
-            <span>New Blog Post</span>
+            <span>Artikel Baru</span>
         </a>
     </x-slot:actions>
 
@@ -58,7 +58,7 @@
         </x-dashboard.kpi-card>
 
         <x-dashboard.kpi-card
-            label="Published Live"
+            label="Sudah Live"
             :value="str_pad((string) $counts['published'], 2, '0', STR_PAD_LEFT)"
             unit="live"
             subvalue="Indexed on loftide.com/blog"
@@ -78,7 +78,7 @@
             :value="str_pad((string) $counts['missing_seo'], 2, '0', STR_PAD_LEFT)"
             unit="posts"
             subvalue="Missing OG image or meta description"
-            :delta="$counts['missing_seo'] > 0 ? 'Action needed' : 'All healthy'"
+            :delta="$counts['missing_seo'] > 0 ? 'Perlu tindakan' : 'Aman'"
             :deltaTone="$counts['missing_seo'] > 0 ? 'danger' : 'positive'"
         >
             <x-slot:icon>
@@ -127,8 +127,8 @@
                             type="search"
                             name="search"
                             value="{{ $search }}"
-                            placeholder="Search title, category, slug..."
-                            aria-label="Search blog posts"
+                            placeholder="Cari judul, kategori, slug..."
+                            aria-label="Cari artikel blog"
                             class="w-full rounded-lg border border-line bg-surface py-1.5 pr-3 pl-8 text-xs text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20 sm:w-64"
                         >
                         <svg class="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -157,10 +157,10 @@
                     </svg>
                 </span>
                 <h3 class="mt-4 text-base font-semibold text-ink">
-                    {{ $search !== '' || $activeFilter !== 'all' ? 'No matching blog posts found' : 'No blog posts yet' }}
+                    {{ $search !== '' || $activeFilter !== 'all' ? 'Tidak ada artikel yang cocok' : 'Belum ada artikel' }}
                 </h3>
                 <p class="mt-1 max-w-sm text-sm text-ink-muted">
-                    {{ $search !== '' || $activeFilter !== 'all' ? 'Try adjusting your search query or switching filter.' : 'Draft your first engineering article or technical note for loftide.com.' }}
+                    {{ $search !== '' || $activeFilter !== 'all' ? 'Coba ubah kata kunci pencarian atau ganti filter.' : 'Tulis artikel engineering atau catatan teknis pertama Anda untuk loftide.com.' }}
                 </p>
                 <div class="mt-5 flex items-center gap-2.5">
                     @if ($search !== '' || $activeFilter !== 'all')
@@ -175,7 +175,7 @@
                         href="{{ route('posts.create') }}"
                         class="rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover"
                     >
-                        New Blog Post
+                        Artikel Baru
                     </a>
                 </div>
             </div>
@@ -185,12 +185,12 @@
                     <thead>
                         <tr class="border-b border-line bg-surface-subtle/70 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted">
                             <th class="px-5 py-3">Article</th>
-                            <th class="px-4 py-3">Category &amp; Tags</th>
+                            <th class="px-4 py-3">Kategori &amp; Tags</th>
                             <th class="px-4 py-3">Read</th>
                             <th class="px-4 py-3">SEO</th>
                             <th class="px-4 py-3">Status</th>
                             <th class="px-4 py-3 text-right">Date</th>
-                            <th class="px-5 py-3 text-right">Actions</th>
+                            <th class="px-5 py-3 text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -296,7 +296,7 @@
                                         <form
                                             method="POST"
                                             action="{{ route('posts.destroy', $post) }}"
-                                            onsubmit="return confirm('Delete post {{ addslashes($post->title) }}? This action cannot be undone.');"
+                                            onsubmit="return confirm('Hapus artikel {{ addslashes($post->title) }}? Tindakan ini tidak bisa dibatalkan.');"
                                         >
                                             @csrf
                                             @method('DELETE')

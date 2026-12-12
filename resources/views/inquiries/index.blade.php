@@ -1,10 +1,10 @@
 @php
     $statusTabs = [
-        ['key' => 'all', 'label' => 'All', 'count' => $counts['all']],
-        ['key' => 'unread', 'label' => 'Unread', 'count' => $counts['unread']],
-        ['key' => 'read', 'label' => 'Read', 'count' => $counts['read']],
+        ['key' => 'all', 'label' => 'Semua', 'count' => $counts['all']],
+        ['key' => 'unread', 'label' => 'Belum dibaca', 'count' => $counts['unread']],
+        ['key' => 'read', 'label' => 'Sudah dibaca', 'count' => $counts['read']],
         ['key' => 'replied', 'label' => 'Replied', 'count' => $counts['replied']],
-        ['key' => 'archived', 'label' => 'Archived', 'count' => $counts['archived']],
+        ['key' => 'archived', 'label' => 'Diarsipkan', 'count' => $counts['archived']],
     ];
 @endphp
 
@@ -30,7 +30,7 @@
     {{-- Top 3-Column KPI Strip --}}
     <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
         <x-dashboard.kpi-card
-            label="Unread Inquiries"
+            label="Pertanyaan Belum Dibaca"
             :value="str_pad((string) $counts['unread'], 2, '0', STR_PAD_LEFT)"
             unit="waiting"
             subvalue="Requires first response"
@@ -79,7 +79,7 @@
     {{-- Inquiries Table Panel --}}
     <x-dashboard.panel
         class="mt-6"
-        title="Client Inquiries"
+        title="Pertanyaan Klien"
         subtitle="Click any thread to inspect full details and send a direct email reply."
         :flush="true"
     >
@@ -112,8 +112,8 @@
                             type="search"
                             name="search"
                             value="{{ $search }}"
-                            placeholder="Search lead, company, subject..."
-                            aria-label="Search inquiries"
+                            placeholder="Cari nama, perusahaan, subjek..."
+                            aria-label="Cari pertanyaan"
                             class="w-full rounded-lg border border-line bg-surface py-1.5 pr-3 pl-8 text-xs text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20 sm:w-64"
                         >
                         <svg class="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -141,10 +141,10 @@
                     </svg>
                 </span>
                 <h3 class="mt-4 text-base font-semibold text-ink">
-                    {{ $search !== '' || $activeStatus !== 'all' ? 'No matching inquiries found' : 'Inbox is empty' }}
+                    {{ $search !== '' || $activeStatus !== 'all' ? 'Tidak ada pertanyaan yang cocok' : 'Inbox kosong' }}
                 </h3>
                 <p class="mt-1 max-w-sm text-sm text-ink-muted">
-                    {{ $search !== '' || $activeStatus !== 'all' ? 'Try adjusting your search query or switching status filter.' : 'Client inquiries submitted from the Loftide landing page will appear here.' }}
+                    {{ $search !== '' || $activeStatus !== 'all' ? 'Coba ubah kata kunci pencarian atau ganti filter status.' : 'Pertanyaan klien dari halaman utama Loftide akan muncul di sini.' }}
                 </p>
                 @if ($search !== '' || $activeStatus !== 'all')
                     <a
@@ -164,7 +164,7 @@
                             <th class="px-4 py-3">Subject &amp; Message</th>
                             <th class="px-4 py-3">Status</th>
                             <th class="px-4 py-3 text-right">Received</th>
-                            <th class="px-5 py-3 text-right">Actions</th>
+                            <th class="px-5 py-3 text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -241,7 +241,7 @@
                                         <form
                                             method="POST"
                                             action="{{ route('inquiries.destroy', $inquiry) }}"
-                                            onsubmit="return confirm('Delete inquiry from {{ addslashes($inquiry->name) }}? This action cannot be undone.');"
+                                            onsubmit="return confirm('Hapus pertanyaan dari {{ addslashes($inquiry->name) }}? Tindakan ini tidak bisa dibatalkan.');"
                                         >
                                             @csrf
                                             @method('DELETE')

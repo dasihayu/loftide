@@ -1,6 +1,6 @@
 <x-layouts.public
-    :title="$project->title . ' — Case Study — Loftide'"
-    :metaDescription="$project->summary ?: 'Engineering case study by Loftide Software Studio.'"
+    :title="$project->title . ' — Studi Kasus — Loftide'"
+    :metaDescription="$project->summary ?: 'Studi kasus engineering oleh Loftide Software Studio.'"
     :ogImage="$project->coverImageUrl()"
     ogType="article"
 >
@@ -9,7 +9,7 @@
             href="{{ route('public.projects.index') }}"
             class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
         >
-            &larr; All Selected Work
+            &larr; Semua Karya Pilihan
         </a>
 
         <header class="mt-6">
@@ -20,11 +20,11 @@
                     </span>
                 @endif
                 @if ($project->client_name)
-                    <span>Client: <strong class="font-medium text-ink">{{ $project->client_name }}</strong></span>
+                    <span>Klien: <strong class="font-medium text-ink">{{ $project->client_name }}</strong></span>
                 @endif
                 @if ($project->published_at)
                     <span>&middot;</span>
-                    <span class="tabular-nums">{{ $project->published_at->format('M Y') }}</span>
+                    <span class="tabular-nums">{{ $project->published_at->locale('id')->translatedFormat('F Y') }}</span>
                 @endif
             </div>
 
@@ -47,7 +47,7 @@
                             rel="noopener noreferrer"
                             class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover"
                         >
-                            <span>Visit Live Product</span>
+                            <span>Lihat Produk Live</span>
                             <span aria-hidden="true">&nearr;</span>
                         </a>
                     @endif
@@ -58,7 +58,7 @@
                             rel="noopener noreferrer"
                             class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
                         >
-                            <span>View Repository</span>
+                            <span>Lihat Repository</span>
                             <span aria-hidden="true">&nearr;</span>
                         </a>
                     @endif
@@ -79,7 +79,7 @@
         @if (is_array($project->tech_stack) && count($project->tech_stack) > 0)
             <div class="mt-8 rounded-2xl border border-line bg-surface p-5">
                 <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                    Technical Stack
+                    Teknologi yang Dipakai
                 </p>
                 <div class="mt-3 flex flex-wrap gap-2">
                     @foreach ($project->tech_stack as $tech)
@@ -103,24 +103,24 @@
         <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-primary-900 bg-primary p-5 text-white sm:mt-10 sm:flex-row sm:items-center sm:p-8">
             <div>
                 <h2 class="text-lg font-semibold tracking-tight text-white">
-                    Planning a similar platform or architecture upgrade?
+                    Ingin membangun platform serupa atau upgrade arsitektur?
                 </h2>
                 <p class="mt-1 text-sm text-primary-100/85">
-                    Talk directly with the engineers who build systems like this.
+                    Bicara langsung dengan engineer yang membangun sistem seperti ini.
                 </p>
             </div>
             <a
                 href="{{ route('home') }}#contact"
                 class="w-full shrink-0 rounded-xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-primary-900 transition hover:bg-primary-50 sm:w-auto"
             >
-                Start a Project &rarr;
+                Mulai Proyek &rarr;
             </a>
         </div>
 
         @if ($relatedProjects->isNotEmpty())
             <section class="mt-14 border-t border-line pt-10">
                 <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted">
-                    More Case Studies
+                    Studi Kasus Lainnya
                 </h2>
                 <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
                     @foreach ($relatedProjects as $related)

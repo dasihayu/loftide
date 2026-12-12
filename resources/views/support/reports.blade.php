@@ -9,7 +9,7 @@
 @endphp
 
 <x-layouts.dashboard
-    :title="'CS KPI Reports - ' . $siteSettings->site_name"
+    :title="'Laporan KPI CS - ' . $siteSettings->site_name"
     section="Communication"
     heading="CS KPI & Reports"
     description="First Response Time (FRT), resolution speed, SLA compliance (< 5m), and CSAT ratings per support agent."
@@ -160,7 +160,7 @@
         >
             @if ($recentRatings->isEmpty())
                 <div class="p-8 text-center text-sm text-ink-muted">
-                    No customer ratings recorded for this period yet.
+                    Belum ada penilaian pelanggan untuk periode ini.
                 </div>
             @else
                 <ul class="divide-y divide-line">
@@ -208,7 +208,7 @@
             <x-dashboard.panel
                 class="lg:col-span-5"
                 title="Add Support Agent"
-                subtitle="Create a new CS or Admin login account for live chat."
+                subtitle="Buat akun login CS atau Admin baru untuk live chat."
             >
                 <form method="POST" action="{{ route('dashboard.support.agents.store') }}" class="space-y-4">
                     @csrf
@@ -260,7 +260,7 @@
                                 type="password"
                                 required
                                 minlength="8"
-                                placeholder="Min 8 chars"
+                                placeholder="Min 8 karakter"
                                 class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                             >
                             @error('password')
@@ -290,7 +290,7 @@
                         type="submit"
                         class="w-full cursor-pointer rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white transition hover:bg-primary-hover"
                     >
-                        Create Support Account
+                        Buat Akun Support
                     </button>
                 </form>
             </x-dashboard.panel>
