@@ -1,3 +1,5 @@
+import './echo';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const CHART_DATASETS = {
@@ -1220,6 +1222,329 @@ function initCapabilityAccordion() {
     });
 }
 
+function initSupportChat() {
+    const root = document.querySelector('[data-support-chat]');
+    if (!root) {
+        return;
+    }
+
+    const role = root.getAttribute('data-chat-role') ?? 'customer';
+    const token = root.getAttribute('data-ticket-token') ?? '';
+    const messagesUrl = root.getAttribute('data-messages-url') ?? '';
+    const sendUrl = root.getAttribute('data-send-url') ?? '';
+    const messagesWrap = root.querySelector('[data-chat-messages]');
+    const form = root.querySelector('[data-chat-form]');
+    const input = root.querySelector('[data-chat-input]');
+    const submitBtn = root.querySelector('[data-chat-submit]');
+    const errorEl = root.querySelector('[data-chat-error]');
+    const statusLabel = root.querySelector('[data-chat-status-label]');
+    const statusDot = root.querySelector('[data-chat-status-dot]');
+    const agentEl = root.querySelector('[data-chat-agent]');
+    const connectionEl = root.querySelector('[data-chat-connection]');
+    const ratingPanel = root.querySelector('[data-rating-panel]');
+    const composerWrap = root.querySelector('[data-chat-composer-wrap]');
+    const closedWrap = root.querySelector('[data-chat-closed-wrap]');
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
+
+    if (!messagesWrap) {
+        return;
+    }
+
+    let lastMessageId = Number(root.getAttribute('data-last-message-id') ?? 0);
+    let isSocketConnected = false;
+
+    const scrollToBottom = () => {
+        messagesWrap.scrollTop = messagesWrap.scrollHeight;
+    };
+
+    const setConnectionBadge = (text, connected) => {
+        if (!connectionEl) {
+            return;
+        }
+        const dotClass = connected ? 'bg-success' : 'bg-primary-300';
+        connectionEl.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${dotClass}"></span><span>${escapeHtml(text)}</span>`;
+    };
+
+    const appendMessage = (msg) => {
+        if (!msg || !msg.id) {
+            return;
+        }
+
+        if (messagesWrap.querySelector(`[data-message-id="${msg.id}"]`)) {
+            return;
+        }
+
+        lastMessageId = Math.max(lastMessageId, Number(msg.id));
+
+        const wrapper = document.createElement('div');
+        wrapper.setAttribute('data-message-id', String(msg.id));
+
+        if (msg.sender_type === 'system') {
+            wrapper.className = 'flex justify-center';
+            wrapper.innerHTML = `<span class="rounded-full border border-line bg-surface px-3.5 py-1 text-center font-mono text-[11px] text-ink-muted">${escapeHtml(msg.body)}</span>`;
+        } else {
+            const isOwn = (role === 'customer' && msg.sender_type === 'customer') || (role === 'agent' && msg.sender_type === 'agent');
+            if (isOwn) {
+                wrapper.className = 'flex justify-end';
+                const ownLabel = role === 'customer' ? 'You' : msg.sender_name || 'Support';
+                wrapper.innerHTML = `<div class="max-w-[82%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-sm text-white sm:max-w-[72%]"><p class="whitespace-pre-line leading-relaxed">${escapeHtml(msg.body)}</p><p class="mt-1 text-right font-mono text-[10px] text-primary-200">${escapeHtml(ownLabel)} &middot; ${escapeHtml(msg.time_label ?? '')}</p></div>`;
+            } else {
+                wrapper.className = 'flex justify-start';
+                wrapper.innerHTML = `<div class="max-w-[82%] rounded-2xl rounded-bl-sm border border-line bg-surface px-4 py-2.5 text-sm text-ink sm:max-w-[72%]"><p class="font-mono text-[11px] font-semibold text-primary">${escapeHtml(msg.sender_name ?? 'Support')}</p><p class="mt-1 whitespace-pre-line leading-relaxed text-ink">${escapeHtml(msg.body)}</p><p class="mt-1 font-mono text-[10px] text-ink-muted">${escapeHtml(msg.time_label ?? '')}</p></div>`;
+            }
+        }
+
+        messagesWrap.appendChild(wrapper);
+        scrollToBottom();
+    };
+
+    const syncTicketState = (ticket) => {
+        if (!ticket) {
+            return;
+        }
+
+        if (statusLabel && ticket.status_label) {
+            statusLabel.textContent = ticket.status_label;
+        }
+        if (statusDot && ticket.status_dot_class) {
+            statusDot.className = `h-1.5 w-1.5 rounded-full ${ticket.status_dot_class}`;
+        }
+        if (agentEl) {
+            if (role === 'customer') {
+                agentEl.textContent = ticket.assignee_name ? `Specialist: ${ticket.assignee_name}` : 'Waiting for specialist...';
+            } else {
+                agentEl.innerHTML = `Assigned: <strong class="text-ink">${escapeHtml(ticket.assignee_name ?? 'Unassigned')}</strong>`;
+            }
+        }
+        if (ratingPanel) {
+            ratingPanel.classList.toggle('hidden', !ticket.can_be_rated);
+        }
+        if (composerWrap && closedWrap) {
+            composerWrap.classList.toggle('hidden', !ticket.is_chat_open);
+            closedWrap.classList.toggle('hidden', ticket.is_chat_open);
+        }
+    };
+
+    const syncViaHttp = async () => {
+        if (!messagesUrl || document.visibilityState === 'hidden') {
+            return;
+        }
+
+        try {
+            const response = await fetch(`${messagesUrl}?after_id=${lastMessageId}`, {
+                headers: { Accept: 'application/json' },
+            });
+            if (!response.ok) {
+                return;
+            }
+            const data = await response.json();
+            if (Array.isArray(data.messages)) {
+                data.messages.forEach(appendMessage);
+            }
+            if (data.ticket) {
+                syncTicketState(data.ticket);
+            }
+        } catch {
+            // Silent retry on next cycle.
+        }
+    };
+
+    if (window.Echo && token) {
+        try {
+            const channel = window.Echo.channel(`support.ticket.${token}`);
+            channel
+                .listen('.message.sent', (payload) => {
+                    appendMessage(payload?.message);
+                    syncTicketState(payload?.ticket);
+                })
+                .listen('.ticket.updated', (payload) => {
+                    syncTicketState(payload?.ticket);
+                });
+
+            const connection = window.Echo.connector?.pusher?.connection;
+            if (connection) {
+                const handleState = (state) => {
+                    isSocketConnected = state === 'connected';
+                    if (isSocketConnected) {
+                        setConnectionBadge('Realtime connected', true);
+                    } else if (state === 'connecting' || state === 'initialized') {
+                        setConnectionBadge('Connecting realtime...', false);
+                    } else {
+                        setConnectionBadge('Live sync active', false);
+                    }
+                };
+                handleState(connection.state);
+                connection.bind('state_change', ({ current }) => handleState(current));
+            }
+        } catch {
+            setConnectionBadge('Live sync active', false);
+        }
+    } else {
+        setConnectionBadge('Live sync active', false);
+    }
+
+    // Gentle fallback sync only while WebSocket is not actively connected.
+    window.setInterval(() => {
+        if (!isSocketConnected) {
+            syncViaHttp();
+        }
+    }, 4000);
+
+    const submitMessage = async () => {
+        if (!input || !sendUrl) {
+            return;
+        }
+        const body = input.value.trim();
+        if (body === '') {
+            return;
+        }
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+        }
+        if (errorEl) {
+            errorEl.classList.add('hidden');
+        }
+
+        try {
+            const response = await fetch(sendUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                    'X-CSRF-TOKEN': csrfToken,
+                },
+                body: JSON.stringify({ body }),
+            });
+
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.message ?? 'Unable to send message.');
+            }
+
+            input.value = '';
+            appendMessage(data.message);
+            syncTicketState(data.ticket);
+        } catch (error) {
+            if (errorEl) {
+                errorEl.textContent = error instanceof Error ? error.message : 'Unable to send message.';
+                errorEl.classList.remove('hidden');
+            }
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+            }
+            input.focus();
+        }
+    };
+
+    form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submitMessage();
+    });
+
+    input?.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            submitMessage();
+        }
+    });
+
+    scrollToBottom();
+}
+
+function initSupportAgentDeskListener() {
+    const desk = document.querySelector('[data-support-agent-desk]');
+    const alertBanner = document.querySelector('[data-agent-queue-alert]');
+    const alertText = document.querySelector('[data-agent-queue-alert-text]');
+
+    if (!desk || !alertBanner || !window.Echo) {
+        return;
+    }
+
+    const activeToken = desk.querySelector('[data-support-chat]')?.getAttribute('data-ticket-token') ?? '';
+
+    try {
+        window.Echo.private('support.agents')
+            .listen('.ticket.updated', (payload) => {
+                const ticket = payload?.ticket;
+                if (!ticket) {
+                    return;
+                }
+                if (payload.reason === 'created' || ticket.public_token !== activeToken) {
+                    if (alertText) {
+                        alertText.textContent = `Ticket ${ticket.ticket_code} (${ticket.customer_name}): ${payload.reason}.`;
+                    }
+                    alertBanner.classList.remove('hidden');
+                    alertBanner.classList.add('flex');
+                }
+            })
+            .listen('.message.sent', (payload) => {
+                const ticket = payload?.ticket;
+                const msg = payload?.message;
+                if (!ticket || !msg || msg.sender_type !== 'customer') {
+                    return;
+                }
+                if (ticket.public_token !== activeToken) {
+                    if (alertText) {
+                        alertText.textContent = `New message on ${ticket.ticket_code} from ${ticket.customer_name}.`;
+                    }
+                    alertBanner.classList.remove('hidden');
+                    alertBanner.classList.add('flex');
+                }
+            });
+    } catch {
+        // Ignore if private broadcast auth unavailable.
+    }
+}
+
+function initSupportRatingWidget() {
+    const form = document.querySelector('[data-rating-form]');
+    if (!form) {
+        return;
+    }
+
+    const scoreInput = form.querySelector('[data-rating-score-input]');
+    const stars = Array.from(form.querySelectorAll('[data-rating-star]'));
+    const labelEl = form.querySelector('[data-rating-label]');
+    const labels = {
+        1: '1 / 5 — Poor',
+        2: '2 / 5 — Fair',
+        3: '3 / 5 — Good',
+        4: '4 / 5 — Great',
+        5: '5 / 5 — Excellent',
+    };
+
+    const renderStars = (score) => {
+        stars.forEach((btn) => {
+            const val = Number(btn.getAttribute('data-rating-star'));
+            const active = val <= score;
+            btn.classList.toggle('bg-primary', active);
+            btn.classList.toggle('border-primary', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('bg-surface', !active);
+            btn.classList.toggle('border-line', !active);
+            btn.classList.toggle('text-ink-muted', !active);
+        });
+
+        if (labelEl) {
+            labelEl.textContent = labels[score] ?? `${score} / 5`;
+        }
+    };
+
+    stars.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const score = Number(btn.getAttribute('data-rating-star') ?? 5);
+            if (scoreInput) {
+                scoreInput.value = String(score);
+            }
+            renderStars(score);
+        });
+    });
+
+    renderStars(Number(scoreInput?.value ?? 5));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
     const notice = initNoticeBanner();
@@ -1236,4 +1561,15 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollReveals();
     initCapabilityAccordion();
     initSettingsWorkspace();
+    initSupportChat();
+    initSupportAgentDeskListener();
+    initSupportRatingWidget();
 });
+
+/**
+ * Echo exposes an expressive API for subscribing to channels and listening
+ * for events that are broadcast by Laravel. Echo and event broadcasting
+ * allow your team to quickly build robust real-time web applications.
+ */
+
+import './echo';

@@ -65,6 +65,23 @@
             'label' => 'Communication',
             'items' => [
                 [
+                    'key' => 'support',
+                    'label' => 'Live Support',
+                    'href' => route('dashboard.support.index'),
+                    'badge' => str_pad((string) \App\Models\SupportTicket::query()->active()->count(), 2, '0', STR_PAD_LEFT),
+                    'badgeTone' => \App\Models\SupportTicket::query()->unassigned()->count() > 0 ? 'accent' : 'muted',
+                    'icon' => 'chat',
+                    'ready' => true,
+                ],
+                [
+                    'key' => 'support_reports',
+                    'label' => 'CS KPI Reports',
+                    'href' => route('dashboard.support.reports'),
+                    'badge' => null,
+                    'icon' => 'chart',
+                    'ready' => true,
+                ],
+                [
                     'key' => 'inbox',
                     'label' => 'Inbox & Leads',
                     'href' => route('inquiries.index'),
@@ -185,6 +202,16 @@
                                                     <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" />
+                                                    </svg>
+                                                    @break
+                                                @case('chat')
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z" />
+                                                    </svg>
+                                                    @break
+                                                @case('chart')
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15v-4M12 15V7M17 15v-6" />
                                                     </svg>
                                                     @break
                                                 @case('inbox')

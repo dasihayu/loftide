@@ -29,6 +29,7 @@ class DatabaseSeeder extends Seeder
             ProjectSeeder::class,
             PostSeeder::class,
             InquirySeeder::class,
+            SupportSeeder::class,
         ]);
     }
 }

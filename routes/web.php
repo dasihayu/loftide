@@ -5,7 +5,10 @@ use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\PublicSiteController;
+use App\Http\Controllers\PublicSupportController;
 use App\Http\Controllers\SiteSettingController;
+use App\Http\Controllers\SupportDeskController;
+use App\Http\Controllers\SupportReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicSiteController::class, 'home'])->name('home');
@@ -16,6 +19,21 @@ Route::get('/blog/{post:slug}', [PublicSiteController::class, 'showPost'])->name
 Route::post('/inquiries', [PublicSiteController::class, 'storeInquiry'])
     ->middleware('throttle:5,1')
     ->name('public.inquiries.store');
+
+Route::prefix('support')->name('support.')->group(function () {
+    Route::get('/', [PublicSupportController::class, 'index'])->name('index');
+    Route::post('/tickets', [PublicSupportController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('store');
+    Route::get('/chat/{ticket:public_token}', [PublicSupportController::class, 'show'])->name('show');
+    Route::get('/chat/{ticket:public_token}/messages', [PublicSupportController::class, 'messages'])->name('messages');
+    Route::post('/chat/{ticket:public_token}/messages', [PublicSupportController::class, 'sendMessage'])
+        ->middleware('throttle:40,1')
+        ->name('messages.store');
+    Route::post('/chat/{ticket:public_token}/rating', [PublicSupportController::class, 'storeRating'])
+        ->middleware('throttle:10,1')
+        ->name('rating.store');
+});
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
@@ -44,6 +62,20 @@ Route::middleware('auth')->group(function () {
         Route::post('/{inquiry}/reply', [InquiryController::class, 'reply'])->name('reply');
         Route::patch('/{inquiry}/status', [InquiryController::class, 'updateStatus'])->name('status');
         Route::delete('/{inquiry}', [InquiryController::class, 'destroy'])->name('destroy');
+    });
+
+    Route::prefix('dashboard/support')->name('dashboard.support.')->group(function () {
+        Route::get('/', [SupportDeskController::class, 'index'])->name('index');
+        Route::patch('/availability', [SupportDeskController::class, 'toggleAvailability'])->name('availability');
+        Route::get('/reports', [SupportReportController::class, 'index'])->name('reports');
+        Route::get('/reports/export', [SupportReportController::class, 'exportCsv'])->name('reports.export');
+        Route::post('/agents', [SupportReportController::class, 'storeAgent'])->name('agents.store');
+        Route::get('/{ticket}', [SupportDeskController::class, 'show'])->name('show');
+        Route::get('/{ticket}/messages', [SupportDeskController::class, 'messages'])->name('messages');
+        Route::post('/{ticket}/messages', [SupportDeskController::class, 'sendMessage'])->name('messages.store');
+        Route::post('/{ticket}/claim', [SupportDeskController::class, 'claim'])->name('claim');
+        Route::post('/{ticket}/resolve', [SupportDeskController::class, 'resolve'])->name('resolve');
+        Route::post('/{ticket}/reopen', [SupportDeskController::class, 'reopen'])->name('reopen');
     });
 
     Route::get('dashboard/settings', [SiteSettingController::class, 'edit'])->name('settings.edit');

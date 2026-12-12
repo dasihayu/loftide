@@ -79,6 +79,12 @@
                     >
                         Blog
                     </a>
+                    <a
+                        href="{{ route('support.index') }}"
+                        class="transition hover:text-ink {{ request()->routeIs('support.*') ? 'font-semibold text-primary' : '' }}"
+                    >
+                        Support
+                    </a>
                     <a href="{{ route('home') }}#contact" class="transition hover:text-ink">
                         Contact
                     </a>
@@ -125,6 +131,12 @@
                         class="rounded-lg px-3 py-2.5 transition {{ request()->routeIs('public.blog.*') ? 'bg-primary-soft font-semibold text-primary-900' : 'text-ink-muted hover:bg-surface-muted hover:text-ink' }}"
                     >
                         Blog
+                    </a>
+                    <a
+                        href="{{ route('support.index') }}"
+                        class="rounded-lg px-3 py-2.5 transition {{ request()->routeIs('support.*') ? 'bg-primary-soft font-semibold text-primary-900' : 'text-ink-muted hover:bg-surface-muted hover:text-ink' }}"
+                    >
+                        Support
                     </a>
                     <a href="{{ route('home') }}#contact" class="rounded-lg px-3 py-2.5 text-ink-muted transition hover:bg-surface-muted hover:text-ink">
                         Contact
@@ -246,6 +258,7 @@
                             <li><a href="{{ route('home') }}#capabilities" class="transition hover:text-white">Capabilities</a></li>
                             <li><a href="{{ route('public.projects.index') }}" class="transition hover:text-white">Selected Work</a></li>
                             <li><a href="{{ route('public.blog.index') }}" class="transition hover:text-white">Engineering Blog</a></li>
+                            <li><a href="{{ route('support.index') }}" class="transition hover:text-white">Live Support</a></li>
                             <li><a href="{{ route('home') }}#contact" class="transition hover:text-white">{{ $siteSettings->hero_primary_cta_label }}</a></li>
                         </ul>
                     </div>
