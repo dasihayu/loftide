@@ -13,7 +13,7 @@
         {{-- Subtle Marine Atmospheric Radial Tint --}}
         <div
             class="pointer-events-none absolute inset-x-0 top-0 h-[360px] opacity-60 sm:h-[440px]"
-            style="background: radial-gradient(70% 60% at 72% 15%, #dceaf0 0%, rgba(255,255,255,0) 75%);"
+            style="background: radial-gradient(70% 60% at 72% 15%, #eff3f2 0%, rgba(255,255,255,0) 75%);"
             aria-hidden="true"
         ></div>
 
@@ -85,16 +85,16 @@
         {{-- Full-Width Layered Animated SVG Ocean Wave Horizon --}}
         <div class="pointer-events-none relative mt-10 h-20 w-full overflow-hidden sm:mt-16 sm:h-32" aria-hidden="true">
             <svg class="wave-layer wave-layer-deep absolute bottom-0 left-0 h-20 w-[200%] sm:h-32" viewBox="0 0 1440 120" preserveAspectRatio="none">
-                <path fill="#dceaf0" fill-opacity="0.7" d="M0,56 C180,8 540,104 720,56 C900,8 1260,104 1440,56 L1440,120 L0,120 Z" />
+                <path fill="#eff3f2" fill-opacity="0.9" d="M0,56 C180,8 540,104 720,56 C900,8 1260,104 1440,56 L1440,120 L0,120 Z" />
             </svg>
             <svg class="wave-layer wave-layer-slow absolute bottom-0 left-0 h-20 w-[200%] sm:h-32" viewBox="0 0 1440 120" preserveAspectRatio="none">
-                <path fill="#8cb8cb" fill-opacity="0.55" d="M0,66 C180,114 540,18 720,66 C900,114 1260,18 1440,66 L1440,120 L0,120 Z" />
+                <path fill="#507080" fill-opacity="0.45" d="M0,66 C180,114 540,18 720,66 C900,114 1260,18 1440,66 L1440,120 L0,120 Z" />
             </svg>
             <svg class="wave-layer wave-layer-medium absolute bottom-0 left-0 h-20 w-[200%] sm:h-32" viewBox="0 0 1440 120" preserveAspectRatio="none">
-                <path fill="#2e7391" fill-opacity="0.55" d="M0,74 C90,34 270,108 360,74 C450,34 630,108 720,74 C810,34 990,108 1080,74 C1170,34 1350,108 1440,74 L1440,120 L0,120 Z" />
+                <path fill="#205060" fill-opacity="0.68" d="M0,74 C90,34 270,108 360,74 C450,34 630,108 720,74 C810,34 990,108 1080,74 C1170,34 1350,108 1440,74 L1440,120 L0,120 Z" />
             </svg>
             <svg class="wave-layer wave-layer-fast absolute bottom-0 left-0 h-20 w-[200%] sm:h-32" viewBox="0 0 1440 120" preserveAspectRatio="none">
-                <path fill="#113a4c" d="M0,86 C180,46 540,116 720,86 C900,46 1260,116 1440,86 L1440,120 L0,120 Z" />
+                <path fill="#103040" d="M0,86 C180,46 540,116 720,86 C900,46 1260,116 1440,86 L1440,120 L0,120 Z" />
             </svg>
         </div>
     </section>
@@ -150,16 +150,16 @@
             </div>
         </div>
 
-        {{-- Smooth Layered Wave Transition Out of Deep Marine Band --}}
+        {{-- Smooth Layered Wave Transition Out of Deep Teal Band --}}
         <div class="pointer-events-none relative h-16 w-full overflow-hidden sm:h-24" aria-hidden="true">
             <svg class="wave-layer wave-layer-slow absolute bottom-0 left-0 h-16 w-[200%] sm:h-24" viewBox="0 0 1440 120" preserveAspectRatio="none">
-                <path fill="#8cb8cb" fill-opacity="0.3" d="M0,48 C180,98 540,6 720,48 C900,98 1260,6 1440,48 L1440,120 L0,120 Z" />
+                <path fill="#507080" fill-opacity="0.35" d="M0,48 C180,98 540,6 720,48 C900,98 1260,6 1440,48 L1440,120 L0,120 Z" />
             </svg>
             <svg class="wave-layer wave-layer-medium absolute bottom-0 left-0 h-16 w-[200%] sm:h-24" viewBox="0 0 1440 120" preserveAspectRatio="none">
-                <path fill="#f4f7f9" fill-opacity="0.55" d="M0,66 C90,26 270,104 360,66 C450,26 630,104 720,66 C810,26 990,104 1080,66 C1170,26 1350,104 1440,66 L1440,120 L0,120 Z" />
+                <path fill="#eff3f2" fill-opacity="0.55" d="M0,66 C90,26 270,104 360,66 C450,26 630,104 720,66 C810,26 990,104 1080,66 C1170,26 1350,104 1440,66 L1440,120 L0,120 Z" />
             </svg>
             <svg class="wave-layer wave-layer-fast absolute bottom-0 left-0 h-16 w-[200%] sm:h-24" viewBox="0 0 1440 120" preserveAspectRatio="none">
-                <path fill="#f4f7f9" d="M0,80 C180,38 540,114 720,80 C900,38 1260,114 1440,80 L1440,120 L0,120 Z" />
+                <path fill="#eff3f2" d="M0,80 C180,38 540,114 720,80 C900,38 1260,114 1440,80 L1440,120 L0,120 Z" />
             </svg>
         </div>
     </section>
@@ -206,9 +206,9 @@
                             @else
                                 <div class="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-primary-900 via-primary-800 to-primary-950 p-5 text-white">
                                     <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-25" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
-                                        <path fill="none" stroke="#bad5e1" stroke-width="1.2" d="M0,170 C90,130 160,210 260,165 C330,135 370,155 400,145" />
-                                        <path fill="none" stroke="#5594af" stroke-width="1.2" d="M0,195 C100,155 180,230 280,190 C340,165 375,180 400,170" />
-                                        <path fill="none" stroke="#dceaf0" stroke-width="1" d="M0,220 C110,185 200,245 300,210 C350,192 380,205 400,195" />
+                                        <path fill="none" stroke="#bdd0d5" stroke-width="1.2" d="M0,170 C90,130 160,210 260,165 C330,135 370,155 400,145" />
+                                        <path fill="none" stroke="#507080" stroke-width="1.2" d="M0,195 C100,155 180,230 280,190 C340,165 375,180 400,170" />
+                                        <path fill="none" stroke="#eff3f2" stroke-width="1" d="M0,220 C110,185 200,245 300,210 C350,192 380,205 400,195" />
                                     </svg>
                                     <span class="relative font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-200">
                                         {{ $project->category ?: 'Case Study' }}

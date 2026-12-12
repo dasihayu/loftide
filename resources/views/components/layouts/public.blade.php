@@ -147,13 +147,13 @@
             {{-- Layered Animated Ocean Wave Horizon --}}
             <div class="pointer-events-none relative -mt-px h-16 w-full overflow-hidden bg-surface-subtle sm:h-24" aria-hidden="true">
                 <svg class="wave-layer wave-layer-slow absolute bottom-0 left-0 h-16 w-[200%] sm:h-24" viewBox="0 0 1440 120" preserveAspectRatio="none">
-                    <path fill="#8cb8cb" fill-opacity="0.45" d="M0,56 C180,10 540,102 720,56 C900,10 1260,102 1440,56 L1440,120 L0,120 Z" />
+                    <path fill="#507080" fill-opacity="0.45" d="M0,56 C180,10 540,102 720,56 C900,10 1260,102 1440,56 L1440,120 L0,120 Z" />
                 </svg>
                 <svg class="wave-layer wave-layer-medium absolute bottom-0 left-0 h-16 w-[200%] sm:h-24" viewBox="0 0 1440 120" preserveAspectRatio="none">
-                    <path fill="#113a4c" fill-opacity="0.65" d="M0,70 C90,32 270,106 360,70 C450,32 630,106 720,70 C810,32 990,106 1080,70 C1170,32 1350,106 1440,70 L1440,120 L0,120 Z" />
+                    <path fill="#205060" fill-opacity="0.72" d="M0,70 C90,32 270,106 360,70 C450,32 630,106 720,70 C810,32 990,106 1080,70 C1170,32 1350,106 1440,70 L1440,120 L0,120 Z" />
                 </svg>
                 <svg class="wave-layer wave-layer-fast absolute bottom-0 left-0 h-16 w-[200%] sm:h-24" viewBox="0 0 1440 120" preserveAspectRatio="none">
-                    <path fill="#081e28" d="M0,84 C180,44 540,116 720,84 C900,44 1260,116 1440,84 L1440,120 L0,120 Z" />
+                    <path fill="#071923" d="M0,84 C180,44 540,116 720,84 C900,44 1260,116 1440,84 L1440,120 L0,120 Z" />
                 </svg>
             </div>
 

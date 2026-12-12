@@ -276,18 +276,18 @@
                 >
                     <defs>
                         <linearGradient id="loftideAreaFill" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#113a4c" stop-opacity="0.22" />
-                            <stop offset="100%" stop-color="#113a4c" stop-opacity="0.01" />
+                            <stop offset="0%" stop-color="#205060" stop-opacity="0.24" />
+                            <stop offset="100%" stop-color="#205060" stop-opacity="0.01" />
                         </linearGradient>
                     </defs>
 
                     <g data-chart-grid></g>
                     <path data-chart-area fill="url(#loftideAreaFill)" d="" />
-                    <path data-chart-line fill="none" stroke="#113a4c" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" d="" />
-                    <path data-chart-secondary fill="none" stroke="#5594af" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round" d="" />
+                    <path data-chart-line fill="none" stroke="#103040" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" d="" />
+                    <path data-chart-secondary fill="none" stroke="#507080" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round" d="" />
                     <g data-chart-axes></g>
-                    <line data-chart-crosshair x1="0" y1="16" x2="0" y2="214" stroke="#113a4c" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
-                    <circle data-chart-dot cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#113a4c" stroke-width="2.5" opacity="0" />
+                    <line data-chart-crosshair x1="0" y1="16" x2="0" y2="214" stroke="#103040" stroke-width="1" stroke-dasharray="3 3" opacity="0" />
+                    <circle data-chart-dot cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#103040" stroke-width="2.5" opacity="0" />
                     <g data-chart-hitboxes></g>
                 </svg>
             </div>

@@ -217,7 +217,7 @@ function initTrafficChart() {
                     y1: y.toFixed(2),
                     x2: bounds.right,
                     y2: y.toFixed(2),
-                    stroke: '#d4e1e8',
+                    stroke: '#d3dfe0',
                     'stroke-width': step === 0 ? '1.25' : '1',
                 })
             );
@@ -226,7 +226,7 @@ function initTrafficChart() {
                 x: bounds.left - 10,
                 y: (y + 3.5).toFixed(2),
                 'text-anchor': 'end',
-                fill: '#506975',
+                fill: '#507080',
                 'font-size': '10.5',
                 'font-family': 'JetBrains Mono, ui-monospace, monospace',
             });
@@ -241,7 +241,7 @@ function initTrafficChart() {
                     x: point.x.toFixed(2),
                     y: bounds.bottom + 22,
                     'text-anchor': index === 0 ? 'start' : index === coords.length - 1 ? 'end' : 'middle',
-                    fill: '#506975',
+                    fill: '#507080',
                     'font-size': '10.5',
                     'font-family': 'JetBrains Mono, ui-monospace, monospace',
                 });

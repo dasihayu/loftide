@@ -9,39 +9,41 @@
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
         'Courier New', monospace;
 
-    /* Brand Marine Palette (derived from Loftide logo #113a4c) */
-    --color-primary-50: #f0f6f9;
-    --color-primary-100: #dceaf0;
-    --color-primary-200: #bad5e1;
-    --color-primary-300: #8cb8cb;
-    --color-primary-400: #5594af;
-    --color-primary-500: #2e7391;
-    --color-primary-600: #1e5771;
-    --color-primary-700: #16475d;
-    --color-primary-800: #113a4c;
-    --color-primary-900: #0d2e3d;
-    --color-primary-950: #081e28;
+    /* Loftide Brand Palette: Deep Teal (#103040), Ocean Teal (#205060), Muted Blue (#507080), Mist (#EFF3F2) */
+    --color-primary-50: #eff3f2;
+    --color-primary-100: #dce6e7;
+    --color-primary-200: #bdd0d5;
+    --color-primary-300: #8ea9b3;
+    --color-primary-400: #6b8b98;
+    --color-primary-500: #507080;
+    --color-primary-600: #356070;
+    --color-primary-700: #205060;
+    --color-primary-800: #103040;
+    --color-primary-900: #0b2431;
+    --color-primary-950: #071923;
 
-    /* Semantic Primary Tokens */
+    /* Semantic Brand Tokens */
     --color-primary: var(--color-primary-800);
-    --color-primary-hover: var(--color-primary-900);
+    --color-primary-hover: var(--color-primary-700);
     --color-primary-soft: var(--color-primary-50);
     --color-primary-foreground: #ffffff;
+    --color-secondary: var(--color-primary-700);
+    --color-tertiary: var(--color-primary-500);
 
     /* Light Theme Surfaces, Text & Borders */
     --color-surface: #ffffff;
-    --color-surface-subtle: #f4f7f9;
-    --color-surface-muted: #e7eff3;
-    --color-ink: #0b2531;
-    --color-ink-muted: #506975;
-    --color-line: #d4e1e8;
-    --color-line-strong: #b4cad6;
+    --color-surface-subtle: #eff3f2;
+    --color-surface-muted: #e3eceb;
+    --color-ink: #103040;
+    --color-ink-muted: #507080;
+    --color-line: #d3dfe0;
+    --color-line-strong: #b4c7cb;
 
     /* Feedback Colors */
     --color-danger: #dc2626;
     --color-danger-soft: #fef2f2;
-    --color-success: #0f766e;
-    --color-success-soft: #f0f6f9;
+    --color-success: #205060;
+    --color-success-soft: #eff3f2;
 }
 
 @layer base {
@@ -379,7 +381,7 @@ html.has-reveal-ready [data-reveal].is-in {
 }
 
 .btn-sweep-primary::before {
-    background-color: var(--color-primary-950);
+    background-color: var(--color-secondary);
 }
 
 .btn-sweep-outline {
@@ -401,8 +403,8 @@ html.has-reveal-ready [data-reveal].is-in {
 /* Full-Row Color Inversion on Dark Marine Capabilities */
 .capability-row {
     border-radius: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background-color: rgba(13, 46, 61, 0.42);
+    border: 1px solid rgba(239, 243, 242, 0.16);
+    background-color: rgba(32, 80, 96, 0.36);
     color: #ffffff;
     transition:
         background-color var(--dur-short) var(--ease-loftide),
