@@ -8,6 +8,8 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\PublicOrderController;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\PublicSupportController;
+use App\Http\Controllers\ShortPageController;
+use App\Http\Controllers\ShortProductController;
 use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\SupportDeskController;
 use App\Http\Controllers\SupportReportController;
@@ -75,6 +77,18 @@ Route::middleware('auth')->group(function () {
         Route::patch('/{order}/note', [OrderController::class, 'updateNote'])->name('note');
         Route::post('/{order}/ticket', [OrderController::class, 'createTicket'])->name('ticket');
         Route::get('/{order}', [OrderController::class, 'show'])->name('show');
+    });
+
+    Route::prefix('dashboard/short')->name('short.')->group(function () {
+        Route::get('/', [ShortPageController::class, 'index'])->name('index');
+        Route::post('/pages', [ShortPageController::class, 'store'])->name('pages.store');
+        Route::put('/pages/{shortPage}', [ShortPageController::class, 'update'])->name('pages.update');
+        Route::delete('/pages/{shortPage}', [ShortPageController::class, 'destroy'])->name('pages.destroy');
+        Route::post('/upload', [ShortPageController::class, 'uploadMedia'])->name('upload');
+
+        Route::post('/products', [ShortProductController::class, 'store'])->name('products.store');
+        Route::put('/products/{shortProduct}', [ShortProductController::class, 'update'])->name('products.update');
+        Route::delete('/products/{shortProduct}', [ShortProductController::class, 'destroy'])->name('products.destroy');
     });
 
     Route::prefix('dashboard/inbox')->name('inquiries.')->group(function () {
