@@ -2,7 +2,7 @@
     <div class="flex min-h-screen flex-col items-center justify-center px-6 py-12">
         <div class="w-full max-w-md rounded-2xl border border-line bg-surface p-8 shadow-sm">
             <div class="mb-6">
-                <div class="mb-4 inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface">
+                <div class="mb-4 inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-surface">
                     <img
                         src="{{ $siteSettings->logoUrl() }}"
                         alt="{{ $siteSettings->site_name }} logo"

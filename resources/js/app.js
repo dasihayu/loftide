@@ -1092,6 +1092,74 @@ function initScrollReveals() {
     elements.forEach((el) => observer.observe(el));
 }
 
+function initProjectCarousels() {
+    document.querySelectorAll('[data-project-carousel]').forEach((carousel) => {
+        const track = carousel.querySelector('[data-project-carousel-track]');
+        const controls = carousel.querySelector('[data-project-carousel-controls]');
+        const previousButton = carousel.querySelector('[data-project-carousel-previous]');
+        const nextButton = carousel.querySelector('[data-project-carousel-next]');
+        const slides = Array.from(carousel.querySelectorAll('[data-project-carousel-slide]'));
+
+        if (!track || !controls || !previousButton || !nextButton || slides.length < 2) {
+            return;
+        }
+
+        const getStep = () => {
+            const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+
+            return slides[0].getBoundingClientRect().width + gap;
+        };
+
+        const getMaxIndex = () => {
+            const step = getStep();
+
+            if (step === 0) {
+                return 0;
+            }
+
+            return Math.max(0, Math.round((track.scrollWidth - track.clientWidth) / step));
+        };
+
+        const getCurrentIndex = () => {
+            const step = getStep();
+
+            if (step === 0) {
+                return 0;
+            }
+
+            return Math.min(getMaxIndex(), Math.max(0, Math.round(track.scrollLeft / step)));
+        };
+
+        const updateControls = () => {
+            controls.hidden = track.scrollWidth <= track.clientWidth + 1;
+        };
+
+        const scrollToIndex = (index) => {
+            const lastIndex = getMaxIndex();
+            const totalPositions = lastIndex + 1;
+            const targetIndex = (index + totalPositions) % totalPositions;
+            const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+            track.scrollTo({
+                left: targetIndex * getStep(),
+                behavior,
+            });
+        };
+
+        previousButton.addEventListener('click', () => {
+            scrollToIndex(getCurrentIndex() - 1);
+        });
+
+        nextButton.addEventListener('click', () => {
+            scrollToIndex(getCurrentIndex() + 1);
+        });
+
+        track.addEventListener('scroll', updateControls, { passive: true });
+        window.addEventListener('resize', updateControls);
+        updateControls();
+    });
+}
+
 function initSettingsWorkspace() {
     const container = document.querySelector('[data-settings-tabs]');
     if (!container) {
@@ -1559,6 +1627,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initPublicNav();
     initSmartPublicHeader();
     initScrollReveals();
+    initProjectCarousels();
     initCapabilityAccordion();
     initSettingsWorkspace();
     initSupportChat();

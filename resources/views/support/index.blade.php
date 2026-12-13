@@ -142,7 +142,12 @@
                 <div class="flex min-h-[520px] flex-col items-center justify-center p-8 text-center">
                     <p class="text-base font-semibold text-ink">No ticket selected</p>
                     <p class="mt-1 text-sm text-ink-muted">
-                        Select a ticket from the queue on the left or open <a href="{{ route('support.index') }}" target="_blank" class="text-primary underline">/support</a> to test creating one.
+                        Select a ticket from the queue on the left.
+                        @if ($siteSettings->live_support_enabled)
+                            Or open <a href="{{ route('support.index') }}" target="_blank" class="text-primary underline">/support</a> to test creating one.
+                        @else
+                            Public Live Support is disabled in Site Settings.
+                        @endif
                     </p>
                 </div>
             @else

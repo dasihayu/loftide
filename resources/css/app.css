@@ -83,6 +83,23 @@
     pointer-events: none;
 }
 
+.project-carousel-track {
+    grid-auto-columns: 100%;
+    scroll-snap-type: x mandatory;
+}
+
+@media (min-width: 40rem) {
+    .project-carousel-track {
+        grid-auto-columns: calc((100% - 1.25rem) / 2);
+    }
+}
+
+@media (min-width: 64rem) {
+    .project-carousel-track {
+        grid-auto-columns: calc((100% - 2.5rem) / 3);
+    }
+}
+
 .loftide-prose > :first-child {
     margin-top: 0;
 }

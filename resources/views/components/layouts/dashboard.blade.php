@@ -93,6 +93,20 @@
             ],
         ],
         [
+            'label' => 'Penjualan',
+            'items' => [
+                [
+                    'key' => 'orders',
+                    'label' => 'Pesanan',
+                    'href' => route('orders.index'),
+                    'badge' => str_pad((string) \App\Models\Order::query()->where('status', 'baru')->count(), 2, '0', STR_PAD_LEFT),
+                    'badgeTone' => \App\Models\Order::query()->where('status', 'baru')->count() > 0 ? 'accent' : 'muted',
+                    'icon' => 'orders',
+                    'ready' => true,
+                ],
+            ],
+        ],
+        [
             'label' => 'Sistem',
             'items' => [
                 [
@@ -126,7 +140,7 @@
             {{-- Brand Header --}}
             <div class="flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 focus:outline-none">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-surface">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface">
                         <img
                             src="{{ $siteSettings->logoUrl() }}"
                             alt="{{ $siteSettings->site_name }} logo"
@@ -223,6 +237,12 @@
                                                     <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <rect x="3" y="5" width="18" height="14" rx="2" />
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6" />
+                                                    </svg>
+                                                    @break
+                                                @case('orders')
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2Z" />
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 8h6M9 12h4" />
                                                     </svg>
                                                     @break
                                                 @case('sliders')
