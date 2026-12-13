@@ -1,11 +1,12 @@
 <?php
 
+use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Middleware\SetLocaleFromBrowser;
 use App\Http\Middleware\VerifyShortApiKey;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
-use App\Http\Middleware\SetLocaleFromBrowser;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -18,8 +19,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [SetLocaleFromBrowser::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
-        $middleware->redirectUsersTo(fn () => route('dashboard'));
+        $middleware->redirectUsersTo(fn (Request $request): string => $request->user()?->isCs()
+            ? route('dashboard.support.index')
+            : route('dashboard'));
         $middleware->alias([
+            'admin' => EnsureUserIsAdmin::class,
             'short.api.key' => VerifyShortApiKey::class,
         ]);
     })

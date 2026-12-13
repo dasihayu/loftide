@@ -1,13 +1,4 @@
 @php
-    $statusHint = match ($order->status) {
-        \App\Enums\OrderStatus::Baru => 'Pesanan sudah masuk. Tim kami akan menghubungi Anda untuk klarifikasi awal.',
-        \App\Enums\OrderStatus::Dihubungi => 'Tim kami sedang membahas kebutuhan Anda dan menyiapkan lingkup pekerjaan.',
-        \App\Enums\OrderStatus::PenawaranDikirim => 'Penawaran sudah dikirim. Periksa email Anda dan balas bila ada yang perlu disesuaikan.',
-        \App\Enums\OrderStatus::Deal => 'Pesanan disepakati. Langkah kerja berikutnya akan dikirim oleh tim kami.',
-        \App\Enums\OrderStatus::Batal => 'Pesanan ini ditutup. Hubungi kami bila ingin membuka kebutuhan baru.',
-        default => 'Status pesanan Anda akan diperbarui oleh tim kami.',
-    };
-
     $statusBorder = match ($order->status) {
         \App\Enums\OrderStatus::Deal => 'border-success/20 bg-success-soft',
         \App\Enums\OrderStatus::Batal => 'border-line bg-surface-subtle',
@@ -61,13 +52,13 @@
         <div class="space-y-5">
             <div class="rounded-2xl border border-line bg-surface p-5 sm:p-6">
                 <div class="flex items-start gap-3">
-                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary" aria-hidden="true"></span>
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {{ $order->status?->dotClass() ?? 'bg-line-strong' }}" aria-hidden="true"></span>
                     <div>
                         <h2 class="text-base font-semibold tracking-tight text-ink">
                             Status saat ini: {{ $order->statusLabel() }}
                         </h2>
                         <p class="mt-1 text-sm leading-relaxed text-ink-muted">
-                            {{ $statusHint }}
+                            {{ $order->statusDescription() }}
                         </p>
                     </div>
                 </div>

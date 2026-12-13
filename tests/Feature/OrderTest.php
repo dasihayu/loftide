@@ -71,6 +71,21 @@ class OrderTest extends TestCase
         $this->get(route('public.orders.show', ['order' => Str::random(64)]))->assertNotFound();
     }
 
+    public function test_public_order_status_page_displays_dynamic_copy_for_every_status(): void
+    {
+        $order = Order::factory()->create();
+
+        foreach (OrderStatus::cases() as $status) {
+            $order->update(['status' => $status]);
+
+            $this->get(route('public.orders.show', $order))
+                ->assertOk()
+                ->assertSee("Status saat ini: {$status->label()}")
+                ->assertSee($status->description())
+                ->assertSee($status->dotClass());
+        }
+    }
+
     public function test_order_form_rejects_invalid_fields_honeypot_and_bad_attachments(): void
     {
         Storage::fake('local');
