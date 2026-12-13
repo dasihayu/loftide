@@ -36,6 +36,27 @@ class PublicSiteTest extends TestCase
             ->assertDontSee($draftPost->title);
     }
 
+    public function test_landing_page_carousel_includes_all_featured_projects(): void
+    {
+        $projects = collect();
+
+        foreach (range(1, 8) as $number) {
+            $projects->push(Project::factory()->published()->featured()->create([
+                'title' => "Carousel Project {$number}",
+            ]));
+        }
+
+        $response = $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-project-carousel', false)
+            ->assertSee('data-project-carousel-next', false)
+            ->assertSee('data-project-carousel-previous', false);
+
+        foreach ($projects as $project) {
+            $response->assertSee($project->title);
+        }
+    }
+
     public function test_public_project_pages_serve_published_and_hide_drafts(): void
     {
         $published = Project::factory()->published()->create([

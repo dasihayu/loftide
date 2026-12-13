@@ -102,6 +102,20 @@
             ],
         ],
         [
+            'label' => 'Penjualan',
+            'items' => [
+                [
+                    'key' => 'orders',
+                    'label' => 'Pesanan',
+                    'href' => route('orders.index'),
+                    'badge' => str_pad((string) \App\Models\Order::query()->where('status', 'baru')->count(), 2, '0', STR_PAD_LEFT),
+                    'badgeTone' => \App\Models\Order::query()->where('status', 'baru')->count() > 0 ? 'accent' : 'muted',
+                    'icon' => 'orders',
+                    'ready' => true,
+                ],
+            ],
+        ],
+        [
             'label' => 'Sistem',
             'items' => [
                 [
@@ -130,23 +144,23 @@
         <aside
             data-sidebar-panel
             aria-label="Primary Navigation"
-            class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-line bg-surface transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
+            class="fixed inset-y-0 left-0 z-40 flex w-64 -translate-x-full flex-col border-r border-primary-700/80 bg-primary-800 text-primary-100 transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
         >
             {{-- Brand Header --}}
-            <div class="flex h-16 shrink-0 items-center justify-between border-b border-line px-5">
+            <div class="flex h-16 shrink-0 items-center justify-between border-b border-primary-700/80 px-5">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 focus:outline-none">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-surface">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg">
                         <img
-                            src="{{ $siteSettings->logoUrl() }}"
+                            src="{{ asset('images/loftide-white.png') }}"
                             alt="{{ $siteSettings->site_name }} logo"
                             class="h-full w-full scale-125 object-contain"
                         >
                     </span>
                     <span class="flex flex-col">
-                        <span class="text-[15px] font-semibold leading-tight tracking-tight text-ink">
+                        <span class="text-[15px] font-semibold leading-tight tracking-tight text-white">
                             {{ $siteSettings->site_name }}
                         </span>
-                        <span class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-muted">
+                        <span class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-primary-200">
                             CMS Studio
                         </span>
                     </span>
@@ -155,7 +169,7 @@
                 <button
                     type="button"
                     data-sidebar-close
-                    class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition hover:bg-surface-muted hover:text-ink lg:hidden"
+                    class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-primary-200 transition hover:bg-primary-700 hover:text-white lg:hidden"
                     aria-label="Close navigation"
                 >
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -168,7 +182,7 @@
             <nav class="flex-1 space-y-6 overflow-y-auto px-3 py-5">
                 @foreach ($navGroups as $group)
                     <div>
-                        <p class="mb-2 px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted/80">
+                        <p class="mb-2 px-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-300">
                             {{ $group['label'] }}
                         </p>
                         <ul class="space-y-1">
@@ -182,13 +196,13 @@
                                         @if (! $item['ready'])
                                             data-nav-section="{{ $item['key'] }}"
                                         @endif
-                                        class="group flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition {{ $isActive ? 'bg-primary-soft text-primary-900 ring-1 ring-inset ring-primary-200/80' : 'text-ink-muted hover:bg-surface-muted/70 hover:text-ink' }}"
+                                        class="group flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition {{ $isActive ? 'bg-primary-700 text-white ring-1 ring-inset ring-primary-500/60' : 'text-primary-100/85 hover:bg-primary-700/60 hover:text-white' }}"
                                         @if ($isActive) aria-current="page" @endif
                                     >
                                         <span class="flex items-center gap-2.5">
                                             @switch($item['icon'])
                                                 @case('grid')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-white' : 'text-primary-200 group-hover:text-white' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <rect x="3" y="3" width="7" height="7" rx="1.5" />
                                                         <rect x="14" y="3" width="7" height="7" rx="1.5" />
                                                         <rect x="3" y="14" width="7" height="7" rx="1.5" />
@@ -196,52 +210,58 @@
                                                     </svg>
                                                     @break
                                                 @case('layout')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-white' : 'text-primary-200 group-hover:text-white' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <rect x="3" y="4" width="18" height="16" rx="2" />
                                                         <path d="M3 9h18M9 9v11" />
                                                     </svg>
                                                     @break
                                                 @case('document')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-white' : 'text-primary-200 group-hover:text-white' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13h6M9 17h4" />
                                                     </svg>
                                                     @break
                                                 @case('layers')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-white' : 'text-primary-200 group-hover:text-white' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" />
                                                     </svg>
                                                     @break
                                                 @case('link')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-white' : 'text-primary-200 group-hover:text-white' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                                                     </svg>
                                                     @break
                                                 @case('chat')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-white' : 'text-primary-200 group-hover:text-white' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z" />
                                                     </svg>
                                                     @break
                                                 @case('chart')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-white' : 'text-primary-200 group-hover:text-white' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15v-4M12 15V7M17 15v-6" />
                                                     </svg>
                                                     @break
                                                 @case('inbox')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-white' : 'text-primary-200 group-hover:text-white' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 13V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7m-18 0 2.5 6a1.5 1.5 0 0 0 1.4.9h10.2a1.5 1.5 0 0 0 1.4-.9L21 13m-18 0h5.5l1.5 2.5h4L15.5 13H21" />
                                                     </svg>
                                                     @break
                                                 @case('mail')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-white' : 'text-primary-200 group-hover:text-white' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <rect x="3" y="5" width="18" height="14" rx="2" />
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6" />
                                                     </svg>
                                                     @break
+                                                @case('orders')
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-white' : 'text-primary-200 group-hover:text-white' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2Z" />
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 8h6M9 12h4" />
+                                                    </svg>
+                                                    @break
                                                 @case('sliders')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-primary' : 'text-ink-muted group-hover:text-ink' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                    <svg class="h-4 w-4 shrink-0 {{ $isActive ? 'text-white' : 'text-primary-200 group-hover:text-white' }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1" />
                                                         <circle cx="15" cy="6" r="2" />
                                                         <circle cx="9" cy="12" r="2" />
@@ -254,16 +274,16 @@
 
                                         @if ($item['badge'])
                                             @if (($item['badgeTone'] ?? null) === 'live')
-                                                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-primary-700">
+                                                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-primary-100">
                                                     <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
                                                     {{ $item['badge'] }}
                                                 </span>
                                             @elseif (($item['badgeTone'] ?? null) === 'accent')
-                                                <span class="rounded-md bg-primary-soft px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-primary-700 ring-1 ring-inset ring-primary-200">
+                                                <span class="rounded-md bg-primary-600/80 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-white ring-1 ring-inset ring-primary-400/50">
                                                     {{ $item['badge'] }}
                                                 </span>
                                             @else
-                                                <span class="font-mono text-[11px] font-medium tabular-nums text-ink-muted">
+                                                <span class="font-mono text-[11px] font-medium tabular-nums text-primary-200">
                                                     {{ $item['badge'] }}
                                                 </span>
                                             @endif
@@ -277,34 +297,34 @@
             </nav>
 
             {{-- Environment Status Strip --}}
-            <div class="mx-3 mb-3 rounded-xl border border-line bg-surface-subtle px-3.5 py-3">
+            <div class="mx-3 mb-3 rounded-xl border border-primary-700 bg-primary-900/50 px-3.5 py-3">
                 <div class="flex items-center justify-between">
-                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-primary-200">
                         Production
                     </span>
-                    <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-primary-700">
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-primary-100">
                         <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
                         200 OK
                     </span>
                 </div>
-                <p class="mt-1 truncate font-mono text-xs text-ink">
+                <p class="mt-1 truncate font-mono text-xs text-white">
                     loftide.com
                 </p>
             </div>
 
             {{-- Authenticated User Footer --}}
             @if ($user)
-                <div class="shrink-0 border-t border-line p-3.5">
+                <div class="shrink-0 border-t border-primary-700/80 p-3.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex min-w-0 items-center gap-2.5">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-surface-muted font-mono text-xs font-semibold text-primary-800">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-primary-600 bg-primary-700 font-mono text-xs font-semibold text-white">
                                 {{ $initials }}
                             </span>
                             <div class="min-w-0">
-                                <p class="truncate text-sm font-medium leading-tight text-ink">
+                                <p class="truncate text-sm font-medium leading-tight text-white">
                                     {{ $user->name }}
                                 </p>
-                                <p class="truncate font-mono text-[11px] text-ink-muted">
+                                <p class="truncate font-mono text-[11px] text-primary-200">
                                     {{ $user->email }}
                                 </p>
                             </div>
@@ -316,7 +336,7 @@
                                 type="submit"
                                 title="Keluar"
                                 aria-label="Keluar"
-                                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink-muted transition hover:border-danger/30 hover:bg-danger-soft hover:text-danger"
+                                class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-primary-600 bg-primary-700/70 text-primary-100 transition hover:border-danger/50 hover:bg-danger/20 hover:text-white"
                             >
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
@@ -331,12 +351,12 @@
         {{-- Main Shell --}}
         <div class="flex min-w-0 flex-1 flex-col">
             {{-- Top Utility Bar --}}
-            <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-line bg-surface/95 px-4 backdrop-blur-xs sm:px-6 lg:px-8">
+            <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-primary-700 bg-primary-800/95 px-4 text-primary-100 backdrop-blur-xs sm:px-6 lg:px-8">
                 <div class="flex min-w-0 flex-1 items-center gap-3">
                     <button
                         type="button"
                         data-sidebar-open
-                        class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink transition hover:bg-surface-muted lg:hidden"
+                        class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-primary-600 bg-primary-700 text-primary-100 transition hover:bg-primary-600 lg:hidden"
                         aria-label="Open navigation"
                     >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -345,25 +365,25 @@
                     </button>
 
                     <div class="flex min-w-0 items-center gap-2 text-sm">
-                        <span class="hidden shrink-0 font-medium text-ink-muted sm:inline">{{ $section }}</span>
-                        <span class="hidden shrink-0 text-line-strong sm:inline">/</span>
-                        <span class="truncate font-semibold text-ink">{{ $heading ?? 'Dashboard' }}</span>
+                        <span class="hidden shrink-0 font-medium text-primary-200 sm:inline">{{ $section }}</span>
+                        <span class="hidden shrink-0 text-primary-500 sm:inline">/</span>
+                        <span class="truncate font-semibold text-white">{{ $heading ?? 'Dashboard' }}</span>
                     </div>
                 </div>
 
                 <div class="flex shrink-0 items-center gap-2.5">
-                    <div class="hidden items-center gap-2 rounded-lg border border-line bg-surface-subtle px-3 py-1.5 sm:flex">
+                    <div class="hidden items-center gap-2 rounded-lg border border-primary-700 bg-primary-900/50 px-3 py-1.5 sm:flex">
                         <span class="h-2 w-2 rounded-full bg-success"></span>
-                        <span class="font-mono text-xs font-medium text-ink-muted">
-                            SMTP &amp; Web <span class="text-primary-700">Operational</span>
+                        <span class="font-mono text-xs font-medium text-primary-200">
+                            SMTP &amp; Web <span class="text-white">Operational</span>
                         </span>
                     </div>
 
                     <a
                         href="{{ route('inquiries.index') }}"
-                        class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:border-line-strong hover:bg-surface-muted/70"
+                        class="inline-flex items-center gap-2 rounded-lg border border-primary-600 bg-primary-700 px-3 py-1.5 text-xs font-medium text-primary-100 transition hover:border-primary-500 hover:bg-primary-600"
                     >
-                        <svg class="h-3.5 w-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <svg class="h-3.5 w-3.5 text-primary-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 13V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7m-18 0 2.5 6a1.5 1.5 0 0 0 1.4.9h10.2a1.5 1.5 0 0 0 1.4-.9L21 13m-18 0h5.5l1.5 2.5h4L15.5 13H21" />
                         </svg>
                         <span>Inbox</span>

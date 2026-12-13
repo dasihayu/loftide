@@ -19,23 +19,15 @@
 
         <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl">
-                <div
-                    style="--hero-i: 0;"
-                    class="hero-stagger inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-surface-subtle px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-primary-800 sm:px-3.5 sm:text-[11px] sm:tracking-[0.12em]"
-                >
-                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-success"></span>
-                    <span class="truncate">{{ $siteSettings->tagline }} &middot; {{ $siteSettings->location }}</span>
-                </div>
-
                 <h1
-                    style="--hero-i: 1;"
-                    class="hero-stagger mt-5 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:mt-6 sm:text-5xl sm:leading-[1.06] lg:text-[58px]"
+                    style="--hero-i: 0;"
+                    class="hero-stagger text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:text-5xl sm:leading-[1.06] lg:text-[58px]"
                 >
                     {{ $siteSettings->hero_headline }}
                 </h1>
 
                 <p
-                    style="--hero-i: 2;"
+                    style="--hero-i: 1;"
                     class="hero-stagger mt-3.5 font-mono text-xs font-medium tracking-wide text-primary-700 sm:text-sm"
                 >
                     {{ $siteSettings->services_line }}
@@ -43,7 +35,7 @@
 
                 @if ($siteSettings->hero_description)
                     <p
-                        style="--hero-i: 3;"
+                        style="--hero-i: 2;"
                         class="hero-stagger mt-4 max-w-2xl text-[15px] leading-relaxed text-ink-muted sm:mt-5 sm:text-lg"
                     >
                         {{ $siteSettings->hero_description }}
@@ -51,7 +43,7 @@
                 @endif
 
                 <div
-                    style="--hero-i: 4;"
+                    style="--hero-i: 3;"
                     class="hero-stagger mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center"
                 >
                     <a
@@ -71,7 +63,7 @@
                 </div>
 
                 <div
-                    style="--hero-i: 5;"
+                    style="--hero-i: 4;"
                     class="hero-stagger mt-10 hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted sm:inline-flex"
                 >
                     <a href="#capabilities" class="inline-flex items-center gap-2 transition hover:text-primary">
@@ -168,9 +160,12 @@
                 @endforeach
             </div>
 
-            <p class="mt-4 font-mono text-[11px] text-primary-200/75">
-                Arahkan kursor atau ketuk layanan untuk melihat detailnya.
-            </p>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-[11px] text-primary-200/75">
+                <p>Arahkan kursor atau ketuk layanan untuk melihat detailnya.</p>
+                <a href="{{ route('public.services.index') }}" class="font-semibold text-primary-100 underline-offset-2 transition hover:text-white hover:underline">
+                    Lihat paket dan harga &rarr;
+                </a>
+            </div>
         </div>
 
         {{-- Smooth Layered Wave Transition Out of Deep Teal Band --}}
@@ -187,8 +182,171 @@
         </div>
     </section>
 
-    {{-- Selected Work / Featured Projects Grid (Live from Database) --}}
-    <section id="work" class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-20 lg:px-8">
+    {{-- Paket: kartu detail seperti /layanan, CTA langsung ke form pesanan --}}
+    @if (! empty($packageTeasers))
+        <section id="paket" class="border-b border-line bg-surface-subtle">
+            <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+                <div data-reveal="up" class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                    <div>
+                        <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
+                            Paket
+                        </p>
+                        <h2 class="mt-2 max-w-xl text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                            Empat titik masuk. Pilih yang paling dekat dengan kebutuhan Anda.
+                        </h2>
+                    </div>
+                    <p class="max-w-sm text-sm leading-relaxed text-ink-muted">
+                        Skema kerja dan harga disesuaikan dengan lingkup kebutuhan, dari satu kali pengerjaan hingga kolaborasi bulanan.
+                    </p>
+                </div>
+
+                @php
+                    $fitSummary = [
+                        'bantuan-tugas' => 'Mahasiswa, UMKM, tim kecil',
+                        'desain-brand' => 'Bisnis baru, rebranding',
+                        'aplikasi-profesional' => 'Perusahaan, tim operasional',
+                        'vendor' => 'Vendor tetap, tambah kapasitas',
+                    ];
+                @endphp
+
+                <div data-reveal-group class="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-12">
+                    @foreach ($packageTeasers as $package)
+                        @php
+                            $isFeaturedPackage = $package['value'] === 'bantuan-tugas';
+                            $packagePrice = trim((string) ($package['price'] ?? ''));
+                            $packageCopy = (array) config('packages.packages.' . $package['value'], []);
+                            $includes = array_values((array) ($packageCopy['includes'] ?? []));
+                            $timeline = (string) ($packageCopy['timeline'] ?? '');
+                            $cta = (string) ($packageCopy['cta'] ?? 'Pesan paket ini');
+                        @endphp
+
+                        <article
+                            data-reveal="up"
+                            id="paket-{{ $package['value'] }}"
+                            class="flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border bg-surface transition duration-300 hover:border-primary-300 {{ $isFeaturedPackage ? 'border-primary-300 ring-1 ring-primary-200 sm:col-span-2 lg:col-span-12 lg:grid lg:grid-cols-12' : 'border-line lg:col-span-4' }}"
+                        >
+                            {{-- Ilustrasi pola kartu, sama seperti kartu di /layanan --}}
+                            <div class="relative h-16 overflow-hidden border-b border-line bg-primary-950 {{ $isFeaturedPackage ? 'lg:col-span-5 lg:h-full lg:min-h-[340px] lg:border-b-0 lg:border-r' : '' }}">
+                                <svg
+                                    class="absolute inset-0 h-full w-full opacity-40"
+                                    viewBox="0 0 400 120"
+                                    preserveAspectRatio="none"
+                                    role="img"
+                                    aria-label="Ilustrasi paket {{ $package['label'] }} Loftide"
+                                >
+                                    <path fill="none" stroke="#bdd0d5" stroke-width="1.2" d="M0,82 C80,52 150,104 240,74 C310,50 360,68 400,58" />
+                                    <path fill="none" stroke="#507080" stroke-width="1.2" d="M0,98 C90,68 170,112 260,88 C330,68 370,82 400,74" />
+                                    <path fill="none" stroke="#eff3f2" stroke-width="1" d="M0,112 C100,88 190,118 280,102 C340,92 375,100 400,94" />
+                                </svg>
+                                <div class="relative flex h-full items-center justify-between px-4 {{ $isFeaturedPackage ? 'lg:flex-col lg:items-start lg:justify-between lg:p-8' : '' }}">
+                                    <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-200 {{ $isFeaturedPackage ? 'rounded-full border border-primary-300/40 bg-primary-900/70 px-3 py-1 text-white' : '' }}">
+                                        @if ($isFeaturedPackage)
+                                            Best Seller
+                                        @else
+                                            Paket {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
+                                        @endif
+                                    </span>
+                                    <span class="font-mono text-xl font-bold tracking-tight text-white/85 {{ $isFeaturedPackage ? 'lg:text-5xl' : '' }}" aria-hidden="true">
+                                        {{ mb_strtoupper(mb_substr($package['label'], 0, 2)) }}<span class="text-primary-300">.</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-1 flex-col p-4 {{ $isFeaturedPackage ? 'lg:col-span-7 lg:p-8' : '' }}">
+                                <h3 class="text-lg font-semibold tracking-tight text-ink">
+                                    {{ $package['label'] }}
+                                </h3>
+                                <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+                                    {{ $package['description'] }}
+                                </p>
+
+                                @if (! empty($fitSummary[$package['value']] ?? null))
+                                    <p class="mt-2 font-mono text-xs leading-relaxed text-ink-muted">
+                                        Cocok untuk: <span class="font-medium text-ink">{{ $fitSummary[$package['value']] }}</span>
+                                    </p>
+                                @endif
+
+                                @if ($packagePrice !== '')
+                                    <div class="mt-3 rounded-lg border border-line bg-surface-subtle px-3 py-2.5">
+                                        <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                                            Harga
+                                        </p>
+                                        <p class="mt-1 text-base font-semibold leading-snug text-ink">
+                                            {{ $packagePrice }}
+                                        </p>
+                                    </div>
+                                @endif
+
+                                @if ($includes !== [])
+                                    <div class="mt-3 border-t border-line pt-2.5">
+                                        <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                                            Yang Anda dapatkan
+                                        </p>
+                                        <ul class="mt-2 space-y-2 text-sm leading-relaxed text-ink">
+                                            @foreach ($includes as $item)
+                                                <li class="flex items-start gap-2">
+                                                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6" />
+                                                    </svg>
+                                                    <span>{{ $item }}</span>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+
+                                <div class="mt-auto pt-4">
+                                    @if ($timeline !== '')
+                                        <p class="mb-2.5 border-t border-line pt-2.5 font-mono text-xs leading-relaxed text-ink-muted">
+                                            Estimasi waktu: <span class="font-medium text-ink">{{ $timeline }}</span>
+                                        </p>
+                                    @endif
+
+                                    <a
+                                        href="{{ route('public.orders.create', ['paket' => $package['value']]) }}"
+                                        class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
+                                    >
+                                        <span>{{ $cta }}</span>
+                                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                                    </a>
+
+                                    <a
+                                        href="{{ route('public.services.show', ['package' => $package['value']]) }}"
+                                        class="mt-2.5 inline-flex w-full items-center justify-center gap-1 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
+                                    >
+                                        <span>Detail lengkap paket</span>
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+
+                <div class="mt-6 flex flex-col items-start justify-end gap-3 border-t border-line pt-5 sm:flex-row sm:items-center">
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+                        <a
+                            href="{{ route('public.services.index') }}"
+                            class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
+                        >
+                            <span>Pelajari lebih detail</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                        <a
+                            href="{{ route('public.orders.create') }}"
+                            class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
+                        >
+                            <span>Belum yakin? Ceritakan kebutuhan Anda</span>
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- Selected Work: satu studi kasus unggulan, sisanya grid pendukung --}}
+    <section id="work" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-24 lg:px-8">
         <div data-reveal="up" class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
                 <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
@@ -213,140 +371,189 @@
                 Studi kasus yang sudah dipublikasikan akan muncul di sini otomatis setelah ditambahkan dari dashboard Loftide.
             </div>
         @else
-            <div data-reveal-group class="mt-8 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-                @foreach ($featuredProjects as $project)
-                    <article
-                        data-reveal="up"
-                        class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-0.5 hover:border-primary-300"
+            <div data-project-carousel class="mt-8" role="region" aria-roledescription="carousel" aria-label="Karya pilihan">
+                <div data-project-carousel-controls hidden class="mb-4 flex justify-end gap-2">
+                    <button
+                        type="button"
+                        data-project-carousel-previous
+                        aria-label="Lihat karya sebelumnya"
+                        aria-controls="featured-projects-carousel"
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-primary-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
                     >
-                        <a href="{{ route('public.projects.show', $project) }}" class="relative block aspect-[16/10] overflow-hidden border-b border-line bg-primary-950">
-                            @if ($project->coverImageUrl())
-                                <img
-                                    src="{{ $project->coverImageUrl() }}"
-                                    alt="{{ $project->title }}"
-                                    class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                                >
-                            @else
-                                <div class="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-primary-900 via-primary-800 to-primary-950 p-5 text-white">
-                                    <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-25" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
-                                        <path fill="none" stroke="#bdd0d5" stroke-width="1.2" d="M0,170 C90,130 160,210 260,165 C330,135 370,155 400,145" />
-                                        <path fill="none" stroke="#507080" stroke-width="1.2" d="M0,195 C100,155 180,230 280,190 C340,165 375,180 400,170" />
-                                        <path fill="none" stroke="#eff3f2" stroke-width="1" d="M0,220 C110,185 200,245 300,210 C350,192 380,205 400,195" />
-                                    </svg>
-                                    <span class="relative font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-200">
-                                        {{ $project->category ?: 'Case Study' }}
-                                    </span>
-                                    <span class="relative font-mono text-2xl font-bold tracking-tight text-white/90">
-                                        {{ mb_strtoupper(mb_substr($project->title, 0, 2)) }}<span class="text-primary-300">.</span>
-                                    </span>
-                                </div>
-                            @endif
-                        </a>
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <button
+                        type="button"
+                        data-project-carousel-next
+                        aria-label="Lihat karya berikutnya"
+                        aria-controls="featured-projects-carousel"
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-primary-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    >
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
+                        </svg>
+                    </button>
+                </div>
 
-                        <div class="flex flex-1 flex-col p-5">
-                            <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
-                                <span>{{ $project->client_name ?: 'Kolaborasi Klien' }}</span>
-                                @if ($project->category)
-                                    <span class="rounded border border-line bg-surface-subtle px-1.5 py-0.5 text-[10px] text-primary-700">
-                                        {{ $project->category }}
-                                    </span>
-                                @endif
-                            </div>
-
-                            <h3 class="mt-2.5 text-base font-semibold leading-snug tracking-tight text-ink transition group-hover:text-primary">
-                                <a href="{{ route('public.projects.show', $project) }}">
-                                    {{ $project->title }}
-                                </a>
-                            </h3>
-
-                            @if ($project->summary)
-                                <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-muted">
-                                    {{ $project->summary }}
-                                </p>
-                            @endif
-
-                            @if (is_array($project->tech_stack) && count($project->tech_stack) > 0)
-                                <div class="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3.5">
-                                    @foreach (array_slice($project->tech_stack, 0, 4) as $tech)
-                                        <span class="rounded-md border border-line bg-surface-subtle px-2 py-0.5 font-mono text-[10px] text-ink">
-                                            {{ $tech }}
+                <div
+                    id="featured-projects-carousel"
+                    data-project-carousel-track
+                    data-reveal-group
+                    class="project-carousel-track grid grid-flow-col gap-5 overflow-x-auto scroll-smooth"
+                    role="group"
+                    aria-label="Daftar karya pilihan"
+                    tabindex="0"
+                >
+                    @foreach ($featuredProjects as $project)
+                        <article
+                            data-project-carousel-slide
+                            data-reveal="up"
+                            class="group flex min-w-0 snap-start flex-col overflow-hidden rounded-2xl border border-line bg-surface transition duration-300 hover:-translate-y-0.5 hover:border-primary-300"
+                            role="group"
+                            aria-roledescription="slide"
+                            aria-label="Karya {{ $loop->iteration }} dari {{ $loop->count }}"
+                        >
+                            <a href="{{ route('public.projects.show', $project) }}" class="relative block aspect-[16/10] overflow-hidden border-b border-line bg-primary-950">
+                                @if ($project->coverImageUrl())
+                                    <img
+                                        src="{{ $project->coverImageUrl() }}"
+                                        alt="{{ $project->title }}"
+                                        class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                                    >
+                                @else
+                                    <div class="relative flex h-full w-full flex-col justify-between bg-gradient-to-br from-primary-900 via-primary-800 to-primary-950 p-5 text-white">
+                                        <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-25" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
+                                            <path fill="none" stroke="#bdd0d5" stroke-width="1.2" d="M0,170 C90,130 160,210 260,165 C330,135 370,155 400,145" />
+                                            <path fill="none" stroke="#507080" stroke-width="1.2" d="M0,195 C100,155 180,230 280,190 C340,165 375,180 400,170" />
+                                            <path fill="none" stroke="#eff3f2" stroke-width="1" d="M0,220 C110,185 200,245 300,210 C350,192 380,205 400,195" />
+                                        </svg>
+                                        <span class="relative font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-200">
+                                            {{ $project->category ?: 'Case Study' }}
                                         </span>
-                                    @endforeach
+                                        <span class="relative font-mono text-2xl font-bold tracking-tight text-white/90">
+                                            {{ mb_strtoupper(mb_substr($project->title, 0, 2)) }}<span class="text-primary-300">.</span>
+                                        </span>
+                                    </div>
+                                @endif
+                            </a>
+
+                            <div class="flex flex-1 flex-col p-5">
+                                <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
+                                    <span>{{ $project->client_name ?: 'Kolaborasi Klien' }}</span>
+                                    @if ($project->category)
+                                        <span class="rounded border border-line bg-surface-subtle px-1.5 py-0.5 text-[10px] text-primary-700">
+                                            {{ $project->category }}
+                                        </span>
+                                    @endif
                                 </div>
-                            @endif
-                        </div>
-                    </article>
-                @endforeach
+
+                                <h3 class="mt-2.5 text-base font-semibold leading-snug tracking-tight text-ink transition group-hover:text-primary">
+                                    <a href="{{ route('public.projects.show', $project) }}">
+                                        {{ $project->title }}
+                                    </a>
+                                </h3>
+
+                                @if ($project->summary)
+                                    <p class="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-ink-muted">
+                                        {{ $project->summary }}
+                                    </p>
+                                @endif
+
+                                @if (is_array($project->tech_stack) && count($project->tech_stack) > 0)
+                                    <div class="mt-4 flex flex-wrap gap-1.5 border-t border-line pt-3.5">
+                                        @foreach (array_slice($project->tech_stack, 0, 3) as $tech)
+                                            <span class="rounded-md border border-line bg-surface-subtle px-2 py-0.5 font-mono text-[10px] text-ink">
+                                                {{ $tech }}
+                                            </span>
+                                        @endforeach
+                                    </div>
+                                @endif
+
+                                <a
+                                    href="{{ route('public.projects.show', $project) }}"
+                                    class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition-all hover:gap-2.5"
+                                >
+                                    <span>Baca studi kasus</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
             </div>
         @endif
     </section>
 
-    {{-- Engineering Blog Section (Live from Database) --}}
+    {{-- Jurnal: daftar baca dua kolom, bukan grid kartu --}}
     <section id="blog" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-24 lg:px-8">
-        <div data-reveal="up" class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
+            <div data-reveal="left" class="lg:col-span-4">
                 <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
                     Jurnal &amp; Catatan
                 </p>
                 <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                     Catatan lapangan dari tim desain &amp; engineering kami.
                 </h2>
+                <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+                    Proses kerja, keputusan teknis, dan pelajaran dari proyek yang sedang atau sudah kami kerjakan.
+                </p>
+                <a
+                    href="{{ route('public.blog.index') }}"
+                    class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition-all hover:gap-2.5 hover:text-primary-hover"
+                >
+                    <span>Baca semua artikel</span>
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
             </div>
 
-            <a
-                href="{{ route('public.blog.index') }}"
-                class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
-            >
-                <span>Baca semua artikel</span>
-                <span aria-hidden="true">&rarr;</span>
-            </a>
-        </div>
+            <div data-reveal="right" class="lg:col-span-8">
+                @if ($latestPosts->isEmpty())
+                    <div data-reveal="up" class="rounded-2xl border border-line bg-surface p-10 text-center text-sm text-ink-muted">
+                        Artikel yang dipublikasikan dari CMS akan muncul di sini secara otomatis.
+                    </div>
+                @else
+                    <div data-reveal-group class="border-t border-line">
+                        @foreach ($latestPosts as $post)
+                            <article data-reveal="up" class="group border-b border-line">
+                                <a
+                                    href="{{ route('public.blog.show', $post) }}"
+                                    class="flex items-start justify-between gap-4 py-5 sm:gap-6 sm:py-6"
+                                >
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-ink-muted">
+                                            <span class="text-primary-700">{{ $post->category ?: 'Engineering' }}</span>
+                                            <span class="tabular-nums">
+                                                {{ ($post->published_at ?? $post->created_at)?->locale('id')->translatedFormat('j F Y') }}
+                                            </span>
+                                            <span class="tabular-nums">{{ $post->reading_time_minutes }} mnt baca</span>
+                                        </div>
 
-        @if ($latestPosts->isEmpty())
-            <div data-reveal="up" class="mt-8 rounded-2xl border border-line bg-surface p-10 text-center text-sm text-ink-muted">
-                Artikel yang dipublikasikan dari CMS akan muncul di sini secara otomatis.
-            </div>
-        @else
-            <div data-reveal-group class="mt-8 grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">
-                @foreach ($latestPosts as $post)
-                    <article
-                        data-reveal="up"
-                        class="group flex flex-col justify-between rounded-2xl border border-line bg-surface p-5 transition duration-300 hover:-translate-y-0.5 hover:border-primary-300 sm:p-6"
-                    >
-                        <div>
-                            <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-ink-muted">
-                                <span class="text-primary-700">{{ $post->category ?: 'Engineering' }}</span>
-                                <span class="tabular-nums">{{ $post->reading_time_minutes }} mnt baca</span>
-                            </div>
+                                        <h3 class="mt-2 text-base font-semibold leading-snug tracking-tight text-ink transition group-hover:text-primary sm:text-lg">
+                                            {{ $post->title }}
+                                        </h3>
 
-                            <h3 class="mt-3 text-base font-semibold leading-snug tracking-tight text-ink transition group-hover:text-primary">
-                                <a href="{{ route('public.blog.show', $post) }}">
-                                    {{ $post->title }}
+                                        @if ($post->excerpt)
+                                            <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted">
+                                                {{ $post->excerpt }}
+                                            </p>
+                                        @endif
+                                    </div>
+
+                                    <span
+                                        class="mt-1 shrink-0 font-mono text-lg text-ink-muted transition-all group-hover:translate-x-0.5 group-hover:text-primary"
+                                        aria-hidden="true"
+                                    >
+                                        &rarr;
+                                    </span>
                                 </a>
-                            </h3>
-
-                            @if ($post->excerpt)
-                                <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-ink-muted">
-                                    {{ $post->excerpt }}
-                                </p>
-                            @endif
-                        </div>
-
-                        <div class="mt-5 flex items-center justify-between border-t border-line pt-4 font-mono text-xs">
-                            <span class="tabular-nums text-ink-muted">
-                                {{ ($post->published_at ?? $post->created_at)?->locale('id')->translatedFormat('j F Y') }}
-                            </span>
-                            <a
-                                href="{{ route('public.blog.show', $post) }}"
-                                class="font-medium text-primary transition hover:text-primary-hover"
-                            >
-                                Baca &rarr;
-                            </a>
-                        </div>
-                    </article>
-                @endforeach
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
             </div>
-        @endif
+        </div>
     </section>
 
     {{-- Contact / Start a Project Section (Submits Directly to Dashboard Inbox) --}}

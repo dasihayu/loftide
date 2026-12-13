@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\InquiryController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\PublicOrderController;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\PublicSupportController;
 use App\Http\Controllers\ShortPageController;
@@ -11,6 +13,7 @@ use App\Http\Controllers\ShortProductController;
 use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\SupportDeskController;
 use App\Http\Controllers\SupportReportController;
+use App\Http\Middleware\EnsureLiveSupportEnabled;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicSiteController::class, 'home'])->name('home');
@@ -18,11 +21,19 @@ Route::get('/projects', [PublicSiteController::class, 'projects'])->name('public
 Route::get('/projects/{project:slug}', [PublicSiteController::class, 'showProject'])->name('public.projects.show');
 Route::get('/blog', [PublicSiteController::class, 'blog'])->name('public.blog.index');
 Route::get('/blog/{post:slug}', [PublicSiteController::class, 'showPost'])->name('public.blog.show');
+Route::get('/layanan', [PublicSiteController::class, 'services'])->name('public.services.index');
+Route::get('/layanan/{package}', [PublicSiteController::class, 'showServicePackage'])->name('public.services.show');
 Route::post('/inquiries', [PublicSiteController::class, 'storeInquiry'])
     ->middleware('throttle:5,1')
     ->name('public.inquiries.store');
 
-Route::prefix('support')->name('support.')->group(function () {
+Route::get('/pesanan', [PublicOrderController::class, 'create'])->name('public.orders.create');
+Route::post('/pesanan', [PublicOrderController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('public.orders.store');
+Route::get('/pesanan/{order:public_token}', [PublicOrderController::class, 'show'])->name('public.orders.show');
+
+Route::prefix('support')->name('support.')->middleware(EnsureLiveSupportEnabled::class)->group(function () {
     Route::get('/', [PublicSupportController::class, 'index'])->name('index');
     Route::post('/tickets', [PublicSupportController::class, 'store'])
         ->middleware('throttle:10,1')
@@ -57,6 +68,16 @@ Route::middleware('auth')->group(function () {
         ->names('posts');
     Route::patch('dashboard/blog/{post}/publish', [PostController::class, 'publish'])
         ->name('posts.publish');
+
+    Route::prefix('dashboard/orders')->name('orders.')->group(function () {
+        Route::get('/export', [OrderController::class, 'exportCsv'])->name('export');
+        Route::get('/', [OrderController::class, 'index'])->name('index');
+        Route::get('/{order}/attachments/{attachment}', [OrderController::class, 'attachment'])->name('attachment');
+        Route::patch('/{order}/status', [OrderController::class, 'updateStatus'])->name('status');
+        Route::patch('/{order}/note', [OrderController::class, 'updateNote'])->name('note');
+        Route::post('/{order}/ticket', [OrderController::class, 'createTicket'])->name('ticket');
+        Route::get('/{order}', [OrderController::class, 'show'])->name('show');
+    });
 
     Route::prefix('dashboard/short')->name('short.')->group(function () {
         Route::get('/', [ShortPageController::class, 'index'])->name('index');

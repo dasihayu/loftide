@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Settings;
 
+use App\Enums\ServicePackage;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateSiteSettingsRequest extends FormRequest
@@ -32,6 +33,7 @@ class UpdateSiteSettingsRequest extends FormRequest
 
         $normalized = [
             'whatsapp_enabled' => $this->boolean('whatsapp_enabled'),
+            'live_support_enabled' => $this->boolean('live_support_enabled'),
             'remove_logo' => $this->boolean('remove_logo'),
             'remove_favicon' => $this->boolean('remove_favicon'),
             'remove_og_image' => $this->boolean('remove_og_image'),
@@ -74,6 +76,16 @@ class UpdateSiteSettingsRequest extends FormRequest
             $normalized['parsed_capabilities'] = $parsed;
         }
 
+        if ($this->has('package_prices')) {
+            $prices = $this->input('package_prices', []);
+            $prices = is_array($prices) ? $prices : [];
+            $normalized['package_prices'] = [];
+
+            foreach (ServicePackage::cases() as $package) {
+                $normalized['package_prices'][$package->value] = trim((string) ($prices[$package->value] ?? ''));
+            }
+        }
+
         $this->merge($normalized);
     }
 
@@ -111,6 +123,8 @@ class UpdateSiteSettingsRequest extends FormRequest
             'parsed_capabilities.*.description' => ['nullable', 'string', 'max:400'],
             'parsed_capabilities.*.tags' => ['nullable', 'array', 'max:8'],
             'parsed_capabilities.*.tags.*' => ['string', 'max:40'],
+            'package_prices' => ['nullable', 'array'],
+            'package_prices.*' => ['nullable', 'string', 'max:60'],
             'contact_heading' => ['required', 'string', 'max:160'],
             'contact_description' => ['nullable', 'string', 'max:1000'],
             'footer_description' => ['nullable', 'string', 'max:300'],
@@ -121,6 +135,7 @@ class UpdateSiteSettingsRequest extends FormRequest
             'whatsapp_number' => ['nullable', 'string', 'max:40'],
             'whatsapp_message' => ['nullable', 'string', 'max:255'],
             'whatsapp_enabled' => ['boolean'],
+            'live_support_enabled' => ['boolean'],
 
             'instagram_url' => ['nullable', 'url:http,https', 'max:255'],
             'dribbble_url' => ['nullable', 'url:http,https', 'max:255'],

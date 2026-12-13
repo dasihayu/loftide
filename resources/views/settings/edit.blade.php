@@ -17,6 +17,10 @@
         ['name' => 'tiktok_url', 'label' => 'TikTok', 'placeholder' => 'https://tiktok.com/@loftide'],
     ];
 
+    $packagePriceInputs = old('package_prices', $settings->packagePrices());
+    $packagePriceOptions = \App\Enums\ServicePackage::options();
+    unset($packagePriceOptions[\App\Enums\ServicePackage::BelumYakin->value]);
+
     $capabilityInputs = old('capabilities');
     if (! is_array($capabilityInputs)) {
         $capabilityInputs = array_map(
@@ -34,7 +38,7 @@
     :title="'Pengaturan Situs - ' . $settings->site_name"
     section="Sistem"
     heading="Pengaturan Situs"
-    description="Atur logo, favicon, SEO metadata, copy landing page, lokasi, WhatsApp, dan link sosial media."
+    description="Atur logo, favicon, SEO metadata, copy landing page, kontak, status Live Support, dan link sosial media."
     active="settings"
 >
     <x-slot:actions>
@@ -210,7 +214,7 @@
                     <div class="space-y-5">
                         {{-- Logo --}}
                         <div class="flex items-start gap-4">
-                            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface p-1">
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-surface p-1">
                                 <img
                                     data-media-preview="logo"
                                     src="{{ $settings->logoUrl() }}"
@@ -605,14 +609,46 @@
                     @endforeach
                 </div>
             </x-dashboard.panel>
+
+            <x-dashboard.panel
+                title="Harga Paket Layanan"
+                subtitle="Tampil di halaman /layanan sebagai teks harga. Kosongkan bila harga masih menunggu kesepakatan lingkup."
+            >
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    @foreach ($packagePriceOptions as $value => $label)
+                        <div>
+                            <label for="package_price_{{ $value }}" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
+                                {{ $label }}
+                            </label>
+                            <input
+                                id="package_price_{{ $value }}"
+                                name="package_prices[{{ $value }}]"
+                                type="text"
+                                maxlength="60"
+                                value="{{ $packagePriceInputs[$value] ?? '' }}"
+                                placeholder="Mulai dari Rp ..."
+                                class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                            >
+                            @error('package_prices.' . $value)
+                                <p class="mt-1 text-xs text-danger">{{ $message }}</p>
+                            @enderror
+                        </div>
+                    @endforeach
+                </div>
+
+                <p class="mt-4 text-xs leading-relaxed text-ink-muted">
+                    Contoh: "Mulai dari Rp 1,5 juta". Bila dikosongkan, halaman menampilkan
+                    "Harga disepakati setelah lingkup jelas."
+                </p>
+            </x-dashboard.panel>
         </div>
 
         {{-- TAB 4: CONTACT, LOCATION, WHATSAPP & SOCIAL MEDIA --}}
         <div data-settings-panel="contact" class="hidden grid-cols-1 gap-6 lg:grid-cols-12">
             <x-dashboard.panel
                 class="lg:col-span-6"
-                title="Lokasi, Email &amp; CTA WhatsApp"
-                subtitle="Kanal kontak studio yang tampil di badge hero, kartu kontak, footer, dan tombol WhatsApp."
+                title="Lokasi, Kontak &amp; Kanal Publik"
+                subtitle="Kelola kanal kontak studio, tombol WhatsApp, dan status Live Support publik."
             >
                 <div class="space-y-4">
                     <div>
@@ -680,6 +716,25 @@
                                 <span class="mt-0.5 block text-xs text-ink-muted">Tampilkan tombol WhatsApp mengambang dan link kontak di halaman publik.</span>
                             </span>
                         </label>
+                    </div>
+
+                    <div class="border-t border-line pt-4">
+                        <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface-subtle p-3.5">
+                            <input
+                                type="checkbox"
+                                name="live_support_enabled"
+                                value="1"
+                                @checked(old('live_support_enabled', $settings->live_support_enabled))
+                                class="mt-0.5 h-4 w-4 rounded border-line-strong accent-primary"
+                            >
+                            <span>
+                                <span class="block text-sm font-medium text-ink">Aktifkan Live Support publik</span>
+                                <span class="mt-0.5 block text-xs text-ink-muted">Nonaktifkan sementara untuk menyembunyikan tautan Live Support dan menutup akses chat pelanggan. Dashboard support tetap bisa digunakan tim.</span>
+                            </span>
+                        </label>
+                        @error('live_support_enabled')
+                            <p class="mt-1 text-xs text-danger">{{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ServicePackage;
 use App\Enums\TicketStatus;
 use App\Enums\UserRole;
 use App\Http\Requests\Support\StoreCsAgentRequest;
@@ -62,6 +63,7 @@ class SupportReportController extends Controller
                 'Ratings Count',
                 'Avg Rating (1-5)',
                 'CSAT (%)',
+                ...$this->packageColumnLabels(),
             ]);
 
             foreach ($report['agentStats'] as $row) {
@@ -78,6 +80,7 @@ class SupportReportController extends Controller
                     $row['ratings_count'],
                     $row['avg_rating'] !== null ? number_format($row['avg_rating'], 2) : 'N/A',
                     $row['csat_percent'] !== null ? $row['csat_percent'].'%' : 'N/A',
+                    ...$this->packageColumnCounts($row['package_counts'] ?? []),
                 ]);
             }
 
@@ -106,6 +109,62 @@ class SupportReportController extends Controller
         return redirect()
             ->route('dashboard.support.reports')
             ->with('status', "Akun dukungan dibuat untuk {$agent->name} ({$agent->role->label()}).");
+    }
+
+    /**
+     * Count tickets per service package, keeping legacy tickets without a package.
+     *
+     * @param  Collection<int, SupportTicket>  $tickets
+     * @return array<string, int>
+     */
+    private function calculatePackageCounts($tickets): array
+    {
+        $counts = [];
+
+        foreach (ServicePackage::cases() as $package) {
+            $counts[$package->value] = $tickets
+                ->filter(static fn (SupportTicket $ticket): bool => $ticket->package === $package->value)
+                ->count();
+        }
+
+        $counts['tanpa-paket'] = $tickets
+            ->filter(static fn (SupportTicket $ticket): bool => blank($ticket->package))
+            ->count();
+
+        return $counts;
+    }
+
+    /**
+     * CSV header labels for the per-package ticket columns.
+     *
+     * @return list<string>
+     */
+    private function packageColumnLabels(): array
+    {
+        $labels = ['Tanpa paket'];
+
+        foreach (ServicePackage::cases() as $package) {
+            $labels[] = $package->label();
+        }
+
+        return $labels;
+    }
+
+    /**
+     * CSV row values for the per-package ticket columns.
+     *
+     * @param  array<string, int>  $counts
+     * @return list<int>
+     */
+    private function packageColumnCounts(array $counts): array
+    {
+        $values = [(int) ($counts['tanpa-paket'] ?? 0)];
+
+        foreach (ServicePackage::cases() as $package) {
+            $values[] = (int) ($counts[$package->value] ?? 0);
+        }
+
+        return $values;
     }
 
     /**
@@ -223,6 +282,7 @@ class SupportReportController extends Controller
             'total_tickets' => $totalTickets,
             'resolved_tickets' => $resolvedTickets,
             'active_tickets' => $activeTickets,
+            'package_counts' => $this->calculatePackageCounts($tickets),
             'avg_frt_seconds' => $avgFrtSeconds,
             'avg_frt_label' => SupportTicket::formatDuration($avgFrtSeconds),
             'sla_percent' => $slaPercent,

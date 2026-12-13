@@ -5,10 +5,12 @@ namespace App\Http\Controllers;
 use App\Enums\InquiryStatus;
 use App\Enums\PostStatus;
 use App\Enums\ProjectStatus;
+use App\Enums\ServicePackage;
 use App\Http\Requests\Inquiries\StorePublicInquiryRequest;
 use App\Models\Inquiry;
 use App\Models\Post;
 use App\Models\Project;
+use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -24,14 +26,12 @@ class PublicSiteController extends Controller
             ->published()
             ->featured()
             ->ordered()
-            ->limit(6)
             ->get();
 
         if ($featuredProjects->isEmpty()) {
             $featuredProjects = Project::query()
                 ->published()
                 ->ordered()
-                ->limit(6)
                 ->get();
         }
 
@@ -42,9 +42,87 @@ class PublicSiteController extends Controller
             ->limit(3)
             ->get();
 
+        $prices = SiteSetting::current()->packagePrices();
+        $packageTeasers = [];
+
+        foreach (ServicePackage::cases() as $package) {
+            if ($package === ServicePackage::BelumYakin) {
+                continue;
+            }
+
+            $packageTeasers[] = [
+                'value' => $package->value,
+                'label' => $package->label(),
+                'description' => $package->description(),
+                'price' => trim((string) ($prices[$package->value] ?? '')),
+            ];
+        }
+
         return view('public.home', [
             'featuredProjects' => $featuredProjects,
             'latestPosts' => $latestPosts,
+            'packageTeasers' => $packageTeasers,
+        ]);
+    }
+
+    /**
+     * Display the service packages page.
+     */
+    public function services(): View
+    {
+        $prices = SiteSetting::current()->packagePrices();
+        $packages = [];
+
+        foreach (ServicePackage::cases() as $package) {
+            if ($package === ServicePackage::BelumYakin) {
+                continue;
+            }
+
+            $packages[] = [
+                'value' => $package->value,
+                'label' => $package->label(),
+                'description' => $package->description(),
+                'basis' => $package->basis(),
+                'timeline' => $package->timeline(),
+                'cta' => $package->cta(),
+                'includes' => $package->includes(),
+                'excludes' => $package->excludes(),
+                'price' => trim((string) ($prices[$package->value] ?? '')),
+            ];
+        }
+
+        return view('public.services.index', [
+            'packages' => $packages,
+            'faqs' => (array) config('packages.faqs', []),
+            'seo' => (array) config('packages.seo', []),
+        ]);
+    }
+
+    /**
+     * Display the details for one service package.
+     */
+    public function showServicePackage(string $packageValue): View
+    {
+        $servicePackage = ServicePackage::tryFrom($packageValue);
+
+        if ($servicePackage === null || $servicePackage === ServicePackage::BelumYakin) {
+            abort(404);
+        }
+
+        $prices = SiteSetting::current()->packagePrices();
+
+        return view('public.services.show', [
+            'package' => [
+                'value' => $servicePackage->value,
+                'label' => $servicePackage->label(),
+                'description' => $servicePackage->description(),
+                'basis' => $servicePackage->basis(),
+                'timeline' => $servicePackage->timeline(),
+                'cta' => $servicePackage->cta(),
+                'includes' => $servicePackage->includes(),
+                'excludes' => $servicePackage->excludes(),
+                'price' => trim((string) ($prices[$servicePackage->value] ?? '')),
+            ],
         ]);
     }
 

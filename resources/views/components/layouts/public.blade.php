@@ -1,6 +1,8 @@
 @props([
     'title' => null,
     'metaDescription' => null,
+    'metaKeywords' => null,
+    'canonical' => null,
     'ogImage' => null,
     'ogType' => 'website',
 ])
@@ -24,8 +26,12 @@
         @if ($resolvedDescription)
             <meta name="description" content="{{ $resolvedDescription }}">
         @endif
-        @if ($siteSettings->meta_keywords)
-            <meta name="keywords" content="{{ $siteSettings->meta_keywords }}">
+        @if ($metaKeywords || $siteSettings->meta_keywords)
+            <meta name="keywords" content="{{ $metaKeywords ?: $siteSettings->meta_keywords }}">
+        @endif
+
+        @if ($canonical)
+            <link rel="canonical" href="{{ $canonical }}">
         @endif
 
         <meta property="og:title" content="{{ $resolvedTitle }}">
@@ -46,7 +52,7 @@
         <header data-public-header class="public-header sticky top-0 z-40 shrink-0 border-b border-line/90 bg-surface/92 backdrop-blur-md">
             <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 focus:outline-none sm:gap-3">
-                    <span class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-surface sm:h-9 sm:w-9">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface sm:h-9 sm:w-9">
                         <img
                             src="{{ $siteSettings->logoUrl() }}"
                             alt="{{ $siteSettings->site_name }} logo"
@@ -64,7 +70,10 @@
                 </a>
 
                 <nav aria-label="Navigasi utama" class="hidden items-center gap-7 text-sm font-medium text-ink-muted md:flex">
-                    <a href="{{ route('home') }}#capabilities" class="transition hover:text-ink">
+                    <a
+                        href="{{ route('public.services.index') }}"
+                        class="transition hover:text-ink {{ request()->routeIs('public.services.*') ? 'font-semibold text-primary' : '' }}"
+                    >
                         Layanan
                     </a>
                     <a
@@ -79,12 +88,14 @@
                     >
                         Blog
                     </a>
-                    <a
-                        href="{{ route('support.index') }}"
-                        class="transition hover:text-ink {{ request()->routeIs('support.*') ? 'font-semibold text-primary' : '' }}"
-                    >
-                        Support
-                    </a>
+                    @if ($siteSettings->live_support_enabled)
+                        <a
+                            href="{{ route('support.index') }}"
+                            class="transition hover:text-ink {{ request()->routeIs('support.*') ? 'font-semibold text-primary' : '' }}"
+                        >
+                            Support
+                        </a>
+                    @endif
                     <a href="{{ route('home') }}#contact" class="transition hover:text-ink">
                         Kontak
                     </a>
@@ -117,7 +128,10 @@
             {{-- Mobile Nav Drawer --}}
             <div data-public-nav-menu class="hidden border-t border-line bg-surface px-4 py-3 shadow-md md:hidden">
                 <nav aria-label="Navigasi mobile" class="flex flex-col space-y-1 text-sm font-medium">
-                    <a href="{{ route('home') }}#capabilities" class="rounded-lg px-3 py-2.5 text-ink-muted transition hover:bg-surface-muted hover:text-ink">
+                    <a
+                        href="{{ route('public.services.index') }}"
+                        class="rounded-lg px-3 py-2.5 transition {{ request()->routeIs('public.services.*') ? 'bg-primary-soft font-semibold text-primary-900' : 'text-ink-muted hover:bg-surface-muted hover:text-ink' }}"
+                    >
                         Layanan
                     </a>
                     <a
@@ -132,12 +146,14 @@
                     >
                         Blog
                     </a>
-                    <a
-                        href="{{ route('support.index') }}"
-                        class="rounded-lg px-3 py-2.5 transition {{ request()->routeIs('support.*') ? 'bg-primary-soft font-semibold text-primary-900' : 'text-ink-muted hover:bg-surface-muted hover:text-ink' }}"
-                    >
-                        Support
-                    </a>
+                    @if ($siteSettings->live_support_enabled)
+                        <a
+                            href="{{ route('support.index') }}"
+                            class="rounded-lg px-3 py-2.5 transition {{ request()->routeIs('support.*') ? 'bg-primary-soft font-semibold text-primary-900' : 'text-ink-muted hover:bg-surface-muted hover:text-ink' }}"
+                        >
+                            Support
+                        </a>
+                    @endif
                     <a href="{{ route('home') }}#contact" class="rounded-lg px-3 py-2.5 text-ink-muted transition hover:bg-surface-muted hover:text-ink">
                         Kontak
                     </a>
@@ -255,10 +271,12 @@
                             Navigasi
                         </p>
                         <ul class="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-primary-100/85 md:grid-cols-1">
-                            <li><a href="{{ route('home') }}#capabilities" class="transition hover:text-white">Layanan</a></li>
+                            <li><a href="{{ route('public.services.index') }}" class="transition hover:text-white">Layanan</a></li>
                             <li><a href="{{ route('public.projects.index') }}" class="transition hover:text-white">Karya Pilihan</a></li>
                             <li><a href="{{ route('public.blog.index') }}" class="transition hover:text-white">Blog Engineering</a></li>
-                            <li><a href="{{ route('support.index') }}" class="transition hover:text-white">Live Support</a></li>
+                            @if ($siteSettings->live_support_enabled)
+                                <li><a href="{{ route('support.index') }}" class="transition hover:text-white">Live Support</a></li>
+                            @endif
                             <li><a href="{{ route('home') }}#contact" class="transition hover:text-white">{{ $siteSettings->hero_primary_cta_label }}</a></li>
                         </ul>
                     </div>
