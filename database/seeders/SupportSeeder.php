@@ -8,7 +8,6 @@ use App\Enums\UserRole;
 use App\Models\SupportMessage;
 use App\Models\SupportRating;
 use App\Models\SupportTicket;
-use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class SupportSeeder extends Seeder
@@ -18,25 +17,29 @@ class SupportSeeder extends Seeder
      */
     public function run(): void
     {
-        $csOne = User::query()->firstOrCreate(
-            ['email' => 'alya.cs@loftide.com'],
+        $csOne = DatabaseSeeder::seedUser(
+            'cs_one',
             [
                 'name' => 'Alya Pratiwi',
+                'email' => 'alya.cs@loftide.com',
                 'password' => 'password',
+            ],
+            [
                 'role' => UserRole::Cs,
                 'is_available' => true,
-                'email_verified_at' => now(),
             ],
         );
 
-        $csTwo = User::query()->firstOrCreate(
-            ['email' => 'farhan.cs@loftide.com'],
+        $csTwo = DatabaseSeeder::seedUser(
+            'cs_two',
             [
                 'name' => 'Farhan Nugraha',
+                'email' => 'farhan.cs@loftide.com',
                 'password' => 'password',
+            ],
+            [
                 'role' => UserRole::Cs,
                 'is_available' => true,
-                'email_verified_at' => now(),
             ],
         );
 

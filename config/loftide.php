@@ -15,4 +15,21 @@ return [
         'dribbble' => env('LOFTIDE_DRIBBBLE_URL', 'https://dribbble.com/loftide'),
         'github' => env('LOFTIDE_GITHUB_URL', 'https://github.com/loftide'),
     ],
+    'seed_users' => [
+        'admin' => [
+            'name' => env('SEED_ADMIN_NAME'),
+            'email' => env('SEED_ADMIN_EMAIL'),
+            'password' => env('SEED_ADMIN_PASSWORD'),
+        ],
+        'cs_one' => [
+            'name' => env('SEED_CS_ONE_NAME'),
+            'email' => env('SEED_CS_ONE_EMAIL'),
+            'password' => env('SEED_CS_ONE_PASSWORD'),
+        ],
+        'cs_two' => [
+            'name' => env('SEED_CS_TWO_NAME'),
+            'email' => env('SEED_CS_TWO_EMAIL'),
+            'password' => env('SEED_CS_TWO_PASSWORD'),
+        ],
+    ],
 ];
