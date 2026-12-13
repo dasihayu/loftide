@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ServicePackage;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
@@ -26,6 +27,7 @@ use Illuminate\Support\Facades\Storage;
     'capabilities_heading',
     'capabilities_description',
     'capabilities',
+    'package_prices',
     'contact_heading',
     'contact_description',
     'footer_description',
@@ -35,6 +37,7 @@ use Illuminate\Support\Facades\Storage;
     'whatsapp_number',
     'whatsapp_message',
     'whatsapp_enabled',
+    'live_support_enabled',
     'instagram_url',
     'dribbble_url',
     'behance_url',
@@ -71,7 +74,9 @@ class SiteSetting extends Model
     {
         return [
             'capabilities' => 'array',
+            'package_prices' => 'array',
             'whatsapp_enabled' => 'boolean',
+            'live_support_enabled' => 'boolean',
         ];
     }
 
@@ -84,7 +89,7 @@ class SiteSetting extends Model
     {
         return [
             'site_name' => 'Loftide',
-            'site_subtitle' => 'Teknologi & Kreativitas',
+            'site_subtitle' => 'Software & Creative Studio',
             'tagline' => 'Software & Creative Studio',
             'services_line' => 'Website • UI/UX • Aplikasi • Desain Visual',
             'logo_path' => null,
@@ -100,6 +105,7 @@ class SiteSetting extends Model
             'capabilities_heading' => 'Engineering yang solid, dengan sentuhan kreatif.',
             'capabilities_description' => 'Studio multidisiplin yang mengerjakan semuanya, dari konsep dan identitas visual sampai desain UI/UX dan kode siap produksi.',
             'capabilities' => self::defaultCapabilities(),
+            'package_prices' => [],
             'contact_heading' => 'Ceritakan rencana proyek Anda.',
             'contact_description' => 'Bagikan tujuan, perkiraan waktu, atau visi kreatif Anda. Pesan akan langsung diterima tim desain dan engineering kami.',
             'footer_description' => 'Mengubah ide menjadi pengalaman digital.',
@@ -109,6 +115,7 @@ class SiteSetting extends Model
             'whatsapp_number' => (string) config('loftide.whatsapp_number', '6285117116361'),
             'whatsapp_message' => 'Halo tim Loftide, saya ingin berdiskusi tentang sebuah proyek.',
             'whatsapp_enabled' => true,
+            'live_support_enabled' => true,
             'instagram_url' => config('loftide.socials.instagram'),
             'dribbble_url' => config('loftide.socials.dribbble'),
             'behance_url' => null,
@@ -202,7 +209,7 @@ class SiteSetting extends Model
             return Storage::disk('public')->url($this->logo_path);
         }
 
-        return asset('images/loftide.jpeg');
+        return asset('images/loftide.png');
     }
 
     /**
@@ -214,7 +221,7 @@ class SiteSetting extends Model
             return Storage::disk('public')->path($this->logo_path);
         }
 
-        return public_path('images/loftide.jpeg');
+        return public_path('images/loftide.png');
     }
 
     /**
@@ -226,7 +233,7 @@ class SiteSetting extends Model
             return Storage::disk('public')->url($this->favicon_path);
         }
 
-        return $this->logoUrl();
+        return asset('images/loftide-white.png');
     }
 
     /**
@@ -234,7 +241,7 @@ class SiteSetting extends Model
      */
     public function faviconMimeType(): string
     {
-        $path = strtolower((string) ($this->favicon_path ?: $this->logo_path ?: 'images/loftide.jpeg'));
+        $path = strtolower((string) ($this->favicon_path ?: 'images/loftide-white.png'));
 
         return match (true) {
             str_ends_with($path, '.png') => 'image/png',
@@ -298,6 +305,26 @@ class SiteSetting extends Model
             $links,
             static fn (?string $url): bool => $url !== null && trim($url) !== '',
         );
+    }
+
+    /**
+     * Return the configured starting price for every service package.
+     *
+     * Keys always match ServicePackage values; an empty string means the
+     * price is not set yet and the UI falls back to a scope-based note.
+     *
+     * @return array<string, string>
+     */
+    public function packagePrices(): array
+    {
+        $prices = is_array($this->package_prices) ? $this->package_prices : [];
+        $resolved = [];
+
+        foreach (ServicePackage::cases() as $package) {
+            $resolved[$package->value] = trim((string) ($prices[$package->value] ?? ''));
+        }
+
+        return $resolved;
     }
 
     /**

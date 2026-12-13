@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ServicePackage;
 use App\Enums\TicketStatus;
 use Database\Factories\SupportTicketFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -21,8 +22,10 @@ use Illuminate\Support\Str;
     'customer_phone',
     'subject',
     'category',
+    'package',
     'status',
     'assigned_to',
+    'order_id',
     'first_response_at',
     'resolved_at',
     'last_message_at',
@@ -97,6 +100,24 @@ class SupportTicket extends Model
     public function rating(): HasOne
     {
         return $this->hasOne(SupportRating::class, 'ticket_id');
+    }
+
+    /**
+     * Order that produced this ticket, when converted from the order pipeline.
+     *
+     * @return BelongsTo<Order, $this>
+     */
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class);
+    }
+
+    /**
+     * Display label for the selected service package (null for legacy tickets).
+     */
+    public function packageLabel(): ?string
+    {
+        return ServicePackage::tryFrom((string) $this->package)?->label();
     }
 
     /**
@@ -228,6 +249,8 @@ class SupportTicket extends Model
             'public_token' => $this->public_token,
             'subject' => $this->subject,
             'category' => $this->category,
+            'package' => $this->package,
+            'package_label' => $this->packageLabel(),
             'customer_name' => $this->customerDisplayName(),
             'customer_email' => $this->customer_email,
             'customer_phone' => $this->customer_phone,
