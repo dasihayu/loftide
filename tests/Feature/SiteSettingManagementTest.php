@@ -28,7 +28,11 @@ class SiteSettingManagementTest extends TestCase
             ->assertOk()
             ->assertSee('Pengaturan Situs')
             ->assertSee('Brand & Media')
-            ->assertSee('SEO & Metadata');
+            ->assertSee('SEO & Metadata')
+            ->assertSee('Copy Landing Page')
+            ->assertSee('Harga Paket Layanan')
+            ->assertSee('name="package_prices[desain-brand]"', false)
+            ->assertSee('name="live_support_enabled"', false);
 
         $response = $this->actingAs($user)->put(route('settings.update'), [
             'active_tab' => 'contact',
@@ -64,6 +68,7 @@ class SiteSettingManagementTest extends TestCase
             'location' => 'Jakarta, Indonesia',
             'location_detail' => 'Remote Worldwide · GMT+7',
             'whatsapp_enabled' => '1',
+            'live_support_enabled' => '0',
             'whatsapp_number' => '6289912345678',
             'whatsapp_message' => 'Hello Loftide Digital!',
             'instagram_url' => 'https://instagram.com/loftidestudio',
@@ -72,12 +77,22 @@ class SiteSettingManagementTest extends TestCase
             'linkedin_url' => 'https://linkedin.com/company/loftide-studio/',
             'github_url' => '',
             'x_url' => 'https://x.com/loftide',
+            'package_prices' => [
+                'desain-brand' => ' Mulai Rp 3.500.000 ',
+                'vendor' => '',
+            ],
         ]);
 
         $response
             ->assertRedirect(route('settings.edit'))
             ->assertSessionHas('status')
             ->assertSessionHas('active_tab', 'contact');
+
+        $prices = SiteSetting::query()->firstOrFail()->packagePrices();
+        $this->assertSame('Mulai Rp 3.500.000', $prices['desain-brand']);
+        $this->assertSame('', $prices['vendor']);
+        $this->assertSame('', $prices['bantuan-tugas']);
+        $this->assertFalse(SiteSetting::current()->live_support_enabled);
 
         $this->get(route('home'))
             ->assertOk()
@@ -93,7 +108,11 @@ class SiteSettingManagementTest extends TestCase
             ->assertSee('https://instagram.com/loftidestudio')
             ->assertSee('https://behance.net/loftide')
             ->assertSee('https://x.com/loftide')
-            ->assertDontSee('dribbble.com');
+            ->assertDontSee('dribbble.com')
+            ->assertDontSee(route('support.index'), false);
+
+        $this->get(route('support.index'))->assertNotFound();
+        $this->post(route('support.store'), [])->assertNotFound();
     }
 
     public function test_authenticated_users_can_upload_and_reset_logo_favicon_and_og_image(): void

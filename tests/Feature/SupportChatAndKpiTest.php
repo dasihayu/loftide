@@ -32,6 +32,7 @@ class SupportChatAndKpiTest extends TestCase
             'customer_email' => 'maya@atelier.example.com',
             'customer_phone' => '081234567899',
             'category' => 'UI/UX & Design',
+            'package' => 'aplikasi-profesional',
             'subject' => 'Mobile app design sprint inquiry',
             'message' => 'Hi, can we discuss a 4-week UI/UX sprint for our booking app?',
         ]);
@@ -41,6 +42,8 @@ class SupportChatAndKpiTest extends TestCase
         $this->assertNotNull($ticket);
         $this->assertSame(TicketStatus::Open, $ticket->status);
         $this->assertSame('081234567899', $ticket->customer_phone);
+        $this->assertSame('aplikasi-profesional', $ticket->package);
+        $this->assertSame('Aplikasi Profesional', $ticket->packageLabel());
         $this->assertSame(2, $ticket->messages()->count());
 
         $response->assertRedirect(route('support.show', $ticket));
@@ -178,6 +181,7 @@ class SupportChatAndKpiTest extends TestCase
         $csvResponse->assertOk();
         $this->assertStringContainsString('text/csv', (string) $csvResponse->headers->get('content-type'));
         $this->assertStringContainsString('Alya Support', $csvResponse->streamedContent());
+        $this->assertStringContainsString('Tanpa paket', $csvResponse->streamedContent());
 
         // Admin creates a new CS account
         $this->actingAs($admin)
