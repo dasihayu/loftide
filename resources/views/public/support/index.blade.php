@@ -1,11 +1,6 @@
 @php
-    $categories = [
-        'Project Inquiry',
-        'Technical Support',
-        'UI/UX & Design',
-        'Billing',
-        'General',
-    ];
+    // Daftar topik dan paket dikirim oleh PublicSupportController.
+    $selectedPackage = old('package', 'belum-yakin');
 @endphp
 
 <x-layouts.public
@@ -168,24 +163,44 @@
                             </div>
 
                             <div>
-                                <label for="category" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                    Topik <span class="text-danger">*</span>
+                                <label for="package" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
+                                    Jenis Kebutuhan <span class="text-danger">*</span>
                                 </label>
                                 <select
-                                    id="category"
-                                    name="category"
+                                    id="package"
+                                    name="package"
                                     class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                                 >
-                                    @foreach ($categories as $category)
-                                        <option value="{{ $category }}" @selected(old('category', 'General') === $category)>
-                                            {{ $category }}
+                                    @foreach ($packageOptions as $packageValue => $packageLabel)
+                                        <option value="{{ $packageValue }}" @selected($selectedPackage === $packageValue)>
+                                            {{ $packageLabel }}
                                         </option>
                                     @endforeach
                                 </select>
-                                @error('category')
+                                @error('package')
                                     <p class="mt-1 text-xs text-danger">{{ $message }}</p>
                                 @enderror
                             </div>
+                        </div>
+
+                        <div>
+                            <label for="category" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
+                                Topik <span class="text-danger">*</span>
+                            </label>
+                            <select
+                                id="category"
+                                name="category"
+                                class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                            >
+                                @foreach ($categories as $category)
+                                    <option value="{{ $category }}" @selected(old('category', 'General') === $category)>
+                                        {{ $category }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            @error('category')
+                                <p class="mt-1 text-xs text-danger">{{ $message }}</p>
+                            @enderror
                         </div>
 
                         <div>

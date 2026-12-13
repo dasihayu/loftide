@@ -2,11 +2,25 @@
 
 namespace App\Http\Requests\Support;
 
+use App\Enums\ServicePackage;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class CreateSupportTicketRequest extends FormRequest
 {
+    /**
+     * Support topics shown in the public ticket form.
+     *
+     * @var list<string>
+     */
+    public const CATEGORIES = [
+        'Project Inquiry',
+        'Technical Support',
+        'UI/UX & Design',
+        'Billing',
+        'General',
+    ];
+
     /**
      * Determine if the user is authorized to make this request.
      */
@@ -24,8 +38,9 @@ class CreateSupportTicketRequest extends FormRequest
             'customer_name' => trim((string) $this->input('customer_name', '')) ?: null,
             'customer_email' => strtolower(trim((string) $this->input('customer_email', ''))),
             'customer_phone' => trim((string) $this->input('customer_phone', '')),
-            'subject' => trim((string) $this->input('subject', '')),
             'category' => trim((string) $this->input('category', 'General')) ?: 'General',
+            'package' => trim((string) $this->input('package', ServicePackage::BelumYakin->value)) ?: ServicePackage::BelumYakin->value,
+            'subject' => trim((string) $this->input('subject', '')),
             'message' => trim((string) $this->input('message', '')),
         ]);
     }
@@ -42,15 +57,22 @@ class CreateSupportTicketRequest extends FormRequest
             'customer_name' => ['nullable', 'string', 'max:120'],
             'customer_email' => ['required', 'string', 'email', 'max:180'],
             'customer_phone' => ['required', 'string', 'min:7', 'max:40'],
-            'category' => ['required', 'string', Rule::in([
-                'Project Inquiry',
-                'Technical Support',
-                'UI/UX & Design',
-                'Billing',
-                'General',
-            ])],
+            'category' => ['required', 'string', Rule::in(self::CATEGORIES)],
+            'package' => ['nullable', Rule::enum(ServicePackage::class)],
             'subject' => ['required', 'string', 'max:180'],
             'message' => ['required', 'string', 'min:3', 'max:4000'],
+        ];
+    }
+
+    /**
+     * Custom validation messages in Bahasa Indonesia.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'package.enum' => 'Jenis kebutuhan tidak dikenali.',
         ];
     }
 }

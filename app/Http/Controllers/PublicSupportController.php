@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\MessageSenderType;
+use App\Enums\ServicePackage;
 use App\Enums\TicketStatus;
 use App\Events\SupportMessageSent;
 use App\Events\SupportTicketUpdated;
@@ -39,6 +40,8 @@ class PublicSupportController extends Controller
         return view('public.support.index', [
             'activeTicket' => $activeTicket,
             'availableAgentsCount' => $availableAgentsCount,
+            'packageOptions' => ServicePackage::options(),
+            'categories' => CreateSupportTicketRequest::CATEGORIES,
         ]);
     }
 
@@ -54,6 +57,7 @@ class PublicSupportController extends Controller
             'customer_email' => $validated['customer_email'],
             'customer_phone' => $validated['customer_phone'],
             'category' => $validated['category'],
+            'package' => $validated['package'] ?? ServicePackage::BelumYakin->value,
             'subject' => $validated['subject'],
             'status' => TicketStatus::Open,
             'last_message_at' => now(),
