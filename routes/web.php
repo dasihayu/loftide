@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PostController;
@@ -54,20 +55,45 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
-    Route::resource('dashboard/projects', ProjectController::class)
-        ->except(['show'])
-        ->names('projects');
-    Route::patch('dashboard/projects/{project}/toggle-featured', [ProjectController::class, 'toggleFeatured'])
-        ->name('projects.toggle-featured');
+    Route::middleware('admin')->group(function () {
+        Route::resource('dashboard/projects', ProjectController::class)
+            ->except(['show'])
+            ->names('projects');
+        Route::patch('dashboard/projects/{project}/toggle-featured', [ProjectController::class, 'toggleFeatured'])
+            ->name('projects.toggle-featured');
 
-    Route::resource('dashboard/blog', PostController::class)
-        ->parameters(['blog' => 'post'])
-        ->except(['show'])
-        ->names('posts');
-    Route::patch('dashboard/blog/{post}/publish', [PostController::class, 'publish'])
-        ->name('posts.publish');
+        Route::resource('dashboard/blog', PostController::class)
+            ->parameters(['blog' => 'post'])
+            ->except(['show'])
+            ->names('posts');
+        Route::patch('dashboard/blog/{post}/publish', [PostController::class, 'publish'])
+            ->name('posts.publish');
+
+        Route::prefix('dashboard/short')->name('short.')->group(function () {
+            Route::get('/', [ShortPageController::class, 'index'])->name('index');
+            Route::post('/pages', [ShortPageController::class, 'store'])->name('pages.store');
+            Route::put('/pages/{shortPage}', [ShortPageController::class, 'update'])->name('pages.update');
+            Route::delete('/pages/{shortPage}', [ShortPageController::class, 'destroy'])->name('pages.destroy');
+            Route::post('/upload', [ShortPageController::class, 'uploadMedia'])->name('upload');
+
+            Route::post('/products', [ShortProductController::class, 'store'])->name('products.store');
+            Route::put('/products/{shortProduct}', [ShortProductController::class, 'update'])->name('products.update');
+            Route::delete('/products/{shortProduct}', [ShortProductController::class, 'destroy'])->name('products.destroy');
+        });
+
+        Route::prefix('dashboard/inbox')->name('inquiries.')->group(function () {
+            Route::get('/', [InquiryController::class, 'index'])->name('index');
+            Route::get('/{inquiry}', [InquiryController::class, 'show'])->name('show');
+            Route::post('/{inquiry}/reply', [InquiryController::class, 'reply'])->name('reply');
+            Route::patch('/{inquiry}/status', [InquiryController::class, 'updateStatus'])->name('status');
+            Route::delete('/{inquiry}', [InquiryController::class, 'destroy'])->name('destroy');
+        });
+
+        Route::get('dashboard/settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
+        Route::put('dashboard/settings', [SiteSettingController::class, 'update'])->name('settings.update');
+    });
 
     Route::prefix('dashboard/orders')->name('orders.')->group(function () {
         Route::get('/export', [OrderController::class, 'exportCsv'])->name('export');
@@ -79,32 +105,14 @@ Route::middleware('auth')->group(function () {
         Route::get('/{order}', [OrderController::class, 'show'])->name('show');
     });
 
-    Route::prefix('dashboard/short')->name('short.')->group(function () {
-        Route::get('/', [ShortPageController::class, 'index'])->name('index');
-        Route::post('/pages', [ShortPageController::class, 'store'])->name('pages.store');
-        Route::put('/pages/{shortPage}', [ShortPageController::class, 'update'])->name('pages.update');
-        Route::delete('/pages/{shortPage}', [ShortPageController::class, 'destroy'])->name('pages.destroy');
-        Route::post('/upload', [ShortPageController::class, 'uploadMedia'])->name('upload');
-
-        Route::post('/products', [ShortProductController::class, 'store'])->name('products.store');
-        Route::put('/products/{shortProduct}', [ShortProductController::class, 'update'])->name('products.update');
-        Route::delete('/products/{shortProduct}', [ShortProductController::class, 'destroy'])->name('products.destroy');
-    });
-
-    Route::prefix('dashboard/inbox')->name('inquiries.')->group(function () {
-        Route::get('/', [InquiryController::class, 'index'])->name('index');
-        Route::get('/{inquiry}', [InquiryController::class, 'show'])->name('show');
-        Route::post('/{inquiry}/reply', [InquiryController::class, 'reply'])->name('reply');
-        Route::patch('/{inquiry}/status', [InquiryController::class, 'updateStatus'])->name('status');
-        Route::delete('/{inquiry}', [InquiryController::class, 'destroy'])->name('destroy');
-    });
-
     Route::prefix('dashboard/support')->name('dashboard.support.')->group(function () {
         Route::get('/', [SupportDeskController::class, 'index'])->name('index');
         Route::patch('/availability', [SupportDeskController::class, 'toggleAvailability'])->name('availability');
         Route::get('/reports', [SupportReportController::class, 'index'])->name('reports');
         Route::get('/reports/export', [SupportReportController::class, 'exportCsv'])->name('reports.export');
-        Route::post('/agents', [SupportReportController::class, 'storeAgent'])->name('agents.store');
+        Route::post('/agents', [SupportReportController::class, 'storeAgent'])
+            ->middleware('admin')
+            ->name('agents.store');
         Route::get('/{ticket}', [SupportDeskController::class, 'show'])->name('show');
         Route::get('/{ticket}/messages', [SupportDeskController::class, 'messages'])->name('messages');
         Route::post('/{ticket}/messages', [SupportDeskController::class, 'sendMessage'])->name('messages.store');
@@ -112,9 +120,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/{ticket}/resolve', [SupportDeskController::class, 'resolve'])->name('resolve');
         Route::post('/{ticket}/reopen', [SupportDeskController::class, 'reopen'])->name('reopen');
     });
-
-    Route::get('dashboard/settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
-    Route::put('dashboard/settings', [SiteSettingController::class, 'update'])->name('settings.update');
 
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
