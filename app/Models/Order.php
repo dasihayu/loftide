@@ -125,4 +125,12 @@ class Order extends Model
     {
         return $this->status?->label() ?? OrderStatus::Baru->label();
     }
+
+    /**
+     * Customer-facing explanation for the current order status.
+     */
+    public function statusDescription(): string
+    {
+        return $this->status?->description() ?? OrderStatus::Baru->description();
+    }
 }

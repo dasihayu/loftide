@@ -25,6 +25,20 @@ enum OrderStatus: string
     }
 
     /**
+     * Customer-facing explanation for the current order status.
+     */
+    public function description(): string
+    {
+        return match ($this) {
+            self::Baru => 'Pesanan Anda sudah masuk dan sedang ditinjau. Tim kami akan segera menghubungi Anda di kontak yang Anda kirimkan kepada kami.',
+            self::Dihubungi => 'Tim kami sudah menghubungi Anda di kontak yang Anda kirimkan kepada kami. Silakan periksa pesan dari kami untuk melanjutkan pembahasan kebutuhan Anda.',
+            self::PenawaranDikirim => 'Penawaran dan rincian lingkup pekerjaan sudah kami kirimkan ke kontak yang Anda berikan. Silakan tinjau dan kabari kami bila ada penyesuaian.',
+            self::Deal => 'Pesanan Anda telah disepakati dan masuk tahap pengerjaan. Tim kami akan menyampaikan langkah kerja serta pembaruan progres melalui kontak Anda.',
+            self::Batal => 'Pesanan ini telah dibatalkan dan ditutup. Hubungi kami kembali atau buat pesanan baru bila ingin melanjutkan kebutuhan lainnya.',
+        };
+    }
+
+    /**
      * Tailwind background class for the status dot.
      */
     public function dotClass(): string
