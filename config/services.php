@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'short_api' => [
+        'key' => env('SHORT_API_KEY'),
+        'asset_url' => env('SHORT_API_ASSET_URL'),
+    ],
+
 ];

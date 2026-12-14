@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" fill="none">
+    <defs>
+      <linearGradient id="bl" x1="0" y1="0" x2="1200" y2="420" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#090A10"/><stop offset="0.5" stop-color="#1E1B4B"/><stop offset="1" stop-color="#0F172A"/>
+      </linearGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#bl)"/>
+    <circle cx="240" cy="110" r="220" fill="#6366F1" fill-opacity="0.34"/>
+    <circle cx="980" cy="310" r="240" fill="#14B8A6" fill-opacity="0.25"/>
+    <text x="600" y="196" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-weight="800" font-size="54" letter-spacing="12">LOFTIDE LAUNCH</text>
+    <text x="600" y="246" text-anchor="middle" fill="#A5B4FC" font-family="system-ui, sans-serif" font-weight="600" font-size="20" letter-spacing="5">RILIS TERBARU &amp; EARLY ACCESS</text>
+  </svg>
