@@ -53,8 +53,8 @@ class SupportSeeder extends Seeder
             'customer_name' => 'Clara Wijaya',
             'customer_email' => 'clara@meridian.example.com',
             'customer_phone' => '081234500112',
-            'subject' => 'Desain ulang UI/UX dan jadwal aplikasi mobile',
-            'category' => 'UI/UX & Desain',
+            'subject' => 'Estimasi redesign UI/UX & aplikasi booking Flutter',
+            'category' => 'UI/UX & Design',
             'status' => TicketStatus::Open,
             'last_message_at' => now()->subMinutes(12),
             'created_at' => now()->subMinutes(14),
@@ -63,17 +63,17 @@ class SupportSeeder extends Seeder
         SupportMessage::query()->create([
             'ticket_id' => $openTicket->id,
             'sender_type' => MessageSenderType::Customer,
-            'body' => 'Hi Loftide team! We want to redesign our customer booking app and need a ballpark timeline for UI/UX + Flutter delivery.',
+            'body' => 'Halo tim Loftide! Kami ingin merapikan ulang tampilan aplikasi booking pelanggan supaya lebih mudah dipakai di HP. Boleh minta gambaran timeline untuk desain UI/UX sekaligus pengerjaan Flutter-nya?',
             'created_at' => now()->subMinutes(14),
         ]);
 
-        // 2. Active In-Progress Ticket assigned to CS 1
+        // 2. Tiket aktif yang sedang ditangani CS 1.
         $activeTicket = SupportTicket::query()->create([
             'ticket_code' => 'LFT-LIVE02',
             'customer_name' => 'Reza Mahendra',
             'customer_email' => 'reza@fintrack.example.com',
             'customer_phone' => '081398761234',
-            'subject' => 'Webhook signature verification error on staging',
+            'subject' => 'Verifikasi signature webhook error 401 di staging',
             'category' => 'Technical Support',
             'status' => TicketStatus::InProgress,
             'assigned_to' => $csOne->id,
@@ -85,30 +85,30 @@ class SupportSeeder extends Seeder
         SupportMessage::query()->create([
             'ticket_id' => $activeTicket->id,
             'sender_type' => MessageSenderType::Customer,
-            'body' => 'Hello, our staging webhook returns 401 when verifying the HMAC signature header.',
+            'body' => 'Halo, webhook di server staging kami tiba-tiba mengembalikan 401 saat memverifikasi header HMAC signature. Bisa bantu cek?',
             'created_at' => now()->subMinutes(44),
         ]);
         SupportMessage::query()->create([
             'ticket_id' => $activeTicket->id,
             'sender_type' => MessageSenderType::Agent,
             'sender_id' => $csOne->id,
-            'body' => 'Hi Reza! Checking this right now — could you confirm if your webhook secret was rotated after yesterday\'s deploy?',
+            'body' => 'Halo Reza, saya langsung cek sekarang. Boleh konfirmasi sebentar — apakah webhook secret di staging sempat diganti setelah deploy kemarin?',
             'created_at' => now()->subMinutes(41),
         ]);
         SupportMessage::query()->create([
             'ticket_id' => $activeTicket->id,
             'sender_type' => MessageSenderType::Customer,
-            'body' => 'Yes! We rotated it in staging .env about two hours ago.',
+            'body' => 'Betul! Sekitar dua jam lalu kami sempat rotasi secret-nya di file .env staging.',
             'created_at' => now()->subMinutes(8),
         ]);
 
-        // 3. Resolved & Rated Ticket (CS 1 - 5 stars, fast FRT 2m)
+        // 3. Tiket selesai dengan rating bintang 5 (CS 1, FRT 2 menit).
         $ratedOne = SupportTicket::query()->create([
             'ticket_code' => 'LFT-DONE03',
             'customer_name' => 'Hendra Gunawan',
             'customer_email' => 'hendra@kargoline.example.com',
             'customer_phone' => '081122334455',
-            'subject' => 'Invoice & billing breakdown for Q4 sprint',
+            'subject' => 'Kirim ulang rincian invoice Sprint 4 Q4',
             'category' => 'Billing',
             'status' => TicketStatus::Closed,
             'assigned_to' => $csOne->id,
@@ -121,14 +121,14 @@ class SupportSeeder extends Seeder
         SupportMessage::query()->create([
             'ticket_id' => $ratedOne->id,
             'sender_type' => MessageSenderType::Customer,
-            'body' => 'Could you resend the itemized PDF invoice for Sprint 4?',
+            'body' => 'Halo, boleh bantu kirim ulang PDF invoice rincian untuk Sprint 4 dengan nomor PO terbaru?',
             'created_at' => now()->subDays(2),
         ]);
         SupportMessage::query()->create([
             'ticket_id' => $ratedOne->id,
             'sender_type' => MessageSenderType::Agent,
             'sender_id' => $csOne->id,
-            'body' => 'Sent straight to your finance email with the updated PO number attached!',
+            'body' => 'Siap, Pak Hendra! PDF invoice lengkap dengan nomor PO terbaru sudah meluncur ke email finance Anda. Kabari ya kalau ada data yang masih perlu disesuaikan.',
             'created_at' => now()->subDays(2)->addMinutes(2),
         ]);
         SupportRating::query()->create([
@@ -136,17 +136,17 @@ class SupportSeeder extends Seeder
             'agent_id' => $csOne->id,
             'score' => 5,
             'tags' => ['Fast Response', 'Clear Solution', 'Friendly'],
-            'feedback' => 'Super quick and helpful turnaround.',
+            'feedback' => 'Responnya cepat sekali, tidak sampai 5 menit invoice revisi langsung masuk ke email finance kami.',
             'rated_at' => now()->subDays(2)->addMinutes(22),
         ]);
 
-        // 4. Resolved & Rated Ticket (CS 2 - 5 stars, FRT 3m)
+        // 4. Tiket selesai dengan rating bintang 5 (CS 2, FRT 3 menit).
         $ratedTwo = SupportTicket::query()->create([
             'ticket_code' => 'LFT-DONE04',
             'customer_name' => 'Sarah Lim',
             'customer_email' => 'sarah@solstice.example.com',
             'customer_phone' => '081567890123',
-            'subject' => 'Brand identity + company profile website estimate',
+            'subject' => 'Estimasi identitas brand & website company profile',
             'category' => 'Project Inquiry',
             'status' => TicketStatus::Closed,
             'assigned_to' => $csTwo->id,
@@ -159,14 +159,14 @@ class SupportSeeder extends Seeder
         SupportMessage::query()->create([
             'ticket_id' => $ratedTwo->id,
             'sender_type' => MessageSenderType::Customer,
-            'body' => 'Looking for visual design + responsive website for our new wellness brand.',
+            'body' => 'Halo Loftide, kami sedang menyiapkan peluncuran brand wellness baru dan butuh paket identitas visual sekaligus website yang rapi di mobile.',
             'created_at' => now()->subDays(4),
         ]);
         SupportMessage::query()->create([
             'ticket_id' => $ratedTwo->id,
             'sender_type' => MessageSenderType::Agent,
             'sender_id' => $csTwo->id,
-            'body' => 'Hi Sarah! We would love to help. I have booked a discovery call slot and shared our creative portfolio deck.',
+            'body' => 'Halo Sarah, selamat atas rencana peluncuran brand barunya! Saya sudah kirimkan contoh portofolio desain kami dan menyiapkan slot sesi discovery agar kita bisa merapikan timeline serta estimasinya bersama.',
             'created_at' => now()->subDays(4)->addMinutes(3),
         ]);
         SupportRating::query()->create([
@@ -174,17 +174,17 @@ class SupportSeeder extends Seeder
             'agent_id' => $csTwo->id,
             'score' => 5,
             'tags' => ['Knowledgeable', 'Fast Response'],
-            'feedback' => 'Very clear timeline and transparent pricing.',
+            'feedback' => 'Penjelasan tahapan dan estimasi biayanya sangat transparan, jadi kami gampang ambil keputusan.',
             'rated_at' => now()->subDays(4)->addMinutes(31),
         ]);
 
-        // 5. Resolved & Rated Ticket (CS 2 - 4 stars, FRT 6m)
+        // 5. Tiket selesai dengan rating bintang 4 (CS 2, FRT 6 menit).
         $ratedThree = SupportTicket::query()->create([
             'ticket_code' => 'LFT-DONE05',
             'customer_name' => 'Kevin Tan',
             'customer_email' => 'kevin@northstar.example.com',
             'customer_phone' => '081778899001',
-            'subject' => 'SSL certificate renewal notice on custom domain',
+            'subject' => 'Notifikasi perpanjangan sertifikat SSL di subdomain',
             'category' => 'Technical Support',
             'status' => TicketStatus::Closed,
             'assigned_to' => $csTwo->id,
@@ -197,14 +197,14 @@ class SupportSeeder extends Seeder
         SupportMessage::query()->create([
             'ticket_id' => $ratedThree->id,
             'sender_type' => MessageSenderType::Customer,
-            'body' => 'Received an SSL expiry alert on our subdomain, can your team verify auto-renewal?',
+            'body' => 'Halo, kami baru menerima email peringatan masa berlaku SSL di subdomain aplikasi. Bisa bantu pastikan auto-renewal-nya berjalan normal?',
             'created_at' => now()->subDays(6),
         ]);
         SupportMessage::query()->create([
             'ticket_id' => $ratedThree->id,
             'sender_type' => MessageSenderType::Agent,
             'sender_id' => $csTwo->id,
-            'body' => 'Checked and renewed the certificate — HTTPS is valid for the next 90 days with auto-renewal verified.',
+            'body' => 'Sudah kami cek dan perbarui, Kevin. HTTPS subdomain Anda kini aktif untuk 90 hari ke depan dan cron auto-renewal sudah terverifikasi berjalan normal.',
             'created_at' => now()->subDays(6)->addMinutes(6),
         ]);
         SupportRating::query()->create([
@@ -212,7 +212,7 @@ class SupportSeeder extends Seeder
             'agent_id' => $csTwo->id,
             'score' => 4,
             'tags' => ['Clear Solution', 'Patient'],
-            'feedback' => 'Resolved smoothly once connected.',
+            'feedback' => 'Masalah langsung beres begitu terhubung dan penjelasannya mudah dipahami.',
             'rated_at' => now()->subDays(6)->addMinutes(40),
         ]);
     }
