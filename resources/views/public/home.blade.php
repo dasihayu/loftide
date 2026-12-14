@@ -779,8 +779,10 @@
     @else
     {{-- Closing Order & WhatsApp CTA --}}
     <section class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-24 lg:px-8">
-        <div data-reveal="scale" class="overflow-hidden rounded-2xl bg-primary px-5 py-8 text-white sm:px-8 sm:py-10 lg:px-10">
-            <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div data-reveal="scale" class="relative overflow-hidden rounded-2xl border border-primary-700/60 bg-primary px-5 py-8 text-white shadow-sm sm:px-8 sm:py-11 lg:px-10">
+            <x-public.cta-waves />
+
+            <div class="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                 <div class="max-w-2xl">
                     <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
                         Mulai Pesanan
@@ -801,17 +803,17 @@
                 <div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
                     <a
                         href="{{ route('public.orders.create') }}"
-                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary transition hover:bg-primary-50 sm:w-auto"
+                        class="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-50 sm:w-auto"
                     >
                         <span>{{ $siteSettings->hero_primary_cta_label }}</span>
-                        <span aria-hidden="true">&rarr;</span>
+                        <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
                     </a>
                     @if ($whatsappUrl)
                         <a
                             href="{{ $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat sebelum memesan layanan.') }}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/20 sm:w-auto"
+                            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-white/20 sm:w-auto"
                         >
                             <span>Tanya via WhatsApp</span>
                             <span aria-hidden="true">&nearr;</span>
