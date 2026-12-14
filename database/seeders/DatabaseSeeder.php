@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             SiteSettingSeeder::class,
+            FaqSeeder::class,
             ProjectSeeder::class,
             PostSeeder::class,
             InquirySeeder::class,

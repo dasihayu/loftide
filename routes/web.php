@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PostController;
@@ -73,6 +74,12 @@ Route::middleware('auth')->group(function () {
             ->names('posts');
         Route::patch('dashboard/blog/{post}/publish', [PostController::class, 'publish'])
             ->name('posts.publish');
+
+        Route::resource('dashboard/faqs', FaqController::class)
+            ->except(['show'])
+            ->names('faqs');
+        Route::patch('dashboard/faqs/{faq}/toggle-active', [FaqController::class, 'toggleActive'])
+            ->name('faqs.toggle-active');
 
         Route::prefix('dashboard/short')->name('short.')->group(function () {
             Route::get('/', [ShortPageController::class, 'index'])->name('index');

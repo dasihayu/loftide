@@ -568,6 +568,9 @@
         </div>
     </section>
 
+    {{-- FAQ dinamis dari dashboard, tampil sebelum CTA penutup --}}
+    <x-public.faq-section :faqs="$faqs" id="faq" class="pt-14 sm:pt-24" />
+
     @if ($siteSettings->contact_form_enabled)
     {{-- Contact / Start a Project Section (Submits Directly to Dashboard Inbox) --}}
     <section id="contact" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-24 lg:px-8">

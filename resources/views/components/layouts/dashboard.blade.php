@@ -122,6 +122,15 @@
                         'icon' => 'link',
                         'ready' => true,
                     ],
+                    [
+                        'key' => 'faqs',
+                        'label' => 'FAQ',
+                        'href' => route('faqs.index'),
+                        'badge' => str_pad((string) \App\Models\Faq::query()->count(), 2, '0', STR_PAD_LEFT),
+                        'badgeTone' => 'muted',
+                        'icon' => 'question',
+                        'ready' => true,
+                    ],
                 ],
             ],
             [
@@ -309,6 +318,12 @@
                                                     <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                                                    </svg>
+                                                    @break
+                                                @case('question')
+                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                                        <circle cx="12" cy="12" r="9" />
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9.5a2.5 2.5 0 0 1 4.35 1.65c0 1.4-1.85 1.9-1.85 3.1M12 17h.01" />
                                                     </svg>
                                                     @break
                                                 @case('chat')

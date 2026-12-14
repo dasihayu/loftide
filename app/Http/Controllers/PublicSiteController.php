@@ -7,6 +7,7 @@ use App\Enums\PostStatus;
 use App\Enums\ProjectStatus;
 use App\Enums\ServicePackage;
 use App\Http\Requests\Inquiries\StorePublicInquiryRequest;
+use App\Models\Faq;
 use App\Models\Inquiry;
 use App\Models\Post;
 use App\Models\Project;
@@ -62,6 +63,7 @@ class PublicSiteController extends Controller
             'featuredProjects' => $featuredProjects,
             'latestPosts' => $latestPosts,
             'packageTeasers' => $packageTeasers,
+            'faqs' => Faq::publicList(),
         ]);
     }
 
@@ -93,7 +95,7 @@ class PublicSiteController extends Controller
 
         return view('public.services.index', [
             'packages' => $packages,
-            'faqs' => (array) config('packages.faqs', []),
+            'faqs' => Faq::publicList(),
             'seo' => (array) config('packages.seo', []),
         ]);
     }
