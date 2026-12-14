@@ -6,6 +6,7 @@ use App\Enums\InquiryStatus;
 use App\Models\Inquiry;
 use App\Models\Post;
 use App\Models\Project;
+use App\Models\SiteSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -115,8 +116,37 @@ class PublicSiteTest extends TestCase
             ->assertNotFound();
     }
 
+    public function test_contact_and_live_support_are_hidden_by_default_and_primary_ctas_point_to_orders(): void
+    {
+        $project = Project::factory()->published()->create([
+            'title' => 'Portal Operasional',
+            'slug' => 'portal-operasional',
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertDontSee('id="contact"', false)
+            ->assertDontSee(route('public.inquiries.store'), false)
+            ->assertDontSee(route('support.index'), false)
+            ->assertDontSee('data-support-widget-toggle', false)
+            ->assertSee(route('public.orders.create'), false);
+
+        $this->get(route('public.projects.show', $project))
+            ->assertOk()
+            ->assertDontSee(route('home').'#contact', false)
+            ->assertSee(route('public.orders.create'), false);
+
+        $this->post(route('public.inquiries.store'), [])->assertNotFound();
+        $this->get(route('support.index'))->assertNotFound();
+    }
+
     public function test_visitors_can_submit_an_inquiry_that_arrives_in_the_dashboard_inbox(): void
     {
+        SiteSetting::query()->create([
+            ...SiteSetting::defaults(),
+            'contact_form_enabled' => true,
+        ]);
+
         $response = $this->post(route('public.inquiries.store'), [
             'website' => '',
             'name' => 'Elena Vance',
@@ -139,6 +169,11 @@ class PublicSiteTest extends TestCase
 
     public function test_inquiry_form_blocks_honeypot_and_invalid_submissions(): void
     {
+        SiteSetting::query()->create([
+            ...SiteSetting::defaults(),
+            'contact_form_enabled' => true,
+        ]);
+
         $this->from(route('home'))
             ->post(route('public.inquiries.store'), [
                 'website' => 'https://spam-bot.test',

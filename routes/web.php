@@ -14,6 +14,7 @@ use App\Http\Controllers\ShortProductController;
 use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\SupportDeskController;
 use App\Http\Controllers\SupportReportController;
+use App\Http\Middleware\EnsureContactFormEnabled;
 use App\Http\Middleware\EnsureLiveSupportEnabled;
 use Illuminate\Support\Facades\Route;
 
@@ -25,7 +26,7 @@ Route::get('/blog/{post:slug}', [PublicSiteController::class, 'showPost'])->name
 Route::get('/layanan', [PublicSiteController::class, 'services'])->name('public.services.index');
 Route::get('/layanan/{package}', [PublicSiteController::class, 'showServicePackage'])->name('public.services.show');
 Route::post('/inquiries', [PublicSiteController::class, 'storeInquiry'])
-    ->middleware('throttle:5,1')
+    ->middleware([EnsureContactFormEnabled::class, 'throttle:5,1'])
     ->name('public.inquiries.store');
 
 Route::get('/pesanan', [PublicOrderController::class, 'create'])->name('public.orders.create');

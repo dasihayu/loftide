@@ -13,6 +13,7 @@
     $resolvedOgImage = $ogImage ?: $siteSettings->ogImageUrl();
     $whatsappUrl = $siteSettings->whatsappUrl();
     $socials = $siteSettings->socialLinks();
+    $primaryCtaUrl = $siteSettings->contact_form_enabled ? route('home').'#contact' : route('public.orders.create');
     $showFloatingSupport = $siteSettings->live_support_enabled && ! request()->routeIs('support.*');
     $floatingSupportAgentsCount = 0;
     $floatingActiveTicket = null;
@@ -109,14 +110,16 @@
                             Support
                         </a>
                     @endif
-                    <a href="{{ route('home') }}#contact" class="transition hover:text-ink">
-                        Kontak
-                    </a>
+                    @if ($siteSettings->contact_form_enabled)
+                        <a href="{{ route('home') }}#contact" class="transition hover:text-ink">
+                            Kontak
+                        </a>
+                    @endif
                 </nav>
 
                 <div class="hidden items-center gap-2.5 md:flex">
                     <a
-                        href="{{ route('home') }}#contact"
+                        href="{{ $primaryCtaUrl }}"
                         class="btn-sweep btn-sweep-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
                     >
                         <span>{{ $siteSettings->hero_primary_cta_label }}</span>
@@ -167,11 +170,13 @@
                             Support
                         </a>
                     @endif
-                    <a href="{{ route('home') }}#contact" class="rounded-lg px-3 py-2.5 text-ink-muted transition hover:bg-surface-muted hover:text-ink">
-                        Kontak
-                    </a>
+                    @if ($siteSettings->contact_form_enabled)
+                        <a href="{{ route('home') }}#contact" class="rounded-lg px-3 py-2.5 text-ink-muted transition hover:bg-surface-muted hover:text-ink">
+                            Kontak
+                        </a>
+                    @endif
                     <div class="pt-2.5">
-                        <a href="{{ route('home') }}#contact" class="block w-full rounded-xl bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground transition hover:bg-primary-hover">
+                        <a href="{{ $primaryCtaUrl }}" class="block w-full rounded-xl bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground transition hover:bg-primary-hover">
                             {{ $siteSettings->hero_primary_cta_label }} &rarr;
                         </a>
                     </div>
@@ -290,7 +295,7 @@
                             @if ($siteSettings->live_support_enabled)
                                 <li><a href="{{ route('support.index') }}" class="transition hover:text-white">Live Support</a></li>
                             @endif
-                            <li><a href="{{ route('home') }}#contact" class="transition hover:text-white">{{ $siteSettings->hero_primary_cta_label }}</a></li>
+                            <li><a href="{{ $primaryCtaUrl }}" class="transition hover:text-white">{{ $siteSettings->hero_primary_cta_label }}</a></li>
                         </ul>
                     </div>
 

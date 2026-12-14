@@ -126,12 +126,23 @@
                 </div>
             </div>
 
+            @php
+                $whatsappDigits = $siteSettings->whatsapp_enabled
+                    ? preg_replace('/\D+/', '', (string) $siteSettings->whatsapp_number)
+                    : null;
+                $orderWhatsappUrl = $whatsappDigits
+                    ? 'https://wa.me/'.$whatsappDigits.'?text='.rawurlencode("Halo tim Loftide, saya ingin menanyakan pesanan {$order->reference_code}.")
+                    : null;
+            @endphp
+
             <div class="rounded-2xl border border-line bg-surface-subtle px-5 py-4 text-sm text-ink-muted">
                 Ada pertanyaan tentang pesanan ini? Sebutkan kode
                 <span class="font-mono font-semibold text-ink">{{ $order->reference_code }}</span>
                 @if ($siteSettings->live_support_enabled)
                     saat menghubungi <a href="{{ route('support.index') }}" class="font-medium text-primary hover:underline">Live Support</a>
                     agar tim langsung menemukan datanya.
+                @elseif ($orderWhatsappUrl)
+                    saat menghubungi kami lewat <a href="{{ $orderWhatsappUrl }}" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">WhatsApp</a> atau email agar tim langsung menemukan datanya.
                 @else
                     saat menghubungi tim kami melalui email.
                 @endif

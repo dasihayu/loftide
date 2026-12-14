@@ -309,6 +309,10 @@
                     </p>
                 </div>
 
+                @php
+                    $whatsappUrl = $siteSettings->whatsappUrl();
+                @endphp
+
                 <div class="rounded-2xl border border-line bg-surface p-5">
                     <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
                         Butuh bertanya dulu?
@@ -316,6 +320,8 @@
                     <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
                         @if ($siteSettings->live_support_enabled)
                             Untuk pertanyaan singkat, gunakan kanal support. Form ini khusus untuk pesanan.
+                        @elseif ($whatsappUrl)
+                            Form ini khusus untuk pesanan. Untuk tanya cepat sebelum memesan, hubungi kami lewat WhatsApp atau email.
                         @else
                             Form ini khusus untuk pesanan. Untuk pertanyaan lain, hubungi kami lewat email.
                         @endif
@@ -324,6 +330,11 @@
                         @if ($siteSettings->live_support_enabled)
                             <a href="{{ route('support.index') }}" class="font-medium text-primary hover:underline">
                                 Buka Live Support &rarr;
+                            </a>
+                        @endif
+                        @if ($whatsappUrl)
+                            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
+                                Chat lewat WhatsApp &nearr;
                             </a>
                         @endif
                         <a href="mailto:{{ $siteSettings->contact_email }}" class="text-ink-muted hover:text-ink hover:underline">

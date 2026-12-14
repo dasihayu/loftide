@@ -2,6 +2,7 @@
     $capabilities = $siteSettings->resolvedCapabilities();
     $contactSocials = $siteSettings->socialLinks();
     $whatsappUrl = $siteSettings->whatsappUrl();
+    $primaryCtaUrl = $siteSettings->contact_form_enabled ? '#contact' : route('public.orders.create');
 @endphp
 
 <x-layouts.public
@@ -47,7 +48,7 @@
                     class="hero-stagger mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center"
                 >
                     <a
-                        href="#contact"
+                        href="{{ $primaryCtaUrl }}"
                         class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 sm:w-auto"
                     >
                         <span>{{ $siteSettings->hero_primary_cta_label }}</span>
@@ -556,6 +557,7 @@
         </div>
     </section>
 
+    @if ($siteSettings->contact_form_enabled)
     {{-- Contact / Start a Project Section (Submits Directly to Dashboard Inbox) --}}
     <section id="contact" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-24 lg:px-8">
         <div data-reveal="scale" class="overflow-hidden rounded-2xl border border-line bg-surface">
@@ -772,4 +774,47 @@
             </div>
         </div>
     </section>
+    @else
+    {{-- Closing Order & WhatsApp CTA --}}
+    <section class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-24 lg:px-8">
+        <div data-reveal="scale" class="overflow-hidden rounded-2xl bg-primary px-5 py-8 text-white sm:px-8 sm:py-10 lg:px-10">
+            <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                <div class="max-w-2xl">
+                    <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
+                        Mulai Pesanan
+                    </p>
+                    <h2 class="mt-2 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
+                        {{ $siteSettings->contact_heading }}
+                    </h2>
+                    @if ($siteSettings->contact_description)
+                        <p class="mt-2 text-sm leading-relaxed text-primary-100/85">
+                            {{ $siteSettings->contact_description }}
+                        </p>
+                    @endif
+                </div>
+
+                <div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+                    <a
+                        href="{{ route('public.orders.create') }}"
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary transition hover:bg-primary-50 sm:w-auto"
+                    >
+                        <span>{{ $siteSettings->hero_primary_cta_label }}</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+                    @if ($whatsappUrl)
+                        <a
+                            href="{{ $whatsappUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/20 sm:w-auto"
+                        >
+                            <span>Tanya via WhatsApp</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </section>
+    @endif
 </x-layouts.public>

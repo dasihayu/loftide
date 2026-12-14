@@ -110,7 +110,7 @@
                 </p>
             </div>
             <a
-                href="{{ route('home') }}#contact"
+                href="{{ $siteSettings->contact_form_enabled ? route('home').'#contact' : route('public.orders.create') }}"
                 class="w-full shrink-0 rounded-xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-primary-900 transition hover:bg-primary-50 sm:w-auto"
             >
                 Mulai Proyek &rarr;
