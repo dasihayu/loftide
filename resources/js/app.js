@@ -1289,6 +1289,17 @@ function initCapabilityAccordion() {
             item.setAttribute('aria-expanded', wasExpanded ? 'false' : 'true');
         });
     });
+
+    // Klik di luar kartu layanan menutup kartu yang sedang terbuka.
+    document.addEventListener('click', (event) => {
+        if (list.contains(event.target)) {
+            return;
+        }
+
+        items.forEach((item) => {
+            item.setAttribute('aria-expanded', 'false');
+        });
+    });
 }
 
 const SUPPORT_SOUND_STORAGE_KEY = 'loftide_support_sound';

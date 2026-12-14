@@ -226,7 +226,7 @@
             {{-- Brand Header --}}
             <div class="flex h-16 shrink-0 items-center justify-between border-b px-5 {{ $sidebarHeaderClass }}">
                 <a href="{{ $homeHref }}" class="flex items-center gap-3 focus:outline-none">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg {{ $isCs ? 'border border-line bg-surface-subtle' : '' }}">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg">
                         <img
                             src="{{ $isCs ? $siteSettings->logoUrl() : asset('images/loftide-white.png') }}"
                             alt="{{ $siteSettings->site_name }} logo"
