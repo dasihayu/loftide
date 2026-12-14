@@ -270,7 +270,7 @@ class SiteSetting extends Model
     /**
      * Build the WhatsApp deep link when enabled and configured.
      */
-    public function whatsappUrl(): ?string
+    public function whatsappUrl(?string $customMessage = null): ?string
     {
         if (! $this->whatsapp_enabled) {
             return null;
@@ -281,7 +281,12 @@ class SiteSetting extends Model
             return null;
         }
 
-        $text = rawurlencode((string) ($this->whatsapp_message ?: 'Halo tim Loftide, saya ingin berdiskusi tentang sebuah proyek.'));
+        $resolvedMessage = trim((string) ($customMessage ?? ''));
+        if ($resolvedMessage === '') {
+            $resolvedMessage = (string) ($this->whatsapp_message ?: 'Halo tim Loftide, saya ingin berdiskusi tentang sebuah proyek.');
+        }
+
+        $text = rawurlencode($resolvedMessage);
 
         return "https://wa.me/{$digits}?text={$text}";
     }

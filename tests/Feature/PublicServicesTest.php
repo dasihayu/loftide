@@ -81,7 +81,8 @@ class PublicServicesTest extends TestCase
                 ->assertOk()
                 ->assertSee($package->label())
                 ->assertSee($package->description())
-                ->assertSee(route('public.orders.create', ['paket' => $package->value]), false);
+                ->assertSee(route('public.orders.create', ['paket' => $package->value]), false)
+                ->assertSee('Tanya paket ini via WhatsApp');
         }
     }
 

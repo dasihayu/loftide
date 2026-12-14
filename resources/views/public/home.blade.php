@@ -340,6 +340,17 @@
                             <span>Belum yakin? Ceritakan kebutuhan Anda</span>
                             <span aria-hidden="true">&rarr;</span>
                         </a>
+                        @if ($whatsappUrl)
+                            <a
+                                href="{{ $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat tentang paket layanan Loftide.') }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
+                            >
+                                <span>Tanya cepat via WhatsApp</span>
+                                <span aria-hidden="true">&nearr;</span>
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -791,6 +802,9 @@
                             {{ $siteSettings->contact_description }}
                         </p>
                     @endif
+                    <p class="mt-3 font-mono text-xs text-primary-200/90">
+                        Isi form pesanan untuk dapat kode referensi &amp; penawaran tertulis, atau tanya cepat dulu lewat WhatsApp.
+                    </p>
                 </div>
 
                 <div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
@@ -803,7 +817,7 @@
                     </a>
                     @if ($whatsappUrl)
                         <a
-                            href="{{ $whatsappUrl }}"
+                            href="{{ $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat sebelum memesan layanan.') }}"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/20 sm:w-auto"

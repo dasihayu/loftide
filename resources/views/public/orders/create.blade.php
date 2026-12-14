@@ -1,7 +1,10 @@
 @php
-    $selectedLabel = $packageOptions[$selectedPackage] ?? null;
+    $activePackageValue = (string) old('package', $selectedPackage);
+    $activePackage = $packageDetails[$activePackageValue] ?? reset($packageDetails);
+    $selectedLabel = $activePackage['label'] ?? ($packageOptions[$selectedPackage] ?? null);
     $inputClass = 'mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20';
     $labelClass = 'block text-xs font-medium uppercase tracking-wider text-ink-muted';
+    $whatsappUrl = $activePackage['whatsapp_url'] ?? $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat dulu sebelum mengisi form pesanan.');
 @endphp
 
 <x-layouts.public
@@ -138,7 +141,7 @@
                             <label for="package" class="{{ $labelClass }}">
                                 Jenis Kebutuhan <span class="text-danger">*</span>
                             </label>
-                            <select id="package" name="package" required class="{{ $inputClass }}">
+                            <select id="package" name="package" required data-order-package-select class="{{ $inputClass }}">
                                 @foreach ($packageOptions as $packageValue => $packageLabel)
                                     <option value="{{ $packageValue }}" @selected(old('package', $selectedPackage) === $packageValue)>
                                         {{ $packageLabel }}
@@ -252,7 +255,7 @@
 
                     <div class="flex flex-col-reverse gap-3 border-t border-line bg-surface-subtle/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                         <span class="text-center font-mono text-xs text-ink-muted sm:text-left">
-                            Data dikirim ke dashboard Loftide
+                            Belum ada biaya — penawaran tertulis dikirim setelah diskusi.
                         </span>
                         <button
                             type="submit"
@@ -267,18 +270,43 @@
 
             {{-- Sidebar --}}
             <aside class="space-y-5 lg:col-span-4">
-                <div class="rounded-2xl border border-line bg-surface p-5">
+                <div
+                    class="rounded-2xl border border-line bg-surface p-5"
+                    data-order-package-summary
+                    data-packages='@json($packageDetails)'
+                >
                     <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
                         Paket dipilih
                     </p>
-                    <p class="mt-1.5 text-base font-semibold text-ink">
+                    <p class="mt-1.5 text-base font-semibold text-ink" data-order-package-label>
                         {{ $selectedLabel ?? 'Belum dipilih' }}
                     </p>
-                    <p class="mt-1 text-sm leading-relaxed text-ink-muted">
-                        Anda bisa mengganti jenis kebutuhan di form. Tim kami membantu menentukan paket yang paling pas.
+                    <p class="mt-1 text-sm leading-relaxed text-ink-muted" data-order-package-description>
+                        {{ $activePackage['description'] ?? 'Anda bisa mengganti jenis kebutuhan di form. Tim kami membantu menentukan paket yang paling pas.' }}
                     </p>
+
+                    <div
+                        class="mt-3 rounded-lg border border-line bg-surface-subtle px-3 py-2 {{ empty($activePackage['price']) ? 'hidden' : '' }}"
+                        data-order-package-price-wrap
+                    >
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
+                            Harga mulai
+                        </p>
+                        <p class="mt-0.5 text-sm font-semibold text-ink" data-order-package-price>
+                            {{ $activePackage['price'] ?? '' }}
+                        </p>
+                    </div>
+
+                    <p
+                        class="mt-3 border-t border-line pt-2.5 font-mono text-xs text-ink-muted {{ empty($activePackage['timeline']) ? 'hidden' : '' }}"
+                        data-order-package-timeline-wrap
+                    >
+                        Estimasi: <span class="font-medium text-ink" data-order-package-timeline>{{ $activePackage['timeline'] ?? '' }}</span>
+                    </p>
+
                     <a
-                        href="{{ route('public.services.index') }}"
+                        href="{{ $activePackage['detail_url'] ?? route('public.services.index') }}"
+                        data-order-package-detail-link
                         class="mt-3 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
                     >
                         <span>Lihat detail paket</span>
@@ -293,15 +321,15 @@
                     <ol class="mt-3 space-y-3 text-sm text-primary-100">
                         <li class="flex items-start gap-2.5">
                             <span class="font-mono text-[11px] font-semibold text-primary-300">01</span>
-                            <span>Anda mendapat kode referensi di halaman status.</span>
+                            <span>Langsung dapat kode referensi &amp; halaman status (salinannya dikirim ke email).</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="font-mono text-[11px] font-semibold text-primary-300">02</span>
-                            <span>Tim menghubungi Anda lewat email atau WhatsApp.</span>
+                            <span>Bisa langsung konfirmasi cepat via WhatsApp, atau tunggu tim kami menghubungi.</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="font-mono text-[11px] font-semibold text-primary-300">03</span>
-                            <span>Lingkup dan penawaran tertulis dikirim sebelum mulai.</span>
+                            <span>Lingkup dan penawaran tertulis dikirim sebelum pekerjaan dimulai.</span>
                         </li>
                     </ol>
                     <p class="mt-4 border-t border-white/15 pt-3 font-mono text-[11px] text-primary-200">
@@ -309,35 +337,42 @@
                     </p>
                 </div>
 
-                @php
-                    $whatsappUrl = $siteSettings->whatsappUrl();
-                @endphp
-
                 <div class="rounded-2xl border border-line bg-surface p-5">
                     <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                        Butuh bertanya dulu?
+                        Mau tanya cepat dulu?
                     </p>
                     <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                        @if ($siteSettings->live_support_enabled)
+                        @if ($whatsappUrl)
+                            Cuma mau tanya kisaran harga, waktu pengerjaan, atau cek apakah kebutuhan Anda bisa dikerjakan segera? Langsung chat tanpa isi form.
+                        @elseif ($siteSettings->live_support_enabled)
                             Untuk pertanyaan singkat, gunakan kanal support. Form ini khusus untuk pesanan.
-                        @elseif ($whatsappUrl)
-                            Form ini khusus untuk pesanan. Untuk tanya cepat sebelum memesan, hubungi kami lewat WhatsApp atau email.
                         @else
                             Form ini khusus untuk pesanan. Untuk pertanyaan lain, hubungi kami lewat email.
                         @endif
                     </p>
-                    <div class="mt-3 flex flex-col gap-2 font-mono text-xs">
+                    <div class="mt-3.5 flex flex-col gap-2.5">
+                        @if ($whatsappUrl)
+                            <a
+                                href="{{ $whatsappUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                data-order-whatsapp-link
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary-200 bg-primary-soft px-4 py-2.5 text-xs font-semibold text-primary-900 transition hover:border-primary hover:bg-primary hover:text-white"
+                            >
+                                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white" aria-hidden="true">
+                                    <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.46-8.42ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.9 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+                                    </svg>
+                                </span>
+                                <span>Tanya cepat via WhatsApp &nearr;</span>
+                            </a>
+                        @endif
                         @if ($siteSettings->live_support_enabled)
-                            <a href="{{ route('support.index') }}" class="font-medium text-primary hover:underline">
+                            <a href="{{ route('support.index') }}" class="font-mono text-xs font-medium text-primary hover:underline">
                                 Buka Live Support &rarr;
                             </a>
                         @endif
-                        @if ($whatsappUrl)
-                            <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="font-medium text-primary hover:underline">
-                                Chat lewat WhatsApp &nearr;
-                            </a>
-                        @endif
-                        <a href="mailto:{{ $siteSettings->contact_email }}" class="text-ink-muted hover:text-ink hover:underline">
+                        <a href="mailto:{{ $siteSettings->contact_email }}" class="font-mono text-xs text-ink-muted hover:text-ink hover:underline">
                             {{ $siteSettings->contact_email }}
                         </a>
                     </div>

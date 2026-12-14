@@ -8,6 +8,7 @@ use App\Http\Requests\Orders\StoreOrderRequest;
 use App\Mail\OrderConfirmationMail;
 use App\Mail\OrderReceivedMail;
 use App\Models\Order;
+use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -25,10 +26,32 @@ class PublicOrderController extends Controller
     public function create(Request $request): View
     {
         $requested = ServicePackage::tryFrom((string) $request->query('paket', ''));
+        $settings = SiteSetting::current();
+        $prices = $settings->packagePrices();
+        $packageDetails = [];
+
+        foreach (ServicePackage::cases() as $package) {
+            $waPrompt = $package === ServicePackage::BelumYakin
+                ? 'Halo tim Loftide, saya ingin tanya cepat dulu sebelum mengisi form pesanan.'
+                : "Halo tim Loftide, saya ingin tanya cepat tentang paket {$package->label()} sebelum mengisi form pesanan.";
+
+            $packageDetails[$package->value] = [
+                'value' => $package->value,
+                'label' => $package->label(),
+                'description' => $package->description(),
+                'timeline' => $package->timeline(),
+                'price' => trim((string) ($prices[$package->value] ?? '')),
+                'detail_url' => $package === ServicePackage::BelumYakin
+                    ? route('public.services.index')
+                    : route('public.services.show', ['package' => $package->value]),
+                'whatsapp_url' => $settings->whatsappUrl($waPrompt),
+            ];
+        }
 
         return view('public.orders.create', [
             'selectedPackage' => $requested?->value ?? ServicePackage::BelumYakin->value,
             'packageOptions' => ServicePackage::options(),
+            'packageDetails' => $packageDetails,
             'budgetRanges' => (array) config('packages.budget_ranges', []),
         ]);
     }
@@ -103,6 +126,8 @@ class PublicOrderController extends Controller
      */
     public function show(Order $order): View
     {
+        $order->loadMissing('attachments');
+
         return view('public.orders.show', [
             'order' => $order,
         ]);

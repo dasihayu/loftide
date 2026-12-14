@@ -3,6 +3,7 @@
     $seoTitle = $seo['title'] ?? ('Paket & Harga Layanan | ' . $siteSettings->site_name . ' Software Studio');
     $seoDescription = $seo['description'] ?? 'Empat paket Loftide: bantuan tugas dan IT, desain dan brand, aplikasi profesional, serta sewa vendor bulanan. Lingkup jelas, harga transparan.';
     $seoKeywords = $seo['keywords'] ?? 'jasa pembuatan aplikasi semarang, jasa desain brand, bantuan tugas IT, sewa vendor software house, jasa website perusahaan';
+    $whatsappUrl = $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat tentang paket layanan Loftide.');
 
     $fitSummary = [
         'bantuan-tugas' => 'Mahasiswa, UMKM, tim kecil',
@@ -216,13 +217,26 @@
                             Desain sekaligus aplikasi, atau bantuan lepas yang tidak masuk satu paket? Ceritakan kebutuhannya, kami susun penawaran yang sesuai.
                         </p>
                     </div>
-                    <a
-                        href="{{ route('public.orders.create', ['paket' => 'belum-yakin']) }}"
-                        class="btn-sweep btn-sweep-primary inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium sm:w-auto"
-                    >
-                        <span>Ceritakan Kebutuhan</span>
-                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-                    </a>
+                    <div class="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row">
+                        <a
+                            href="{{ route('public.orders.create', ['paket' => 'belum-yakin']) }}"
+                            class="btn-sweep btn-sweep-primary inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium sm:w-auto"
+                        >
+                            <span>Ceritakan Kebutuhan</span>
+                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                        @if ($whatsappUrl)
+                            <a
+                                href="{{ $whatsappUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-primary-300 bg-surface px-4 py-2.5 text-sm font-medium text-primary-900 transition hover:border-primary hover:text-primary sm:w-auto"
+                            >
+                                <span>Tanya via WhatsApp</span>
+                                <span aria-hidden="true">&nearr;</span>
+                            </a>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
@@ -303,13 +317,26 @@
                     </p>
                 </div>
 
-                <a
-                    href="{{ route('public.orders.create') }}"
-                    class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary transition hover:bg-primary-50 md:w-auto"
-                >
-                    <span>Ajukan Kebutuhan</span>
-                    <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-                </a>
+                <div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+                    <a
+                        href="{{ route('public.orders.create') }}"
+                        class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary transition hover:bg-primary-50 md:w-auto"
+                    >
+                        <span>Ajukan Kebutuhan</span>
+                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+                    @if ($whatsappUrl)
+                        <a
+                            href="{{ $whatsappUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white transition hover:bg-white/20 md:w-auto"
+                        >
+                            <span>Tanya via WhatsApp</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    @endif
+                </div>
             </div>
         </div>
     </section>

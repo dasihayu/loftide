@@ -2,6 +2,7 @@
     $packagePrice = trim((string) ($package['price'] ?? ''));
     $resolvedPrice = $packagePrice !== '' ? $packagePrice : 'Harga disepakati setelah lingkup jelas.';
     $seoTitle = $package['label'] . ' | Paket Layanan ' . $siteSettings->site_name;
+    $packageWhatsappUrl = $siteSettings->whatsappUrl("Halo tim Loftide, saya ingin tanya dulu tentang paket {$package['label']}.");
 @endphp
 
 <x-layouts.public
@@ -105,7 +106,7 @@
                     </div>
                 </dl>
 
-                <div class="mt-auto pt-7">
+                <div class="mt-auto space-y-2.5 pt-7">
                     <a
                         href="{{ route('public.orders.create', ['paket' => $package['value']]) }}"
                         class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
@@ -113,8 +114,19 @@
                         <span>{{ $package['cta'] }}</span>
                         <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                     </a>
-                    <p class="mt-3 text-xs leading-relaxed text-primary-900/70">
-                        Penawaran final akan disusun setelah lingkup kebutuhan disepakati.
+                    @if ($packageWhatsappUrl)
+                        <a
+                            href="{{ $packageWhatsappUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary-300 bg-surface px-4 py-2.5 text-sm font-medium text-primary-900 transition hover:border-primary hover:text-primary"
+                        >
+                            <span>Tanya paket ini via WhatsApp</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    @endif
+                    <p class="pt-0.5 text-xs leading-relaxed text-primary-900/70">
+                        Belum ada biaya saat mengisi form. Penawaran final disusun setelah lingkup kebutuhan disepakati.
                     </p>
                 </div>
             </aside>
