@@ -15,35 +15,35 @@ class FaqSeeder extends Seeder
         $items = [
             [
                 'question' => 'Bagaimana alur pemesanan di Loftide?',
-                'answer' => 'Isi form pesanan untuk menyampaikan tujuan, perkiraan anggaran, dan target waktu. Setelah terkirim, Anda langsung mendapat kode referensi dan halaman pantau status. Jika masih ingin tanya cepat dulu sebelum mengisi form, Anda bisa langsung menghubungi kami lewat WhatsApp.',
+                'answer' => 'Cukup isi form pesanan dengan tujuan, estimasi anggaran, dan target waktu Anda. Anda langsung menerima kode referensi dan halaman pantau status secara real-time. Lebih nyaman ngobrol cepat dulu? Hubungi tim kami langsung lewat WhatsApp.',
             ],
             [
-                'question' => 'Apakah saya langsung dikenakan biaya saat mengirim pesanan?',
-                'answer' => 'Tidak. Mengirim form pesanan tidak langsung menimbulkan tagihan. Kami akan berdiskusi dulu untuk merapikan lingkup, lalu mengirimkan penawaran tertulis sebelum pekerjaan dimulai.',
+                'question' => 'Apakah saya langsung ditagih setelah mengirim form pesanan?',
+                'answer' => 'Sama sekali tidak. Mengirim form itu gratis dan tanpa komitmen. Kami berdiskusi dulu untuk merapikan lingkup kerja, lalu mengirim penawaran tertulis yang jelas sebelum Anda memutuskan mulai.',
             ],
             [
-                'question' => 'Apakah bisa mulai tanpa brief lengkap?',
-                'answer' => 'Bisa. Isi form seadanya sesuai yang Anda tahu, lalu kami bantu merapikan lingkup dan prioritas lewat sesi diskusi singkat.',
+                'question' => 'Bagaimana kalau brief saya belum lengkap?',
+                'answer' => 'Tidak masalah. Tulis saja apa yang ada di kepala Anda saat ini — tim kami akan membantu memecah prioritas, merapikan alur, dan menyusun lingkup kerja yang realistis lewat sesi diskusi singkat.',
             ],
             [
-                'question' => 'Bagaimana cara pembayarannya?',
-                'answer' => 'Proyek memakai DP 50 persen di awal, sisanya setelah serah terima. Paket Vendor ditagih bulanan. Bantuan cepat di bawah nominal tertentu dibayar penuh di awal.',
+                'question' => 'Bagaimana skema pembayarannya?',
+                'answer' => 'Untuk proyek aplikasi dan desain, Anda membayar DP 50% di awal dan 50% sisanya setelah serah terima selesai. Paket Vendor ditagih bulanan dengan kapasitas pasti, sementara bantuan cepat skala kecil dilunasi di awal agar pengerjaan langsung jalan.',
             ],
             [
-                'question' => 'Apakah harga bisa dinegosiasi?',
-                'answer' => 'Bisa. Penawaran menyesuaikan lingkup dan tenggat, tetapi cakupan kerja selalu ditulis jelas di awal supaya tidak ada kejutan di tengah jalan.',
+                'question' => 'Apakah biaya bisa disesuaikan dengan anggaran saya?',
+                'answer' => 'Bisa. Anda bisa menyesuaikan lingkup fitur dan prioritas agar pas dengan anggaran yang tersedia. Semua rincian kerja kami tulis transparan sejak awal supaya tidak ada biaya kejutan di tengah jalan.',
             ],
             [
-                'question' => 'Berapa lama revisi bisa dilakukan?',
-                'answer' => 'Desain dan brand termasuk 2 putaran revisi. Aplikasi profesional mengikuti kesepakatan revisi dan masa garansi bug 30 hari di dokumen penawaran.',
+                'question' => 'Berapa kali saya bisa meminta revisi?',
+                'answer' => 'Paket Desain & Brand sudah mencakup 2 putaran revisi terarah. Untuk Aplikasi Profesional, jumlah revisi tertuang jelas di penawaran dan Anda langsung mendapat garansi perbaikan bug selama 30 hari setelah serah terima.',
             ],
             [
-                'question' => 'Apa yang terjadi kalau kebutuhan berubah saat pengerjaan?',
-                'answer' => 'Permintaan di luar kesepakatan awal dihitung sebagai penawaran tambahan. Kami selalu memberi tahu dampaknya ke biaya dan jadwal sebelum dikerjakan.',
+                'question' => 'Bagaimana jika kebutuhan saya berubah di tengah proyek?',
+                'answer' => 'Perubahan di luar lingkup awal tetap bisa kami kerjakan sebagai penawaran tambahan yang terpisah. Anda selalu mendapat rincian dampak biaya dan jadwal terlebih dahulu — tidak ada yang dikerjakan tanpa persetujuan Anda.',
             ],
             [
-                'question' => 'Apakah data dan ide saya aman?',
-                'answer' => 'Ya. Kami siap menandatangani NDA untuk proyek yang membutuhkannya, dan tidak menampilkan pekerjaan klien di portofolio tanpa izin.',
+                'question' => 'Apakah ide dan data bisnis saya terjamin kerahasiaannya?',
+                'answer' => 'Ya. Kami siap menandatangani NDA sebelum melihat dokumen sensitif Anda, dan kami tidak pernah memajang karya klien di portofolio tanpa izin tertulis.',
             ],
         ];
 
