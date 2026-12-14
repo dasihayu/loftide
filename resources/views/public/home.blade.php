@@ -2,6 +2,7 @@
     $capabilities = $siteSettings->resolvedCapabilities();
     $contactSocials = $siteSettings->socialLinks();
     $whatsappUrl = $siteSettings->whatsappUrl();
+    $primaryCtaUrl = $siteSettings->contact_form_enabled ? '#contact' : route('public.orders.create');
 @endphp
 
 <x-layouts.public
@@ -47,7 +48,7 @@
                     class="hero-stagger mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center"
                 >
                     <a
-                        href="#contact"
+                        href="{{ $primaryCtaUrl }}"
                         class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 sm:w-auto"
                     >
                         <span>{{ $siteSettings->hero_primary_cta_label }}</span>
@@ -163,7 +164,7 @@
             <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-[11px] text-primary-200/75">
                 <p>Arahkan kursor atau ketuk layanan untuk melihat detailnya.</p>
                 <a href="{{ route('public.services.index') }}" class="font-semibold text-primary-100 underline-offset-2 transition hover:text-white hover:underline">
-                    Lihat paket dan harga &rarr;
+                    Lihat semua paket layanan &rarr;
                 </a>
             </div>
         </div>
@@ -196,7 +197,7 @@
                         </h2>
                     </div>
                     <p class="max-w-sm text-sm leading-relaxed text-ink-muted">
-                        Skema kerja dan harga disesuaikan dengan lingkup kebutuhan, dari satu kali pengerjaan hingga kolaborasi bulanan.
+                        Skema kerja dan penawaran disesuaikan dengan lingkup kebutuhan, dari satu kali pengerjaan hingga kolaborasi bulanan.
                     </p>
                 </div>
 
@@ -213,7 +214,6 @@
                     @foreach ($packageTeasers as $package)
                         @php
                             $isFeaturedPackage = $package['value'] === 'bantuan-tugas';
-                            $packagePrice = trim((string) ($package['price'] ?? ''));
                             $packageCopy = (array) config('packages.packages.' . $package['value'], []);
                             $includes = array_values((array) ($packageCopy['includes'] ?? []));
                             $timeline = (string) ($packageCopy['timeline'] ?? '');
@@ -264,17 +264,6 @@
                                     <p class="mt-2 font-mono text-xs leading-relaxed text-ink-muted">
                                         Cocok untuk: <span class="font-medium text-ink">{{ $fitSummary[$package['value']] }}</span>
                                     </p>
-                                @endif
-
-                                @if ($packagePrice !== '')
-                                    <div class="mt-3 rounded-lg border border-line bg-surface-subtle px-3 py-2.5">
-                                        <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                                            Harga
-                                        </p>
-                                        <p class="mt-1 text-base font-semibold leading-snug text-ink">
-                                            {{ $packagePrice }}
-                                        </p>
-                                    </div>
                                 @endif
 
                                 @if ($includes !== [])
@@ -339,6 +328,17 @@
                             <span>Belum yakin? Ceritakan kebutuhan Anda</span>
                             <span aria-hidden="true">&rarr;</span>
                         </a>
+                        @if ($whatsappUrl)
+                            <a
+                                href="{{ $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat tentang paket layanan Loftide.') }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
+                            >
+                                <span>Tanya cepat via WhatsApp</span>
+                                <span aria-hidden="true">&nearr;</span>
+                            </a>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -556,6 +556,10 @@
         </div>
     </section>
 
+    {{-- FAQ dinamis dari dashboard, tampil sebelum CTA penutup --}}
+    <x-public.faq-section :faqs="$faqs" id="faq" class="pt-14 sm:pt-24" />
+
+    @if ($siteSettings->contact_form_enabled)
     {{-- Contact / Start a Project Section (Submits Directly to Dashboard Inbox) --}}
     <section id="contact" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-24 lg:px-8">
         <div data-reveal="scale" class="overflow-hidden rounded-2xl border border-line bg-surface">
@@ -740,7 +744,7 @@
 
                         <div>
                             <label for="inquiry-message" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Project Details <span class="text-danger">*</span>
+                                Detail Proyek <span class="text-danger">*</span>
                             </label>
                             <textarea
                                 id="inquiry-message"
@@ -757,7 +761,7 @@
 
                         <div class="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                             <span class="text-center font-mono text-xs text-ink-muted sm:text-left">
-                                Langsung ke Inbox Loftide
+                                Gratis diskusi &middot; Balasan maksimal 1 hari kerja.
                             </span>
                             <button
                                 type="submit"
@@ -772,4 +776,52 @@
             </div>
         </div>
     </section>
+    @else
+    {{-- Closing Order & WhatsApp CTA --}}
+    <section class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-24 lg:px-8">
+        <div data-reveal="scale" class="relative overflow-hidden rounded-2xl border border-primary-700/60 bg-primary px-5 py-8 text-white shadow-sm sm:px-8 sm:py-11 lg:px-10">
+            <x-public.cta-waves />
+
+            <div class="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                <div class="max-w-2xl">
+                    <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
+                        Mulai Pesanan
+                    </p>
+                    <h2 class="mt-2 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
+                        {{ $siteSettings->contact_heading }}
+                    </h2>
+                    @if ($siteSettings->contact_description)
+                        <p class="mt-2 text-sm leading-relaxed text-primary-100/85">
+                            {{ $siteSettings->contact_description }}
+                        </p>
+                    @endif
+                    <p class="mt-3 font-mono text-xs text-primary-200/90">
+                        Isi form pesanan untuk dapat kode referensi &amp; penawaran tertulis, atau tanya cepat dulu lewat WhatsApp.
+                    </p>
+                </div>
+
+                <div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+                    <a
+                        href="{{ route('public.orders.create') }}"
+                        class="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-50 sm:w-auto"
+                    >
+                        <span>{{ $siteSettings->hero_primary_cta_label }}</span>
+                        <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                    </a>
+                    @if ($whatsappUrl)
+                        <a
+                            href="{{ $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat sebelum memesan layanan.') }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-white/20 sm:w-auto"
+                        >
+                            <span>Tanya via WhatsApp</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </section>
+    @endif
 </x-layouts.public>

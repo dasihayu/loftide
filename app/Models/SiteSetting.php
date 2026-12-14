@@ -38,6 +38,7 @@ use Illuminate\Support\Facades\Storage;
     'whatsapp_message',
     'whatsapp_enabled',
     'live_support_enabled',
+    'contact_form_enabled',
     'instagram_url',
     'dribbble_url',
     'behance_url',
@@ -77,6 +78,7 @@ class SiteSetting extends Model
             'package_prices' => 'array',
             'whatsapp_enabled' => 'boolean',
             'live_support_enabled' => 'boolean',
+            'contact_form_enabled' => 'boolean',
         ];
     }
 
@@ -115,7 +117,8 @@ class SiteSetting extends Model
             'whatsapp_number' => (string) config('loftide.whatsapp_number', '6285117116361'),
             'whatsapp_message' => 'Halo tim Loftide, saya ingin berdiskusi tentang sebuah proyek.',
             'whatsapp_enabled' => true,
-            'live_support_enabled' => true,
+            'live_support_enabled' => false,
+            'contact_form_enabled' => false,
             'instagram_url' => config('loftide.socials.instagram'),
             'dribbble_url' => config('loftide.socials.dribbble'),
             'behance_url' => null,
@@ -267,7 +270,7 @@ class SiteSetting extends Model
     /**
      * Build the WhatsApp deep link when enabled and configured.
      */
-    public function whatsappUrl(): ?string
+    public function whatsappUrl(?string $customMessage = null): ?string
     {
         if (! $this->whatsapp_enabled) {
             return null;
@@ -278,7 +281,12 @@ class SiteSetting extends Model
             return null;
         }
 
-        $text = rawurlencode((string) ($this->whatsapp_message ?: 'Halo tim Loftide, saya ingin berdiskusi tentang sebuah proyek.'));
+        $resolvedMessage = trim((string) ($customMessage ?? ''));
+        if ($resolvedMessage === '') {
+            $resolvedMessage = (string) ($this->whatsapp_message ?: 'Halo tim Loftide, saya ingin berdiskusi tentang sebuah proyek.');
+        }
+
+        $text = rawurlencode($resolvedMessage);
 
         return "https://wa.me/{$digits}?text={$text}";
     }

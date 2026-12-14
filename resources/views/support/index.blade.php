@@ -194,7 +194,7 @@
                         @if ($siteSettings->live_support_enabled)
                             Atau buka <a href="{{ route('support.index') }}" target="_blank" class="text-primary underline">/support</a> untuk menguji pembuatan tiket baru.
                         @else
-                            Live Support publik sedang dinonaktifkan di Pengaturan Situs.
+                            Live Support publik sedang dinonaktifkan sementara.
                         @endif
                     </p>
                 </div>

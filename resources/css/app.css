@@ -276,6 +276,89 @@
     animation: loftide-tide-swell 5s ease-in-out infinite;
 }
 
+@keyframes loftide-cta-aurora {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: translate3d(-24px, 14px, 0) scale(1.1);
+        opacity: 0.78;
+    }
+}
+
+@keyframes loftide-cta-sheen {
+    0% {
+        transform: translate3d(-45%, 0, 0) rotate(-14deg);
+        opacity: 0;
+    }
+    25% {
+        opacity: 0.28;
+    }
+    75% {
+        opacity: 0.28;
+    }
+    100% {
+        transform: translate3d(135%, 0, 0) rotate(-14deg);
+        opacity: 0;
+    }
+}
+
+@keyframes loftide-cta-ribbon-flow {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(-4%, -6px, 0);
+    }
+}
+
+@keyframes loftide-cta-ribbon-flow-reverse {
+    0%,
+    100% {
+        transform: translate3d(-3%, 4px, 0);
+    }
+    50% {
+        transform: translate3d(2%, -5px, 0);
+    }
+}
+
+@keyframes loftide-cta-pulse-dash {
+    0% {
+        stroke-dashoffset: 0;
+    }
+    100% {
+        stroke-dashoffset: -1200;
+    }
+}
+
+.cta-aurora {
+    will-change: transform, opacity;
+    animation: loftide-cta-aurora 10s ease-in-out infinite;
+}
+
+.cta-sheen {
+    will-change: transform, opacity;
+    animation: loftide-cta-sheen 11s ease-in-out infinite;
+}
+
+.cta-ribbon-slow {
+    will-change: transform;
+    animation: loftide-cta-ribbon-flow 9s ease-in-out infinite;
+}
+
+.cta-ribbon-reverse {
+    will-change: transform;
+    animation: loftide-cta-ribbon-flow-reverse 11s ease-in-out infinite;
+}
+
+.cta-pulse-line {
+    stroke-dasharray: 160 1040;
+    animation: loftide-cta-pulse-dash 8s linear infinite;
+}
+
 @keyframes loftide-hero-enter {
     0% {
         opacity: 0;
@@ -515,6 +598,11 @@ html.has-reveal-ready [data-reveal].is-in {
     .wave-layer-slow,
     .wave-layer-deep,
     .tide-float,
+    .cta-aurora,
+    .cta-sheen,
+    .cta-ribbon-slow,
+    .cta-ribbon-reverse,
+    .cta-pulse-line,
     .hero-stagger,
     .scroll-cue-arrow {
         animation: none !important;

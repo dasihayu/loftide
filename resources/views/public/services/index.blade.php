@@ -1,8 +1,9 @@
 @php
     $seo = $seo ?? [];
-    $seoTitle = $seo['title'] ?? ('Paket & Harga Layanan | ' . $siteSettings->site_name . ' Software Studio');
-    $seoDescription = $seo['description'] ?? 'Empat paket Loftide: bantuan tugas dan IT, desain dan brand, aplikasi profesional, serta sewa vendor bulanan. Lingkup jelas, harga transparan.';
+    $seoTitle = $seo['title'] ?? ('Paket & Layanan | ' . $siteSettings->site_name . ' Software Studio');
+    $seoDescription = $seo['description'] ?? 'Empat paket Loftide: bantuan tugas dan IT, desain dan brand, aplikasi profesional, serta sewa vendor bulanan. Lingkup jelas, penawaran tertulis sebelum mulai.';
     $seoKeywords = $seo['keywords'] ?? 'jasa pembuatan aplikasi semarang, jasa desain brand, bantuan tugas IT, sewa vendor software house, jasa website perusahaan';
+    $whatsappUrl = $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat tentang paket layanan Loftide.');
 
     $fitSummary = [
         'bantuan-tugas' => 'Mahasiswa, UMKM, tim kecil',
@@ -25,7 +26,7 @@
         [
             'num' => '03',
             'title' => 'Penawaran dan mulai',
-            'description' => 'Anda menerima rincian tertulis berisi harga, jadwal, dan hasil yang akan diserahkan sebelum pekerjaan dimulai.',
+            'description' => 'Anda menerima rincian tertulis berisi penawaran, jadwal, dan hasil yang akan diserahkan sebelum pekerjaan dimulai.',
         ],
     ];
 @endphp
@@ -92,7 +93,7 @@
                     </h2>
                 </div>
                 <p class="max-w-sm text-sm leading-relaxed text-ink-muted">
-                    Skema kerja dan harga menyesuaikan lingkup kebutuhan, dari bantuan satu kali hingga kolaborasi bulanan.
+                    Skema kerja dan penawaran menyesuaikan lingkup kebutuhan, dari bantuan satu kali hingga kolaborasi bulanan.
                 </p>
             </div>
 
@@ -100,7 +101,6 @@
             @foreach ($packages as $package)
                 @php
                     $isFeaturedPackage = $package['value'] === 'bantuan-tugas';
-                    $packagePrice = trim((string) ($package['price'] ?? ''));
                     $includes = $package['includes'] ?? [];
                 @endphp
 
@@ -146,17 +146,6 @@
                             <p class="mt-2 font-mono text-xs leading-relaxed text-ink-muted">
                                 Cocok untuk: <span class="font-medium text-ink">{{ $fitSummary[$package['value']] }}</span>
                             </p>
-                        @endif
-
-                        @if ($packagePrice !== '')
-                            <div class="mt-3 rounded-lg border border-line bg-surface-subtle px-3 py-2.5">
-                                <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                                    Harga
-                                </p>
-                                <p class="mt-1 text-base font-semibold leading-snug text-ink">
-                                    {{ $packagePrice }}
-                                </p>
-                            </div>
                         @endif
 
                         @if ($includes !== [])
@@ -216,13 +205,26 @@
                             Desain sekaligus aplikasi, atau bantuan lepas yang tidak masuk satu paket? Ceritakan kebutuhannya, kami susun penawaran yang sesuai.
                         </p>
                     </div>
-                    <a
-                        href="{{ route('public.orders.create', ['paket' => 'belum-yakin']) }}"
-                        class="btn-sweep btn-sweep-primary inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium sm:w-auto"
-                    >
-                        <span>Ceritakan Kebutuhan</span>
-                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-                    </a>
+                    <div class="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row">
+                        <a
+                            href="{{ route('public.orders.create', ['paket' => 'belum-yakin']) }}"
+                            class="btn-sweep btn-sweep-primary inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium sm:w-auto"
+                        >
+                            <span>Ceritakan Kebutuhan</span>
+                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                        @if ($whatsappUrl)
+                            <a
+                                href="{{ $whatsappUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-primary-300 bg-surface px-4 py-2.5 text-sm font-medium text-primary-900 transition hover:border-primary hover:text-primary sm:w-auto"
+                            >
+                                <span>Tanya via WhatsApp</span>
+                                <span aria-hidden="true">&nearr;</span>
+                            </a>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
@@ -251,46 +253,14 @@
     </section>
 
     {{-- FAQ --}}
-    <section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
-            <div class="lg:col-span-4">
-                <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                    FAQ
-                </p>
-                <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                    Pertanyaan yang sering diajukan
-                </h2>
-                <p class="mt-3 text-sm leading-relaxed text-ink-muted">
-                    Hal yang paling sering ditanyakan sebelum mulai bekerja sama.
-                </p>
-            </div>
-
-            <div class="space-y-3 lg:col-span-8">
-                @foreach ($faqs as $faq)
-                    <details class="group rounded-xl border border-line bg-surface px-5 py-4">
-                        <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-left">
-                            <h3 class="text-sm font-semibold leading-snug text-ink">
-                                {{ $faq['question'] }}
-                            </h3>
-                            <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-line text-ink-muted transition group-open:rotate-45" aria-hidden="true">
-                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" d="M12 5v14M5 12h14" />
-                                </svg>
-                            </span>
-                        </summary>
-                        <p class="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-ink-muted">
-                            {{ $faq['answer'] }}
-                        </p>
-                    </details>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <x-public.faq-section :faqs="$faqs" id="faq" class="pt-12 sm:pt-16" />
 
     {{-- CTA Penutup --}}
     <section class="mx-auto max-w-6xl px-4 pt-12 pb-4 sm:px-6 sm:pt-16 lg:px-8">
-        <div class="overflow-hidden rounded-2xl bg-primary px-5 py-8 text-white sm:px-8 sm:py-10">
-            <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+        <div class="relative overflow-hidden rounded-2xl border border-primary-700/60 bg-primary px-5 py-8 text-white shadow-sm sm:px-8 sm:py-11">
+            <x-public.cta-waves />
+
+            <div class="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                 <div class="max-w-2xl">
                     <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
                         Langkah Pertama
@@ -303,13 +273,26 @@
                     </p>
                 </div>
 
-                <a
-                    href="{{ route('public.orders.create') }}"
-                    class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary transition hover:bg-primary-50 md:w-auto"
-                >
-                    <span>Ajukan Kebutuhan</span>
-                    <span class="btn-arrow" aria-hidden="true">&rarr;</span>
-                </a>
+                <div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+                    <a
+                        href="{{ route('public.orders.create') }}"
+                        class="group inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-50 md:w-auto"
+                    >
+                        <span>Ajukan Kebutuhan</span>
+                        <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                    </a>
+                    @if ($whatsappUrl)
+                        <a
+                            href="{{ $whatsappUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-white/20 md:w-auto"
+                        >
+                            <span>Tanya via WhatsApp</span>
+                            <span aria-hidden="true">&nearr;</span>
+                        </a>
+                    @endif
+                </div>
             </div>
         </div>
     </section>

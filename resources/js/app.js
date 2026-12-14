@@ -2334,6 +2334,91 @@ function initFloatingSupportWidget() {
     });
 }
 
+function initOrderFormPackageSync() {
+    const select = document.querySelector('[data-order-package-select]');
+    const summary = document.querySelector('[data-order-package-summary]');
+
+    if (!select || !summary) {
+        return;
+    }
+
+    let packages = {};
+
+    try {
+        packages = JSON.parse(summary.getAttribute('data-packages') || '{}');
+    } catch {
+        return;
+    }
+
+    const labelEl = summary.querySelector('[data-order-package-label]');
+    const descEl = summary.querySelector('[data-order-package-description]');
+    const timelineWrapEl = summary.querySelector('[data-order-package-timeline-wrap]');
+    const timelineEl = summary.querySelector('[data-order-package-timeline]');
+    const detailLinkEl = summary.querySelector('[data-order-package-detail-link]');
+    const whatsappLinkEl = document.querySelector('[data-order-whatsapp-link]');
+
+    const sync = () => {
+        const pkg = packages[select.value];
+
+        if (!pkg) {
+            return;
+        }
+
+        if (labelEl) {
+            labelEl.textContent = pkg.label || '';
+        }
+
+        if (descEl) {
+            descEl.textContent = pkg.description || '';
+        }
+
+        if (timelineWrapEl && timelineEl) {
+            const hasTimeline = Boolean(pkg.timeline);
+            timelineWrapEl.classList.toggle('hidden', !hasTimeline);
+            timelineEl.textContent = pkg.timeline || '';
+        }
+
+        if (detailLinkEl && pkg.detail_url) {
+            detailLinkEl.setAttribute('href', pkg.detail_url);
+        }
+
+        if (whatsappLinkEl && pkg.whatsapp_url) {
+            whatsappLinkEl.setAttribute('href', pkg.whatsapp_url);
+        }
+    };
+
+    select.addEventListener('change', sync);
+}
+
+function initCopyButtons() {
+    const buttons = document.querySelectorAll('[data-copy-text]');
+
+    if (buttons.length === 0) {
+        return;
+    }
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', async () => {
+            const text = button.getAttribute('data-copy-text') || '';
+            const defaultLabel = button.getAttribute('data-copy-label') || button.textContent || '';
+
+            if (!text) {
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(text);
+                button.textContent = 'Tersalin!';
+                window.setTimeout(() => {
+                    button.textContent = defaultLabel;
+                }, 1800);
+            } catch {
+                // Ignore clipboard errors when unavailable.
+            }
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
     const notice = initNoticeBanner();
@@ -2356,6 +2441,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initSupportAgentDeskListener();
     initSupportRatingWidget();
     initFloatingSupportWidget();
+    initOrderFormPackageSync();
+    initCopyButtons();
 });
 
 /**

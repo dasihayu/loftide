@@ -66,9 +66,25 @@ class OrderTest extends TestCase
             ->assertOk()
             ->assertSee($order->reference_code)
             ->assertSee(ServicePackage::AplikasiProfesional->label())
+            ->assertSee('brief-proyek.pdf')
+            ->assertSee('Konfirmasi via WhatsApp')
+            ->assertSee(rawurlencode($order->reference_code), false)
+            ->assertSee('data-copy-text="'.$order->reference_code.'"', false)
             ->assertDontSee('Catatan internal rahasia');
 
         $this->get(route('public.orders.show', ['order' => Str::random(64)]))->assertNotFound();
+    }
+
+    public function test_order_form_links_selected_package_and_whatsapp_shortcut(): void
+    {
+        $this->get(route('public.orders.create', ['paket' => ServicePackage::BantuanTugas->value]))
+            ->assertOk()
+            ->assertSee(ServicePackage::BantuanTugas->label())
+            ->assertSee('Tanya cepat via WhatsApp')
+            ->assertSee('https://wa.me/', false)
+            ->assertSee('Gratis diskusi', false)
+            ->assertDontSee('Data dikirim ke dashboard Loftide')
+            ->assertDontSee('Harga mulai');
     }
 
     public function test_public_order_status_page_displays_dynamic_copy_for_every_status(): void
@@ -78,11 +94,21 @@ class OrderTest extends TestCase
         foreach (OrderStatus::cases() as $status) {
             $order->update(['status' => $status]);
 
-            $this->get(route('public.orders.show', $order))
+            $response = $this->get(route('public.orders.show', $order))
                 ->assertOk()
                 ->assertSee("Status saat ini: {$status->label()}")
                 ->assertSee($status->description())
-                ->assertSee($status->dotClass());
+                ->assertSee($status->publicDotClass());
+
+            if ($status === OrderStatus::Baru) {
+                $response->assertDontSee('bg-danger')->assertDontSee('text-danger');
+            }
+
+            if ($status === OrderStatus::Batal) {
+                $response->assertDontSee('Konfirmasi via WhatsApp');
+            } else {
+                $response->assertSee('Konfirmasi via WhatsApp');
+            }
         }
     }
 

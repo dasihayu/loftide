@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PostController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\ShortProductController;
 use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\SupportDeskController;
 use App\Http\Controllers\SupportReportController;
+use App\Http\Middleware\EnsureContactFormEnabled;
 use App\Http\Middleware\EnsureLiveSupportEnabled;
 use Illuminate\Support\Facades\Route;
 
@@ -25,7 +27,7 @@ Route::get('/blog/{post:slug}', [PublicSiteController::class, 'showPost'])->name
 Route::get('/layanan', [PublicSiteController::class, 'services'])->name('public.services.index');
 Route::get('/layanan/{package}', [PublicSiteController::class, 'showServicePackage'])->name('public.services.show');
 Route::post('/inquiries', [PublicSiteController::class, 'storeInquiry'])
-    ->middleware('throttle:5,1')
+    ->middleware([EnsureContactFormEnabled::class, 'throttle:5,1'])
     ->name('public.inquiries.store');
 
 Route::get('/pesanan', [PublicOrderController::class, 'create'])->name('public.orders.create');
@@ -72,6 +74,12 @@ Route::middleware('auth')->group(function () {
             ->names('posts');
         Route::patch('dashboard/blog/{post}/publish', [PostController::class, 'publish'])
             ->name('posts.publish');
+
+        Route::resource('dashboard/faqs', FaqController::class)
+            ->except(['show'])
+            ->names('faqs');
+        Route::patch('dashboard/faqs/{faq}/toggle-active', [FaqController::class, 'toggleActive'])
+            ->name('faqs.toggle-active');
 
         Route::prefix('dashboard/short')->name('short.')->group(function () {
             Route::get('/', [ShortPageController::class, 'index'])->name('index');

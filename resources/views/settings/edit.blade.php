@@ -737,6 +737,25 @@
                         @enderror
                     </div>
 
+                    <div class="border-t border-line pt-4">
+                        <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-surface-subtle p-3.5">
+                            <input
+                                type="checkbox"
+                                name="contact_form_enabled"
+                                value="1"
+                                @checked(old('contact_form_enabled', $settings->contact_form_enabled))
+                                class="mt-0.5 h-4 w-4 rounded border-line-strong accent-primary"
+                            >
+                            <span>
+                                <span class="block text-sm font-medium text-ink">Aktifkan bagian Kontak publik</span>
+                                <span class="mt-0.5 block text-xs text-ink-muted">Nonaktifkan sementara untuk menyembunyikan menu Kontak dan form inquiry di beranda, lalu mengarahkan tombol utama ke form pesanan. Inbox dashboard tetap dapat diakses tim.</span>
+                            </span>
+                        </label>
+                        @error('contact_form_enabled')
+                            <p class="mt-1 text-xs text-danger">{{ $message }}</p>
+                        @enderror
+                    </div>
+
                     <div>
                         <label for="whatsapp_number" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
                             Nomor WhatsApp (format internasional tanpa +)

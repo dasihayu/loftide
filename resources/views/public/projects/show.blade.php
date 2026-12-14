@@ -100,21 +100,26 @@
         @endif
 
         {{-- Project Inquiry CTA --}}
-        <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-primary-900 bg-primary p-5 text-white sm:mt-10 sm:flex-row sm:items-center sm:p-8">
-            <div>
-                <h2 class="text-lg font-semibold tracking-tight text-white">
-                    Ingin membangun platform serupa atau upgrade arsitektur?
-                </h2>
-                <p class="mt-1 text-sm text-primary-100/85">
-                    Bicara langsung dengan engineer yang membangun sistem seperti ini.
-                </p>
+        <div class="relative mt-8 overflow-hidden rounded-2xl border border-primary-700/60 bg-primary p-5 text-white shadow-sm sm:mt-10 sm:p-8">
+            <x-public.cta-waves />
+
+            <div class="relative z-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                <div>
+                    <h2 class="text-lg font-semibold tracking-tight text-white">
+                        Ingin membangun platform serupa atau upgrade arsitektur?
+                    </h2>
+                    <p class="mt-1 text-sm text-primary-100/85">
+                        Bicara langsung dengan engineer yang membangun sistem seperti ini.
+                    </p>
+                </div>
+                <a
+                    href="{{ $siteSettings->contact_form_enabled ? route('home').'#contact' : route('public.orders.create') }}"
+                    class="group inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-primary-900 shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-50 sm:w-auto"
+                >
+                    <span>Mulai Proyek</span>
+                    <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                </a>
             </div>
-            <a
-                href="{{ route('home') }}#contact"
-                class="w-full shrink-0 rounded-xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-primary-900 transition hover:bg-primary-50 sm:w-auto"
-            >
-                Mulai Proyek &rarr;
-            </a>
         </div>
 
         @if ($relatedProjects->isNotEmpty())

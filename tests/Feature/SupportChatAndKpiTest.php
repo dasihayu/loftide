@@ -11,6 +11,7 @@ use App\Mail\SupportAgentRepliedMail;
 use App\Mail\SupportCustomerReplyAlertMail;
 use App\Mail\SupportTicketCreatedMail;
 use App\Mail\SupportTicketNewAlertMail;
+use App\Models\SiteSetting;
 use App\Models\SupportMessage;
 use App\Models\SupportRating;
 use App\Models\SupportTicket;
@@ -26,6 +27,16 @@ use Tests\TestCase;
 class SupportChatAndKpiTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        SiteSetting::query()->create([
+            ...SiteSetting::defaults(),
+            'live_support_enabled' => true,
+        ]);
+    }
 
     public function test_guest_customer_can_open_a_ticket_with_email_and_phone_without_logging_in(): void
     {

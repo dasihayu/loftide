@@ -34,6 +34,7 @@ class UpdateSiteSettingsRequest extends FormRequest
         $normalized = [
             'whatsapp_enabled' => $this->boolean('whatsapp_enabled'),
             'live_support_enabled' => $this->boolean('live_support_enabled'),
+            'contact_form_enabled' => $this->boolean('contact_form_enabled'),
             'remove_logo' => $this->boolean('remove_logo'),
             'remove_favicon' => $this->boolean('remove_favicon'),
             'remove_og_image' => $this->boolean('remove_og_image'),
@@ -136,6 +137,7 @@ class UpdateSiteSettingsRequest extends FormRequest
             'whatsapp_message' => ['nullable', 'string', 'max:255'],
             'whatsapp_enabled' => ['boolean'],
             'live_support_enabled' => ['boolean'],
+            'contact_form_enabled' => ['boolean'],
 
             'instagram_url' => ['nullable', 'url:http,https', 'max:255'],
             'dribbble_url' => ['nullable', 'url:http,https', 'max:255'],
