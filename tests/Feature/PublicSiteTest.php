@@ -147,6 +147,12 @@ class PublicSiteTest extends TestCase
             'contact_form_enabled' => true,
         ]);
 
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Detail Proyek')
+            ->assertDontSee('Project Details')
+            ->assertDontSee('Langsung ke Inbox Loftide');
+
         $response = $this->post(route('public.inquiries.store'), [
             'website' => '',
             'name' => 'Elena Vance',

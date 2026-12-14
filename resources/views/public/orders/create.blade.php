@@ -28,7 +28,7 @@
                 Ceritakan kebutuhan Anda.
             </h1>
             <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-                Isi form ini dengan detail yang Anda tahu. Setelah terkirim, Anda mendapat kode referensi untuk memantau status pesanan.
+                Isi form ini dengan detail yang Anda tahu. Gratis diskusi dan belum ada biaya apa pun sebelum lingkup serta penawaran tertulis disepakati.
             </p>
         </div>
     </section>
@@ -255,7 +255,7 @@
 
                     <div class="flex flex-col-reverse gap-3 border-t border-line bg-surface-subtle/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                         <span class="text-center font-mono text-xs text-ink-muted sm:text-left">
-                            Belum ada biaya — penawaran tertulis dikirim setelah diskusi.
+                            Gratis diskusi &middot; Belum ada tagihan sebelum penawaran disepakati.
                         </span>
                         <button
                             type="submit"
@@ -284,18 +284,6 @@
                     <p class="mt-1 text-sm leading-relaxed text-ink-muted" data-order-package-description>
                         {{ $activePackage['description'] ?? 'Anda bisa mengganti jenis kebutuhan di form. Tim kami membantu menentukan paket yang paling pas.' }}
                     </p>
-
-                    <div
-                        class="mt-3 rounded-lg border border-line bg-surface-subtle px-3 py-2 {{ empty($activePackage['price']) ? 'hidden' : '' }}"
-                        data-order-package-price-wrap
-                    >
-                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                            Harga mulai
-                        </p>
-                        <p class="mt-0.5 text-sm font-semibold text-ink" data-order-package-price>
-                            {{ $activePackage['price'] ?? '' }}
-                        </p>
-                    </div>
 
                     <p
                         class="mt-3 border-t border-line pt-2.5 font-mono text-xs text-ink-muted {{ empty($activePackage['timeline']) ? 'hidden' : '' }}"
@@ -329,7 +317,7 @@
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="font-mono text-[11px] font-semibold text-primary-300">03</span>
-                            <span>Lingkup dan penawaran tertulis dikirim sebelum pekerjaan dimulai.</span>
+                            <span>Lingkup, jadwal, dan penawaran tertulis (termasuk skema pembayaran) dikirim sebelum pekerjaan dimulai.</span>
                         </li>
                     </ol>
                     <p class="mt-4 border-t border-white/15 pt-3 font-mono text-[11px] text-primary-200">
@@ -343,7 +331,7 @@
                     </p>
                     <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
                         @if ($whatsappUrl)
-                            Cuma mau tanya kisaran harga, waktu pengerjaan, atau cek apakah kebutuhan Anda bisa dikerjakan segera? Langsung chat tanpa isi form.
+                            Cuma mau tanya kisaran biaya, waktu pengerjaan, atau cek apakah kebutuhan Anda bisa dikerjakan segera? Langsung chat tanpa isi form.
                         @elseif ($siteSettings->live_support_enabled)
                             Untuk pertanyaan singkat, gunakan kanal support. Form ini khusus untuk pesanan.
                         @else

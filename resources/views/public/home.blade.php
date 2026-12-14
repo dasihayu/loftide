@@ -164,7 +164,7 @@
             <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-[11px] text-primary-200/75">
                 <p>Arahkan kursor atau ketuk layanan untuk melihat detailnya.</p>
                 <a href="{{ route('public.services.index') }}" class="font-semibold text-primary-100 underline-offset-2 transition hover:text-white hover:underline">
-                    Lihat paket dan harga &rarr;
+                    Lihat semua paket layanan &rarr;
                 </a>
             </div>
         </div>
@@ -197,7 +197,7 @@
                         </h2>
                     </div>
                     <p class="max-w-sm text-sm leading-relaxed text-ink-muted">
-                        Skema kerja dan harga disesuaikan dengan lingkup kebutuhan, dari satu kali pengerjaan hingga kolaborasi bulanan.
+                        Skema kerja dan penawaran disesuaikan dengan lingkup kebutuhan, dari satu kali pengerjaan hingga kolaborasi bulanan.
                     </p>
                 </div>
 
@@ -214,7 +214,6 @@
                     @foreach ($packageTeasers as $package)
                         @php
                             $isFeaturedPackage = $package['value'] === 'bantuan-tugas';
-                            $packagePrice = trim((string) ($package['price'] ?? ''));
                             $packageCopy = (array) config('packages.packages.' . $package['value'], []);
                             $includes = array_values((array) ($packageCopy['includes'] ?? []));
                             $timeline = (string) ($packageCopy['timeline'] ?? '');
@@ -265,17 +264,6 @@
                                     <p class="mt-2 font-mono text-xs leading-relaxed text-ink-muted">
                                         Cocok untuk: <span class="font-medium text-ink">{{ $fitSummary[$package['value']] }}</span>
                                     </p>
-                                @endif
-
-                                @if ($packagePrice !== '')
-                                    <div class="mt-3 rounded-lg border border-line bg-surface-subtle px-3 py-2.5">
-                                        <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                                            Harga
-                                        </p>
-                                        <p class="mt-1 text-base font-semibold leading-snug text-ink">
-                                            {{ $packagePrice }}
-                                        </p>
-                                    </div>
                                 @endif
 
                                 @if ($includes !== [])
@@ -756,7 +744,7 @@
 
                         <div>
                             <label for="inquiry-message" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Project Details <span class="text-danger">*</span>
+                                Detail Proyek <span class="text-danger">*</span>
                             </label>
                             <textarea
                                 id="inquiry-message"
@@ -773,7 +761,7 @@
 
                         <div class="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                             <span class="text-center font-mono text-xs text-ink-muted sm:text-left">
-                                Langsung ke Inbox Loftide
+                                Gratis diskusi &middot; Balasan maksimal 1 hari kerja.
                             </span>
                             <button
                                 type="submit"

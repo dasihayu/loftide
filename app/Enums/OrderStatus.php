@@ -67,6 +67,34 @@ enum OrderStatus: string
     }
 
     /**
+     * Customer-facing Tailwind background class for the status dot.
+     */
+    public function publicDotClass(): string
+    {
+        return match ($this) {
+            self::Baru => 'bg-primary',
+            self::Dihubungi => 'bg-primary-400',
+            self::PenawaranDikirim => 'bg-primary',
+            self::Deal => 'bg-success',
+            self::Batal => 'bg-line-strong',
+        };
+    }
+
+    /**
+     * Customer-facing Tailwind text class for the status label.
+     */
+    public function publicTextClass(): string
+    {
+        return match ($this) {
+            self::Baru => 'text-primary',
+            self::Dihubungi => 'text-primary-600',
+            self::PenawaranDikirim => 'text-primary',
+            self::Deal => 'text-success',
+            self::Batal => 'text-ink-muted',
+        };
+    }
+
+    /**
      * Status options keyed by stored value for dropdowns and filters.
      *
      * @return array<string, string>

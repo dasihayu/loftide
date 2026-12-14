@@ -82,7 +82,9 @@ class OrderTest extends TestCase
             ->assertSee(ServicePackage::BantuanTugas->label())
             ->assertSee('Tanya cepat via WhatsApp')
             ->assertSee('https://wa.me/', false)
-            ->assertSee('Belum ada biaya', false);
+            ->assertSee('Gratis diskusi', false)
+            ->assertDontSee('Data dikirim ke dashboard Loftide')
+            ->assertDontSee('Harga mulai');
     }
 
     public function test_public_order_status_page_displays_dynamic_copy_for_every_status(): void
@@ -96,7 +98,11 @@ class OrderTest extends TestCase
                 ->assertOk()
                 ->assertSee("Status saat ini: {$status->label()}")
                 ->assertSee($status->description())
-                ->assertSee($status->dotClass());
+                ->assertSee($status->publicDotClass());
+
+            if ($status === OrderStatus::Baru) {
+                $response->assertDontSee('bg-danger')->assertDontSee('text-danger');
+            }
 
             if ($status === OrderStatus::Batal) {
                 $response->assertDontSee('Konfirmasi via WhatsApp');

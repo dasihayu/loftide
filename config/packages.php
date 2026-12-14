@@ -135,8 +135,8 @@ return [
     ],
 
     'seo' => [
-        'title' => 'Paket & Harga Layanan | Loftide Software Studio',
-        'description' => 'Empat paket Loftide: bantuan tugas dan IT, desain dan brand, aplikasi profesional, serta sewa vendor bulanan. Lingkup jelas, harga transparan.',
+        'title' => 'Paket Layanan | Loftide Software Studio',
+        'description' => 'Empat paket Loftide: bantuan tugas dan IT, desain dan brand, aplikasi profesional, serta sewa vendor bulanan. Lingkup jelas, penawaran tertulis sebelum mulai.',
         'keywords' => 'jasa pembuatan aplikasi semarang, jasa desain brand, bantuan tugas IT, sewa vendor software house, jasa website perusahaan',
     ],
 

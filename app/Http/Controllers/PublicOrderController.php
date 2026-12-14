@@ -27,7 +27,6 @@ class PublicOrderController extends Controller
     {
         $requested = ServicePackage::tryFrom((string) $request->query('paket', ''));
         $settings = SiteSetting::current();
-        $prices = $settings->packagePrices();
         $packageDetails = [];
 
         foreach (ServicePackage::cases() as $package) {
@@ -40,7 +39,6 @@ class PublicOrderController extends Controller
                 'label' => $package->label(),
                 'description' => $package->description(),
                 'timeline' => $package->timeline(),
-                'price' => trim((string) ($prices[$package->value] ?? '')),
                 'detail_url' => $package === ServicePackage::BelumYakin
                     ? route('public.services.index')
                     : route('public.services.show', ['package' => $package->value]),

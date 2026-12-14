@@ -1,6 +1,4 @@
 @php
-    $packagePrice = trim((string) ($package['price'] ?? ''));
-    $resolvedPrice = $packagePrice !== '' ? $packagePrice : 'Harga disepakati setelah lingkup jelas.';
     $seoTitle = $package['label'] . ' | Paket Layanan ' . $siteSettings->site_name;
     $packageWhatsappUrl = $siteSettings->whatsappUrl("Halo tim Loftide, saya ingin tanya dulu tentang paket {$package['label']}.");
 @endphp
@@ -87,9 +85,9 @@
 
                 <dl class="mt-5 space-y-5">
                     <div>
-                        <dt class="text-sm text-primary-900/70">Harga</dt>
-                        <dd class="mt-1 text-lg font-semibold leading-snug text-primary-950">
-                            {{ $resolvedPrice }}
+                        <dt class="text-sm text-primary-900/70">Penawaran</dt>
+                        <dd class="mt-1 text-base font-semibold leading-snug text-primary-950">
+                            Disusun tertulis setelah lingkup kebutuhan jelas.
                         </dd>
                     </div>
                     <div>

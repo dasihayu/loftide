@@ -2352,8 +2352,6 @@ function initOrderFormPackageSync() {
 
     const labelEl = summary.querySelector('[data-order-package-label]');
     const descEl = summary.querySelector('[data-order-package-description]');
-    const priceWrapEl = summary.querySelector('[data-order-package-price-wrap]');
-    const priceEl = summary.querySelector('[data-order-package-price]');
     const timelineWrapEl = summary.querySelector('[data-order-package-timeline-wrap]');
     const timelineEl = summary.querySelector('[data-order-package-timeline]');
     const detailLinkEl = summary.querySelector('[data-order-package-detail-link]');
@@ -2372,12 +2370,6 @@ function initOrderFormPackageSync() {
 
         if (descEl) {
             descEl.textContent = pkg.description || '';
-        }
-
-        if (priceWrapEl && priceEl) {
-            const hasPrice = Boolean(pkg.price);
-            priceWrapEl.classList.toggle('hidden', !hasPrice);
-            priceEl.textContent = pkg.price || '';
         }
 
         if (timelineWrapEl && timelineEl) {

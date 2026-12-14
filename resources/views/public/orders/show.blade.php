@@ -4,11 +4,8 @@
         \App\Enums\OrderStatus::Batal => 'border-line bg-surface-subtle',
         default => 'border-primary-200 bg-primary-soft',
     };
-    $publicBadgeTextClass = match ($order->status) {
-        \App\Enums\OrderStatus::Deal => 'text-success',
-        \App\Enums\OrderStatus::Batal => 'text-ink-muted',
-        default => 'text-primary',
-    };
+    $publicBadgeTextClass = $order->status?->publicTextClass() ?? 'text-ink-muted';
+    $publicDotClass = $order->status?->publicDotClass() ?? 'bg-line-strong';
     $orderStatusUrl = route('public.orders.show', $order);
     $orderWhatsappUrl = $siteSettings->whatsappUrl(
         "Halo tim Loftide, saya {$order->name} baru mengirim pesanan {$order->reference_code} untuk paket {$order->packageLabel()}. Mohon dibantu proses ya."
@@ -71,7 +68,7 @@
                             {{ $order->reference_code }}
                         </p>
                         <span class="inline-flex w-fit items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs font-medium {{ $statusBorder }} {{ $publicBadgeTextClass }}">
-                            <span class="h-1.5 w-1.5 rounded-full {{ $order->status === \App\Enums\OrderStatus::Baru ? 'bg-primary' : ($order->status?->dotClass() ?? 'bg-line-strong') }}"></span>
+                            <span class="h-1.5 w-1.5 rounded-full {{ $publicDotClass }}"></span>
                             {{ $order->statusLabel() }}
                         </span>
                     </div>
@@ -132,7 +129,7 @@
         <div class="space-y-5">
             <div class="rounded-2xl border border-line bg-surface p-5 sm:p-6">
                 <div class="flex items-start gap-3">
-                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {{ $order->status?->dotClass() ?? 'bg-line-strong' }}" aria-hidden="true"></span>
+                    <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {{ $publicDotClass }}" aria-hidden="true"></span>
                     <div>
                         <h2 class="text-base font-semibold tracking-tight text-ink">
                             Status saat ini: {{ $order->statusLabel() }}

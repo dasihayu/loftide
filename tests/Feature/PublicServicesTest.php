@@ -28,7 +28,7 @@ class PublicServicesTest extends TestCase
             ->assertDontSee('joki', false);
     }
 
-    public function test_package_prices_from_settings_are_shown_on_the_services_page(): void
+    public function test_package_prices_are_not_displayed_on_the_public_services_pages(): void
     {
         SiteSetting::query()->create([
             ...SiteSetting::defaults(),
@@ -39,10 +39,16 @@ class PublicServicesTest extends TestCase
 
         $this->get(route('public.services.index'))
             ->assertOk()
-            ->assertSee('Mulai Rp 3.500.000');
+            ->assertDontSee('Mulai Rp 3.500.000')
+            ->assertDontSee('Lihat paket dan harga');
+
+        $this->get(route('public.services.show', ['package' => ServicePackage::DesainBrand->value]))
+            ->assertOk()
+            ->assertDontSee('Mulai Rp 3.500.000')
+            ->assertSee('Disusun tertulis setelah lingkup kebutuhan jelas.');
     }
 
-    public function test_home_page_previews_four_packages_with_prices_and_service_links(): void
+    public function test_home_page_previews_four_packages_without_prices_and_with_service_links(): void
     {
         SiteSetting::query()->create([
             ...SiteSetting::defaults(),
@@ -59,9 +65,10 @@ class PublicServicesTest extends TestCase
             ->assertSee(ServicePackage::AplikasiProfesional->label())
             ->assertSee(ServicePackage::Vendor->label())
             ->assertSee('Best Seller')
-            ->assertSee('Skema kerja dan harga disesuaikan dengan lingkup kebutuhan, dari satu kali pengerjaan hingga kolaborasi bulanan.')
+            ->assertSee('Skema kerja dan penawaran disesuaikan dengan lingkup kebutuhan, dari satu kali pengerjaan hingga kolaborasi bulanan.')
             ->assertSee('Yang Anda dapatkan')
-            ->assertSee('Mulai Rp 6.000.000 / bulan')
+            ->assertDontSee('Mulai Rp 6.000.000 / bulan')
+            ->assertDontSee('Lihat paket dan harga')
             ->assertDontSee('Dasar harga')
             ->assertDontSee('Harga sesuai lingkup')
             ->assertDontSee('Per tugas atau blok jam.')

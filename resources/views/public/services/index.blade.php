@@ -1,7 +1,7 @@
 @php
     $seo = $seo ?? [];
-    $seoTitle = $seo['title'] ?? ('Paket & Harga Layanan | ' . $siteSettings->site_name . ' Software Studio');
-    $seoDescription = $seo['description'] ?? 'Empat paket Loftide: bantuan tugas dan IT, desain dan brand, aplikasi profesional, serta sewa vendor bulanan. Lingkup jelas, harga transparan.';
+    $seoTitle = $seo['title'] ?? ('Paket & Layanan | ' . $siteSettings->site_name . ' Software Studio');
+    $seoDescription = $seo['description'] ?? 'Empat paket Loftide: bantuan tugas dan IT, desain dan brand, aplikasi profesional, serta sewa vendor bulanan. Lingkup jelas, penawaran tertulis sebelum mulai.';
     $seoKeywords = $seo['keywords'] ?? 'jasa pembuatan aplikasi semarang, jasa desain brand, bantuan tugas IT, sewa vendor software house, jasa website perusahaan';
     $whatsappUrl = $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat tentang paket layanan Loftide.');
 
@@ -26,7 +26,7 @@
         [
             'num' => '03',
             'title' => 'Penawaran dan mulai',
-            'description' => 'Anda menerima rincian tertulis berisi harga, jadwal, dan hasil yang akan diserahkan sebelum pekerjaan dimulai.',
+            'description' => 'Anda menerima rincian tertulis berisi penawaran, jadwal, dan hasil yang akan diserahkan sebelum pekerjaan dimulai.',
         ],
     ];
 @endphp
@@ -93,7 +93,7 @@
                     </h2>
                 </div>
                 <p class="max-w-sm text-sm leading-relaxed text-ink-muted">
-                    Skema kerja dan harga menyesuaikan lingkup kebutuhan, dari bantuan satu kali hingga kolaborasi bulanan.
+                    Skema kerja dan penawaran menyesuaikan lingkup kebutuhan, dari bantuan satu kali hingga kolaborasi bulanan.
                 </p>
             </div>
 
@@ -101,7 +101,6 @@
             @foreach ($packages as $package)
                 @php
                     $isFeaturedPackage = $package['value'] === 'bantuan-tugas';
-                    $packagePrice = trim((string) ($package['price'] ?? ''));
                     $includes = $package['includes'] ?? [];
                 @endphp
 
@@ -147,17 +146,6 @@
                             <p class="mt-2 font-mono text-xs leading-relaxed text-ink-muted">
                                 Cocok untuk: <span class="font-medium text-ink">{{ $fitSummary[$package['value']] }}</span>
                             </p>
-                        @endif
-
-                        @if ($packagePrice !== '')
-                            <div class="mt-3 rounded-lg border border-line bg-surface-subtle px-3 py-2.5">
-                                <p class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
-                                    Harga
-                                </p>
-                                <p class="mt-1 text-base font-semibold leading-snug text-ink">
-                                    {{ $packagePrice }}
-                                </p>
-                            </div>
                         @endif
 
                         @if ($includes !== [])
