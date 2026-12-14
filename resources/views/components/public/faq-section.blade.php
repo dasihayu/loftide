@@ -15,20 +15,22 @@
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
             <div data-reveal="left" class="order-2 space-y-3 lg:order-1 lg:col-span-8">
                 @foreach ($faqs as $faq)
-                    <details class="group rounded-xl border border-line bg-surface px-5 py-4 transition hover:border-primary-300">
-                        <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-left">
+                    <details class="group rounded-xl border border-line bg-surface transition hover:border-primary-300">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left [&::-webkit-details-marker]:hidden">
                             <h3 class="text-sm font-semibold leading-snug text-ink">
                                 {{ $faq['question'] }}
                             </h3>
-                            <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-line text-ink-muted transition group-open:rotate-45" aria-hidden="true">
+                            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-line text-ink-muted transition group-open:rotate-45" aria-hidden="true">
                                 <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" d="M12 5v14M5 12h14" />
                                 </svg>
                             </span>
                         </summary>
-                        <p class="mt-3 border-t border-line pt-3 text-sm leading-relaxed text-ink-muted">
-                            {{ $faq['answer'] }}
-                        </p>
+                        <div class="border-t border-line px-5 pb-4 pt-3">
+                            <p class="text-sm leading-relaxed text-ink-muted">
+                                {{ $faq['answer'] }}
+                            </p>
+                        </div>
                     </details>
                 @endforeach
             </div>

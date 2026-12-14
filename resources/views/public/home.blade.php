@@ -162,7 +162,7 @@
             </div>
 
             <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-[11px] text-primary-200/75">
-                <p>Arahkan kursor atau ketuk layanan untuk melihat detailnya.</p>
+                <p>Klik layanan untuk melihat detailnya.</p>
                 <a href="{{ route('public.services.index') }}" class="font-semibold text-primary-100 underline-offset-2 transition hover:text-white hover:underline">
                     Lihat semua paket layanan &rarr;
                 </a>
