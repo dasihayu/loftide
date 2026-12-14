@@ -1291,13 +1291,397 @@ function initCapabilityAccordion() {
     });
 }
 
-function initSupportChat() {
+const SUPPORT_SOUND_STORAGE_KEY = 'loftide_support_sound';
+let supportAudioContext = null;
+
+function isSupportSoundEnabled() {
+    try {
+        return window.localStorage.getItem(SUPPORT_SOUND_STORAGE_KEY) !== 'off';
+    } catch {
+        return true;
+    }
+}
+
+function setSupportSoundEnabled(enabled) {
+    try {
+        window.localStorage.setItem(SUPPORT_SOUND_STORAGE_KEY, enabled ? 'on' : 'off');
+    } catch {
+        // Ignore storage errors in private mode.
+    }
+}
+
+function playSupportChime() {
+    if (!isSupportSoundEnabled()) {
+        return;
+    }
+
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+            return;
+        }
+        if (!supportAudioContext) {
+            supportAudioContext = new AudioCtx();
+        }
+        if (supportAudioContext.state === 'suspended') {
+            supportAudioContext.resume().catch(() => {});
+        }
+
+        const now = supportAudioContext.currentTime;
+        const notes = [880, 1174.66];
+        notes.forEach((freq, idx) => {
+            const osc = supportAudioContext.createOscillator();
+            const gain = supportAudioContext.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.11 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.22);
+            osc.connect(gain);
+            gain.connect(supportAudioContext.destination);
+            osc.start(now + idx * 0.11);
+            osc.stop(now + idx * 0.11 + 0.24);
+        });
+    } catch {
+        // Ignore browser autoplay restrictions before first user gesture.
+    }
+}
+
+function showSupportBrowserNotification(title, body, url = null) {
+    if (typeof window.Notification === 'undefined' || window.Notification.permission !== 'granted') {
+        return;
+    }
+
+    try {
+        const notification = new window.Notification(title, {
+            body,
+            tag: `loftide-support-${Date.now()}`,
+        });
+        if (url) {
+            notification.onclick = () => {
+                window.focus();
+                window.location.href = url;
+                notification.close();
+            };
+        }
+    } catch {
+        // Ignore notification errors.
+    }
+}
+
+function formatSupportFileSize(bytes) {
+    const value = Math.max(0, Number(bytes) || 0);
+    if (value < 1024) {
+        return `${value} B`;
+    }
+    if (value < 1024 * 1024) {
+        return `${(value / 1024).toFixed(1)} KB`;
+    }
+    return `${(value / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function renderSupportAttachmentHtml(attachment, role, isOwn) {
+    if (!attachment || !attachment.name) {
+        return '';
+    }
+
+    const url = role === 'agent' ? attachment.agent_url : attachment.customer_url;
+    if (!url) {
+        return '';
+    }
+
+    const safeUrl = escapeHtml(url);
+    const safeName = escapeHtml(attachment.name);
+    const safeMime = escapeHtml(attachment.mime ?? '');
+    const safeSize = escapeHtml(attachment.human_size ?? formatSupportFileSize(attachment.size));
+    const isImageFlag = attachment.is_image ? '1' : '0';
+
+    if (attachment.is_image) {
+        const borderClass = isOwn ? 'border-white/20' : 'border-line';
+        return `<button type="button" data-attachment-preview data-preview-url="${safeUrl}" data-attachment-name="${safeName}" data-attachment-mime="${safeMime}" data-attachment-size="${safeSize}" data-attachment-is-image="1" class="group mb-2 mt-1 block w-full cursor-pointer overflow-hidden rounded-xl border text-left ${borderClass}"><img src="${safeUrl}" alt="${safeName}" class="max-h-56 w-full object-cover transition group-hover:opacity-95"></button>`;
+    }
+
+    const cardClass = isOwn
+        ? 'border-white/20 bg-white/10 text-white hover:bg-white/15'
+        : 'border-line bg-surface-subtle text-ink hover:border-primary/40 hover:bg-primary-soft/50';
+    const sizeClass = isOwn ? 'text-primary-200' : 'text-ink-muted';
+    const iconClass = isOwn ? 'text-white' : 'text-primary';
+    const badgeClass = isOwn ? 'bg-white/15 text-white' : 'bg-primary-soft text-primary';
+
+    return `<button type="button" data-attachment-preview data-preview-url="${safeUrl}" data-attachment-name="${safeName}" data-attachment-mime="${safeMime}" data-attachment-size="${safeSize}" data-attachment-is-image="${isImageFlag}" class="mb-2 mt-1 flex w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${cardClass}"><svg class="h-4 w-4 shrink-0 ${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" /></svg><span class="min-w-0 flex-1 truncate font-medium">${safeName}</span><span class="shrink-0 font-mono text-[10px] ${sizeClass}">${safeSize}</span><span class="shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${badgeClass}">Pratinjau</span></button>`;
+}
+
+function initAttachmentPreviewModal() {
+    const modal = document.querySelector('[data-attachment-preview-modal]');
+    if (!modal) {
+        return null;
+    }
+
+    const dialog = modal.querySelector('[data-attachment-preview-dialog]');
+    const titleEl = modal.querySelector('[data-preview-title]');
+    const metaEl = modal.querySelector('[data-preview-meta]');
+    const bodyEl = modal.querySelector('[data-preview-body]');
+    const downloadLink = modal.querySelector('[data-preview-download]');
+    const openTabLink = modal.querySelector('[data-preview-open-tab]');
+    const closeBtn = modal.querySelector('[data-preview-close]');
+
+    let activeBlobUrl = null;
+    let fetchController = null;
+
+    const cleanup = () => {
+        if (fetchController) {
+            fetchController.abort();
+            fetchController = null;
+        }
+        if (activeBlobUrl) {
+            URL.revokeObjectURL(activeBlobUrl);
+            activeBlobUrl = null;
+        }
+    };
+
+    const closeModal = () => {
+        cleanup();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (bodyEl) {
+            bodyEl.innerHTML = '';
+        }
+        document.body.classList.remove('overflow-hidden');
+    };
+
+    const openShell = ({ name, meta, downloadUrl = null, openTabUrl = null }) => {
+        cleanup();
+        if (titleEl) {
+            titleEl.textContent = name || 'Pratinjau Lampiran';
+        }
+        if (metaEl) {
+            metaEl.textContent = meta || '';
+        }
+        if (downloadLink) {
+            if (downloadUrl) {
+                downloadLink.setAttribute('href', downloadUrl);
+                downloadLink.classList.remove('hidden');
+                downloadLink.classList.add('inline-flex');
+            } else {
+                downloadLink.classList.add('hidden');
+                downloadLink.classList.remove('inline-flex');
+            }
+        }
+        if (openTabLink) {
+            if (openTabUrl) {
+                openTabLink.setAttribute('href', openTabUrl);
+                openTabLink.classList.remove('hidden');
+                openTabLink.classList.add('inline-flex');
+            } else {
+                openTabLink.classList.add('hidden');
+                openTabLink.classList.remove('inline-flex');
+            }
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+    };
+
+    const setOpenTabUrl = (url) => {
+        if (!openTabLink) {
+            return;
+        }
+        if (url) {
+            openTabLink.setAttribute('href', url);
+            openTabLink.classList.remove('hidden');
+            openTabLink.classList.add('inline-flex');
+        } else {
+            openTabLink.classList.add('hidden');
+            openTabLink.classList.remove('inline-flex');
+        }
+    };
+
+    const renderUnsupportedCard = (name, ext, size, note) => {
+        const badge = (ext || 'FILE').toUpperCase();
+        return `<div class="mx-auto max-w-md rounded-2xl border border-line bg-surface p-6 text-center shadow-xs"><div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft font-mono text-xs font-bold text-primary">${escapeHtml(badge)}</div><p class="mt-3 break-all text-sm font-semibold text-ink">${escapeHtml(name)}</p><p class="mt-1 font-mono text-xs text-ink-muted">${escapeHtml(size || '')}</p><p class="mt-3 text-xs leading-relaxed text-ink-muted">${escapeHtml(note)}</p></div>`;
+    };
+
+    const renderTextPreview = (text, { monospace = true, truncated = false } = {}) => {
+        const notice = truncated
+            ? '<div class="mb-3 rounded-lg border border-primary-200 bg-primary-soft px-3 py-2 font-mono text-[11px] text-primary">Menampilkan sebagian isi dokumen. Unduh file untuk melihat seluruhnya.</div>'
+            : '';
+        const contentClass = monospace
+            ? 'whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-ink'
+            : 'whitespace-pre-line break-words text-sm leading-relaxed text-ink';
+        const safeText = text && text.trim() !== '' ? escapeHtml(text) : '<span class="text-ink-muted italic">(Dokumen kosong atau tidak berisi teks yang dapat dibaca)</span>';
+
+        return `<div class="w-full self-start rounded-xl border border-line bg-surface p-5 shadow-xs">${notice}<div class="${contentClass}">${safeText}</div></div>`;
+    };
+
+    const renderZipPreview = (entries, totalEntries, truncated) => {
+        const safeEntries = Array.isArray(entries) ? entries : [];
+        const rows = safeEntries
+            .map((entry) => {
+                const icon = entry.is_dir ? '&#128193;' : '&#128196;';
+                return `<tr class="border-t border-line/70"><td class="py-2 pr-3 font-mono text-xs text-ink"><span class="mr-1.5" aria-hidden="true">${icon}</span>${escapeHtml(entry.name)}</td><td class="py-2 text-right font-mono text-[11px] text-ink-muted">${escapeHtml(entry.human_size ?? '')}</td></tr>`;
+            })
+            .join('');
+        const emptyRow =
+            safeEntries.length === 0
+                ? '<tr><td colspan="2" class="py-6 text-center text-xs text-ink-muted">Arsip ZIP kosong.</td></tr>'
+                : '';
+        const footerNote = truncated
+            ? `<p class="mt-3 font-mono text-[11px] text-primary">Menampilkan ${safeEntries.length} dari ${Number(totalEntries)} item di dalam arsip.</p>`
+            : `<p class="mt-3 font-mono text-[11px] text-ink-muted">Total ${Number(totalEntries ?? safeEntries.length)} item di dalam arsip.</p>`;
+
+        return `<div class="w-full self-start rounded-xl border border-line bg-surface p-5 shadow-xs"><p class="mb-3 font-mono text-xs font-semibold uppercase tracking-wider text-primary">Isi Arsip ZIP</p><div class="overflow-x-auto"><table class="w-full border-collapse text-left"><thead><tr class="font-mono text-[11px] text-ink-muted"><th class="pb-2 pr-3">Nama File</th><th class="pb-2 text-right">Ukuran</th></tr></thead><tbody>${rows}${emptyRow}</tbody></table></div>${footerNote}</div>`;
+    };
+
+    const appendQuery = (url, param) => (url.includes('?') ? `${url}&${param}` : `${url}?${param}`);
+
+    const openRemote = async ({ url, name, mime = '', size = '', isImage = false }) => {
+        if (!url || !bodyEl) {
+            return;
+        }
+
+        const ext = (name.split('.').pop() || '').toLowerCase();
+        const lowerMime = mime.toLowerCase();
+        const downloadUrl = appendQuery(url, 'download=1');
+        const metaText = [ext ? ext.toUpperCase() : '', size].filter(Boolean).join(' · ');
+
+        openShell({ name, meta: metaText, downloadUrl, openTabUrl: null });
+
+        if (isImage || lowerMime.startsWith('image/') || ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext)) {
+            setOpenTabUrl(url);
+            bodyEl.innerHTML = `<img src="${escapeHtml(url)}" alt="${escapeHtml(name)}" class="max-h-[72vh] max-w-full rounded-xl border border-line bg-surface object-contain shadow-xs">`;
+            return;
+        }
+
+        if (lowerMime === 'application/pdf' || ext === 'pdf') {
+            setOpenTabUrl(url);
+            bodyEl.innerHTML = `<iframe src="${escapeHtml(url)}#view=FitH" title="${escapeHtml(name)}" class="h-[72vh] w-full rounded-xl border border-line bg-white"></iframe>`;
+            return;
+        }
+
+        bodyEl.innerHTML = '<p class="font-mono text-xs text-ink-muted">Memuat pratinjau file...</p>';
+
+        fetchController = new AbortController();
+        try {
+            const response = await fetch(appendQuery(url, 'preview=1'), {
+                headers: { Accept: 'application/json' },
+                signal: fetchController.signal,
+            });
+            if (!response.ok) {
+                throw new Error('Pratinjau tidak dapat dimuat.');
+            }
+            const data = await response.json();
+            if (data.kind === 'image') {
+                setOpenTabUrl(url);
+                bodyEl.innerHTML = `<img src="${escapeHtml(url)}" alt="${escapeHtml(data.name ?? name)}" class="max-h-[72vh] max-w-full rounded-xl border border-line bg-surface object-contain shadow-xs">`;
+            } else if (data.kind === 'pdf') {
+                setOpenTabUrl(url);
+                bodyEl.innerHTML = `<iframe src="${escapeHtml(url)}#view=FitH" title="${escapeHtml(data.name ?? name)}" class="h-[72vh] w-full rounded-xl border border-line bg-white"></iframe>`;
+            } else if (data.kind === 'text') {
+                bodyEl.innerHTML = renderTextPreview(data.text ?? '', { monospace: true, truncated: Boolean(data.truncated) });
+            } else if (data.kind === 'docx') {
+                bodyEl.innerHTML = renderTextPreview(data.text ?? '', { monospace: false, truncated: Boolean(data.truncated) });
+            } else if (data.kind === 'zip') {
+                bodyEl.innerHTML = renderZipPreview(data.entries, data.total_entries, Boolean(data.truncated));
+            } else {
+                bodyEl.innerHTML = renderUnsupportedCard(
+                    data.name ?? name,
+                    data.extension ?? ext,
+                    data.human_size ?? size,
+                    'Pratinjau isi otomatis belum tersedia untuk format file ini. File tidak diunduh otomatis—klik tombol Unduh di atas bila ingin membukanya di perangkat Anda.'
+                );
+            }
+        } catch (error) {
+            if (error instanceof DOMException && error.name === 'AbortError') {
+                return;
+            }
+            bodyEl.innerHTML = renderUnsupportedCard(
+                name,
+                ext,
+                size,
+                'Gagal memuat pratinjau file. Anda tetap dapat mengunduh file secara manual lewat tombol Unduh di atas.'
+            );
+        }
+    };
+
+    const openLocal = async (file) => {
+        if (!file || !bodyEl) {
+            return;
+        }
+
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        const sizeLabel = formatSupportFileSize(file.size);
+        const metaText = [ext ? ext.toUpperCase() : '', sizeLabel, 'Belum dikirim'].filter(Boolean).join(' · ');
+
+        openShell({ name: file.name, meta: metaText, downloadUrl: null, openTabUrl: null });
+
+        if (file.type.startsWith('image/') || ['jpg', 'jpeg', 'png', 'webp', 'gif'].includes(ext)) {
+            activeBlobUrl = URL.createObjectURL(file);
+            bodyEl.innerHTML = `<img src="${escapeHtml(activeBlobUrl)}" alt="${escapeHtml(file.name)}" class="max-h-[72vh] max-w-full rounded-xl border border-line bg-surface object-contain shadow-xs">`;
+            return;
+        }
+
+        if (file.type === 'application/pdf' || ext === 'pdf') {
+            activeBlobUrl = URL.createObjectURL(file);
+            bodyEl.innerHTML = `<iframe src="${escapeHtml(activeBlobUrl)}#view=FitH" title="${escapeHtml(file.name)}" class="h-[72vh] w-full rounded-xl border border-line bg-white"></iframe>`;
+            return;
+        }
+
+        if (file.type.startsWith('text/') || ext === 'txt') {
+            try {
+                const raw = await file.slice(0, 102400).text();
+                bodyEl.innerHTML = renderTextPreview(raw, { monospace: true, truncated: file.size > 102400 });
+            } catch {
+                bodyEl.innerHTML = renderUnsupportedCard(file.name, ext, sizeLabel, 'File teks siap dikirim.');
+            }
+            return;
+        }
+
+        bodyEl.innerHTML = renderUnsupportedCard(
+            file.name,
+            ext,
+            sizeLabel,
+            'File siap dikirim ke ruang chat. Untuk file DOCX atau ZIP, pratinjau isi lengkap akan langsung tersedia setelah pesan dikirim.'
+        );
+    };
+
+    closeBtn?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => {
+        if (dialog && !dialog.contains(event.target)) {
+            closeModal();
+        }
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-attachment-preview]');
+        if (!trigger) {
+            return;
+        }
+        event.preventDefault();
+        openRemote({
+            url: trigger.getAttribute('data-preview-url') ?? '',
+            name: trigger.getAttribute('data-attachment-name') ?? 'Lampiran',
+            mime: trigger.getAttribute('data-attachment-mime') ?? '',
+            size: trigger.getAttribute('data-attachment-size') ?? '',
+            isImage: trigger.getAttribute('data-attachment-is-image') === '1',
+        });
+    });
+
+    return { openRemote, openLocal, closeModal };
+}
+
+function initSupportChat(attachmentPreviewer = null) {
     const root = document.querySelector('[data-support-chat]');
     if (!root) {
         return;
     }
 
     const role = root.getAttribute('data-chat-role') ?? 'customer';
+    const currentAgentId = Number(root.getAttribute('data-current-agent-id') ?? 0);
     const token = root.getAttribute('data-ticket-token') ?? '';
     const messagesUrl = root.getAttribute('data-messages-url') ?? '';
     const sendUrl = root.getAttribute('data-send-url') ?? '';
@@ -1305,6 +1689,12 @@ function initSupportChat() {
     const form = root.querySelector('[data-chat-form]');
     const input = root.querySelector('[data-chat-input]');
     const submitBtn = root.querySelector('[data-chat-submit]');
+    const fileInput = root.querySelector('[data-chat-file-input]');
+    const filePreview = root.querySelector('[data-chat-file-preview]');
+    const fileNameEl = root.querySelector('[data-chat-file-name]');
+    const fileSizeEl = root.querySelector('[data-chat-file-size]');
+    const filePreviewBtn = root.querySelector('[data-chat-file-preview-btn]');
+    const fileClearBtn = root.querySelector('[data-chat-file-clear]');
     const errorEl = root.querySelector('[data-chat-error]');
     const statusLabel = root.querySelector('[data-chat-status-label]');
     const statusDot = root.querySelector('[data-chat-status-dot]');
@@ -1313,6 +1703,8 @@ function initSupportChat() {
     const ratingPanel = root.querySelector('[data-rating-panel]');
     const composerWrap = root.querySelector('[data-chat-composer-wrap]');
     const closedWrap = root.querySelector('[data-chat-closed-wrap]');
+    const claimRequiredWrap = root.querySelector('[data-claim-required-wrap]');
+    const claimedByOtherBanner = root.querySelector('[data-claimed-by-other-banner]');
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') ?? '';
 
     if (!messagesWrap) {
@@ -1334,7 +1726,66 @@ function initSupportChat() {
         connectionEl.innerHTML = `<span class="h-1.5 w-1.5 rounded-full ${dotClass}"></span><span>${escapeHtml(text)}</span>`;
     };
 
-    const appendMessage = (msg) => {
+    const showChatError = (message) => {
+        if (!errorEl) {
+            return;
+        }
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+    };
+
+    const clearChatError = () => {
+        if (errorEl) {
+            errorEl.classList.add('hidden');
+        }
+    };
+
+    const clearSelectedFile = () => {
+        if (fileInput) {
+            fileInput.value = '';
+        }
+        if (filePreview) {
+            filePreview.classList.add('hidden');
+            filePreview.classList.remove('flex');
+        }
+    };
+
+    fileInput?.addEventListener('change', () => {
+        clearChatError();
+        const file = fileInput.files?.[0];
+        if (!file) {
+            clearSelectedFile();
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            showChatError('Ukuran lampiran maksimal 5 MB.');
+            clearSelectedFile();
+            return;
+        }
+        if (fileNameEl) {
+            fileNameEl.textContent = file.name;
+        }
+        if (fileSizeEl) {
+            fileSizeEl.textContent = formatSupportFileSize(file.size);
+        }
+        if (filePreview) {
+            filePreview.classList.remove('hidden');
+            filePreview.classList.add('flex');
+        }
+    });
+
+    fileClearBtn?.addEventListener('click', () => {
+        clearSelectedFile();
+    });
+
+    filePreviewBtn?.addEventListener('click', () => {
+        const file = fileInput?.files?.[0];
+        if (file && attachmentPreviewer) {
+            attachmentPreviewer.openLocal(file);
+        }
+    });
+
+    const appendMessage = (msg, { playChime = false } = {}) => {
         if (!msg || !msg.id) {
             return;
         }
@@ -1353,13 +1804,22 @@ function initSupportChat() {
             wrapper.innerHTML = `<span class="rounded-full border border-line bg-surface px-3.5 py-1 text-center font-mono text-[11px] text-ink-muted">${escapeHtml(msg.body)}</span>`;
         } else {
             const isOwn = (role === 'customer' && msg.sender_type === 'customer') || (role === 'agent' && msg.sender_type === 'agent');
+            const attachmentHtml = renderSupportAttachmentHtml(msg.attachment, role, isOwn);
+            const bodyText = (msg.body ?? '').trim();
+
             if (isOwn) {
                 wrapper.className = 'flex justify-end';
-                const ownLabel = role === 'customer' ? 'You' : msg.sender_name || 'Support';
-                wrapper.innerHTML = `<div class="max-w-[82%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-sm text-white sm:max-w-[72%]"><p class="whitespace-pre-line leading-relaxed">${escapeHtml(msg.body)}</p><p class="mt-1 text-right font-mono text-[10px] text-primary-200">${escapeHtml(ownLabel)} &middot; ${escapeHtml(msg.time_label ?? '')}</p></div>`;
+                const ownLabel = role === 'customer' ? 'Anda' : msg.sender_name || 'Support';
+                const bodyHtml = bodyText !== '' ? `<p class="whitespace-pre-line leading-relaxed">${escapeHtml(bodyText)}</p>` : '';
+                wrapper.innerHTML = `<div class="max-w-[82%] rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-sm text-white sm:max-w-[72%]">${attachmentHtml}${bodyHtml}<p class="mt-1 text-right font-mono text-[10px] text-primary-200">${escapeHtml(ownLabel)} &middot; ${escapeHtml(msg.time_label ?? '')}</p></div>`;
             } else {
                 wrapper.className = 'flex justify-start';
-                wrapper.innerHTML = `<div class="max-w-[82%] rounded-2xl rounded-bl-sm border border-line bg-surface px-4 py-2.5 text-sm text-ink sm:max-w-[72%]"><p class="font-mono text-[11px] font-semibold text-primary">${escapeHtml(msg.sender_name ?? 'Support')}</p><p class="mt-1 whitespace-pre-line leading-relaxed text-ink">${escapeHtml(msg.body)}</p><p class="mt-1 font-mono text-[10px] text-ink-muted">${escapeHtml(msg.time_label ?? '')}</p></div>`;
+                const bodyHtml = bodyText !== '' ? `<p class="mt-1 whitespace-pre-line leading-relaxed text-ink">${escapeHtml(bodyText)}</p>` : '';
+                wrapper.innerHTML = `<div class="max-w-[82%] rounded-2xl rounded-bl-sm border border-line bg-surface px-4 py-2.5 text-sm text-ink sm:max-w-[72%]"><p class="font-mono text-[11px] font-semibold text-primary">${escapeHtml(msg.sender_name ?? 'Loftide Support')}</p>${attachmentHtml}${bodyHtml}<p class="mt-1 font-mono text-[10px] text-ink-muted">${escapeHtml(msg.time_label ?? '')}</p></div>`;
+
+                if (playChime) {
+                    playSupportChime();
+                }
             }
         }
 
@@ -1367,8 +1827,22 @@ function initSupportChat() {
         scrollToBottom();
     };
 
+    const handleClaimedByAnotherAgent = () => {
+        if (claimedByOtherBanner) {
+            claimedByOtherBanner.classList.remove('hidden');
+            claimedByOtherBanner.classList.add('flex');
+        }
+        claimRequiredWrap?.classList.add('hidden');
+        composerWrap?.classList.add('hidden');
+    };
+
     const syncTicketState = (ticket) => {
         if (!ticket) {
+            return;
+        }
+
+        if (role === 'agent' && ticket.assigned_to && currentAgentId > 0 && Number(ticket.assigned_to) !== currentAgentId) {
+            handleClaimedByAnotherAgent();
             return;
         }
 
@@ -1380,9 +1854,9 @@ function initSupportChat() {
         }
         if (agentEl) {
             if (role === 'customer') {
-                agentEl.textContent = ticket.assignee_name ? `Specialist: ${ticket.assignee_name}` : 'Waiting for specialist...';
+                agentEl.textContent = ticket.assignee_name ? `Spesialis: ${ticket.assignee_name}` : 'Menunggu spesialis...';
             } else {
-                agentEl.innerHTML = `Assigned: <strong class="text-ink">${escapeHtml(ticket.assignee_name ?? 'Unassigned')}</strong>`;
+                agentEl.innerHTML = `Ditugaskan: <strong class="text-ink">${escapeHtml(ticket.assignee_name ?? 'Belum diklaim')}</strong>`;
             }
         }
         if (ratingPanel) {
@@ -1403,12 +1877,16 @@ function initSupportChat() {
             const response = await fetch(`${messagesUrl}?after_id=${lastMessageId}`, {
                 headers: { Accept: 'application/json' },
             });
+            if (response.status === 403 && role === 'agent') {
+                handleClaimedByAnotherAgent();
+                return;
+            }
             if (!response.ok) {
                 return;
             }
             const data = await response.json();
             if (Array.isArray(data.messages)) {
-                data.messages.forEach(appendMessage);
+                data.messages.forEach((msg) => appendMessage(msg, { playChime: true }));
             }
             if (data.ticket) {
                 syncTicketState(data.ticket);
@@ -1423,7 +1901,7 @@ function initSupportChat() {
             const channel = window.Echo.channel(`support.ticket.${token}`);
             channel
                 .listen('.message.sent', (payload) => {
-                    appendMessage(payload?.message);
+                    appendMessage(payload?.message, { playChime: true });
                     syncTicketState(payload?.ticket);
                 })
                 .listen('.ticket.updated', (payload) => {
@@ -1435,21 +1913,21 @@ function initSupportChat() {
                 const handleState = (state) => {
                     isSocketConnected = state === 'connected';
                     if (isSocketConnected) {
-                        setConnectionBadge('Realtime connected', true);
+                        setConnectionBadge('Realtime terhubung', true);
                     } else if (state === 'connecting' || state === 'initialized') {
-                        setConnectionBadge('Connecting realtime...', false);
+                        setConnectionBadge('Menghubungkan realtime...', false);
                     } else {
-                        setConnectionBadge('Live sync active', false);
+                        setConnectionBadge('Sinkronisasi aktif', false);
                     }
                 };
                 handleState(connection.state);
                 connection.bind('state_change', ({ current }) => handleState(current));
             }
         } catch {
-            setConnectionBadge('Live sync active', false);
+            setConnectionBadge('Sinkronisasi aktif', false);
         }
     } else {
-        setConnectionBadge('Live sync active', false);
+        setConnectionBadge('Sinkronisasi aktif', false);
     }
 
     // Gentle fallback sync only while WebSocket is not actively connected.
@@ -1464,41 +1942,57 @@ function initSupportChat() {
             return;
         }
         const body = input.value.trim();
-        if (body === '') {
+        const file = fileInput?.files?.[0] ?? null;
+        if (body === '' && !file) {
             return;
         }
 
         if (submitBtn) {
             submitBtn.disabled = true;
         }
-        if (errorEl) {
-            errorEl.classList.add('hidden');
-        }
+        clearChatError();
 
         try {
-            const response = await fetch(sendUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json',
-                    'X-CSRF-TOKEN': csrfToken,
-                },
-                body: JSON.stringify({ body }),
-            });
+            let fetchOptions;
+            if (file) {
+                const formData = new FormData();
+                if (body !== '') {
+                    formData.append('body', body);
+                }
+                formData.append('attachment', file);
+                fetchOptions = {
+                    method: 'POST',
+                    headers: {
+                        Accept: 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                    },
+                    body: formData,
+                };
+            } else {
+                fetchOptions = {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json',
+                        'X-CSRF-TOKEN': csrfToken,
+                    },
+                    body: JSON.stringify({ body }),
+                };
+            }
 
+            const response = await fetch(sendUrl, fetchOptions);
             const data = await response.json().catch(() => ({}));
             if (!response.ok) {
-                throw new Error(data.message ?? 'Unable to send message.');
+                const validationMsg = data?.errors ? Object.values(data.errors).flat()[0] : null;
+                throw new Error(validationMsg ?? data.message ?? 'Gagal mengirim pesan.');
             }
 
             input.value = '';
+            clearSelectedFile();
             appendMessage(data.message);
             syncTicketState(data.ticket);
         } catch (error) {
-            if (errorEl) {
-                errorEl.textContent = error instanceof Error ? error.message : 'Unable to send message.';
-                errorEl.classList.remove('hidden');
-            }
+            showChatError(error instanceof Error ? error.message : 'Gagal mengirim pesan.');
         } finally {
             if (submitBtn) {
                 submitBtn.disabled = false;
@@ -1524,47 +2018,233 @@ function initSupportChat() {
 
 function initSupportAgentDeskListener() {
     const desk = document.querySelector('[data-support-agent-desk]');
-    const alertBanner = document.querySelector('[data-agent-queue-alert]');
-    const alertText = document.querySelector('[data-agent-queue-alert-text]');
-
-    if (!desk || !alertBanner || !window.Echo) {
+    if (!desk) {
         return;
     }
 
+    const agentId = Number(desk.getAttribute('data-agent-id') ?? 0);
+    const queueUrl = desk.getAttribute('data-queue-url') ?? '';
+    const activeFilter = desk.getAttribute('data-active-filter') ?? 'active';
+    const activeSearch = desk.getAttribute('data-active-search') ?? '';
+    const activeTicketId = Number(desk.getAttribute('data-active-ticket-id') ?? 0);
     const activeToken = desk.querySelector('[data-support-chat]')?.getAttribute('data-ticket-token') ?? '';
+    const queueList = desk.querySelector('[data-agent-queue-list]');
+    const alertBanner = document.querySelector('[data-agent-queue-alert]');
+    const alertText = document.querySelector('[data-agent-queue-alert-text]');
+    const alertDismiss = document.querySelector('[data-agent-queue-alert-dismiss]');
+    const soundToggleBtn = document.querySelector('[data-sound-toggle]');
+    const soundToggleLabel = document.querySelector('[data-sound-toggle-label]');
+    const browserNotifyBtn = document.querySelector('[data-browser-notify-btn]');
+    const browserNotifyLabel = document.querySelector('[data-browser-notify-label]');
 
-    try {
-        window.Echo.private('support.agents')
-            .listen('.ticket.updated', (payload) => {
-                const ticket = payload?.ticket;
-                if (!ticket) {
-                    return;
-                }
-                if (payload.reason === 'created' || ticket.public_token !== activeToken) {
-                    if (alertText) {
-                        alertText.textContent = `Ticket ${ticket.ticket_code} (${ticket.customer_name}): ${payload.reason}.`;
-                    }
-                    alertBanner.classList.remove('hidden');
-                    alertBanner.classList.add('flex');
-                }
+    const renderSoundToggle = () => {
+        const enabled = isSupportSoundEnabled();
+        if (soundToggleLabel) {
+            soundToggleLabel.textContent = enabled ? 'Suara: Aktif' : 'Suara: Senyap';
+        }
+        soundToggleBtn?.classList.toggle('text-ink-muted', !enabled);
+    };
+
+    soundToggleBtn?.addEventListener('click', () => {
+        const next = !isSupportSoundEnabled();
+        setSupportSoundEnabled(next);
+        renderSoundToggle();
+        if (next) {
+            playSupportChime();
+        }
+    });
+    renderSoundToggle();
+
+    const syncBrowserNotifyButton = () => {
+        if (!browserNotifyBtn || typeof window.Notification === 'undefined') {
+            return;
+        }
+        const permission = window.Notification.permission;
+        if (permission === 'default') {
+            browserNotifyBtn.classList.remove('hidden');
+            browserNotifyBtn.classList.add('inline-flex');
+            if (browserNotifyLabel) {
+                browserNotifyLabel.textContent = 'Aktifkan Notifikasi';
+            }
+        } else if (permission === 'granted') {
+            browserNotifyBtn.classList.remove('hidden');
+            browserNotifyBtn.classList.add('inline-flex');
+            if (browserNotifyLabel) {
+                browserNotifyLabel.textContent = 'Notifikasi: Aktif';
+            }
+        } else {
+            browserNotifyBtn.classList.add('hidden');
+        }
+    };
+
+    browserNotifyBtn?.addEventListener('click', async () => {
+        if (typeof window.Notification === 'undefined') {
+            return;
+        }
+        try {
+            await window.Notification.requestPermission();
+            syncBrowserNotifyButton();
+        } catch {
+            // Ignore permission errors.
+        }
+    });
+    syncBrowserNotifyButton();
+
+    alertDismiss?.addEventListener('click', () => {
+        alertBanner?.classList.add('hidden');
+        alertBanner?.classList.remove('flex');
+    });
+
+    const showAlertBanner = (text) => {
+        if (!alertBanner || !alertText) {
+            return;
+        }
+        alertText.textContent = text;
+        alertBanner.classList.remove('hidden');
+        alertBanner.classList.add('flex');
+    };
+
+    const renderQueueList = (tickets) => {
+        if (!queueList || !Array.isArray(tickets)) {
+            return;
+        }
+
+        if (tickets.length === 0) {
+            queueList.innerHTML = '<div class="px-5 py-12 text-center text-sm text-ink-muted">Belum ada tiket dukungan untuk filter ini.</div>';
+            return;
+        }
+
+        queueList.innerHTML = tickets
+            .map((item) => {
+                const isSelected = Number(item.id) === activeTicketId;
+                const rowClass = isSelected
+                    ? 'bg-primary-soft/80 border-l-4 border-l-primary'
+                    : 'hover:bg-surface-muted/50';
+                const unreadBadge =
+                    Number(item.unread_count) > 0 && !isSelected
+                        ? `<span class="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white">${Number(item.unread_count)}</span>`
+                        : '';
+                const ownerLabel = item.assignee_name ? `Milik Anda (${item.assignee_name})` : 'Belum Diklaim';
+                const rightMeta = item.rating_score
+                    ? `<span class="font-semibold text-primary">${Number(item.rating_score)}/5 &#9733;</span>`
+                    : escapeHtml(item.last_message_human ?? '');
+
+                return `<a href="${escapeHtml(item.show_url)}" data-queue-item-id="${Number(item.id)}" class="block px-4 py-3.5 transition ${rowClass}"><div class="flex items-center justify-between gap-2 font-mono text-[11px]"><div class="flex items-center gap-1.5"><span class="font-semibold text-primary">${escapeHtml(item.ticket_code)}</span>${unreadBadge}</div><span class="inline-flex items-center gap-1 ${escapeHtml(item.status_text_class ?? '')}"><span class="h-1.5 w-1.5 rounded-full ${escapeHtml(item.status_dot_class ?? '')}"></span>${escapeHtml(item.status_label ?? '')}</span></div><p class="mt-1 truncate text-sm font-semibold text-ink">${escapeHtml(item.subject)}</p><p class="mt-0.5 truncate font-mono text-[11px] text-ink-muted">${escapeHtml(item.customer_name)} &middot; ${escapeHtml(item.customer_phone)}</p><div class="mt-2 flex items-center justify-between gap-2 font-mono text-[10px] text-ink-muted"><span>${escapeHtml(ownerLabel)}</span><span>${rightMeta}</span></div></a>`;
             })
-            .listen('.message.sent', (payload) => {
-                const ticket = payload?.ticket;
-                const msg = payload?.message;
-                if (!ticket || !msg || msg.sender_type !== 'customer') {
-                    return;
-                }
-                if (ticket.public_token !== activeToken) {
-                    if (alertText) {
-                        alertText.textContent = `New message on ${ticket.ticket_code} from ${ticket.customer_name}.`;
-                    }
-                    alertBanner.classList.remove('hidden');
-                    alertBanner.classList.add('flex');
-                }
+            .join('');
+    };
+
+    const refreshQueue = async () => {
+        if (!queueUrl || document.visibilityState === 'hidden') {
+            return;
+        }
+
+        try {
+            const params = new URLSearchParams({ filter: activeFilter });
+            if (activeSearch !== '') {
+                params.set('search', activeSearch);
+            }
+            const response = await fetch(`${queueUrl}?${params.toString()}`, {
+                headers: { Accept: 'application/json' },
             });
-    } catch {
-        // Ignore if private broadcast auth unavailable.
+            if (!response.ok) {
+                return;
+            }
+            const data = await response.json();
+            if (data.counts && typeof data.counts === 'object') {
+                Object.entries(data.counts).forEach(([key, count]) => {
+                    const badge = document.querySelector(`[data-queue-count="${key}"]`);
+                    if (badge) {
+                        badge.textContent = String(count);
+                    }
+                });
+            }
+            if (Array.isArray(data.tickets)) {
+                renderQueueList(data.tickets);
+            }
+        } catch {
+            // Silent retry on next cycle.
+        }
+    };
+
+    const handleTicketUpdateEvent = (payload) => {
+        const ticket = payload?.ticket;
+        if (!ticket) {
+            return;
+        }
+
+        refreshQueue();
+
+        if (payload.reason === 'created') {
+            const text = `Tiket baru ${ticket.ticket_code} dari ${ticket.customer_name} menunggu diklaim.`;
+            showAlertBanner(text);
+            playSupportChime();
+            showSupportBrowserNotification('Tiket Live Support Baru', text);
+            return;
+        }
+
+        if (payload.reason === 'claimed' && Number(ticket.assigned_to) !== agentId) {
+            if (ticket.public_token === activeToken) {
+                const banner = desk.querySelector('[data-claimed-by-other-banner]');
+                if (banner) {
+                    banner.classList.remove('hidden');
+                    banner.classList.add('flex');
+                }
+                desk.querySelector('[data-claim-required-wrap]')?.classList.add('hidden');
+                desk.querySelector('[data-chat-composer-wrap]')?.classList.add('hidden');
+            }
+        }
+    };
+
+    const handleMessageSentEvent = (payload) => {
+        const ticket = payload?.ticket;
+        const msg = payload?.message;
+        if (!ticket || !msg || msg.sender_type !== 'customer') {
+            return;
+        }
+
+        refreshQueue();
+
+        if (ticket.public_token !== activeToken || document.visibilityState === 'hidden') {
+            const text = `Pesan baru pada ${ticket.ticket_code} dari ${ticket.customer_name}.`;
+            showAlertBanner(text);
+            playSupportChime();
+            showSupportBrowserNotification(`Pesan Baru — ${ticket.ticket_code}`, `${ticket.customer_name}: ${msg.body || 'Mengirim lampiran'}`);
+        }
+    };
+
+    let isDeskSocketConnected = false;
+
+    if (window.Echo) {
+        try {
+            window.Echo.private('support.agents')
+                .listen('.ticket.updated', handleTicketUpdateEvent)
+                .listen('.message.sent', handleMessageSentEvent);
+
+            if (agentId > 0) {
+                window.Echo.private(`support.agent.${agentId}`)
+                    .listen('.ticket.updated', handleTicketUpdateEvent)
+                    .listen('.message.sent', handleMessageSentEvent);
+            }
+
+            const connection = window.Echo.connector?.pusher?.connection;
+            if (connection) {
+                isDeskSocketConnected = connection.state === 'connected';
+                connection.bind('state_change', ({ current }) => {
+                    isDeskSocketConnected = current === 'connected';
+                });
+            }
+        } catch {
+            // Ignore if private broadcast auth unavailable.
+        }
     }
+
+    // Fallback queue refresh when WebSocket isn't connected.
+    window.setInterval(() => {
+        if (!isDeskSocketConnected) {
+            refreshQueue();
+        }
+    }, 10000);
 }
 
 function initSupportRatingWidget() {
@@ -1577,11 +2257,11 @@ function initSupportRatingWidget() {
     const stars = Array.from(form.querySelectorAll('[data-rating-star]'));
     const labelEl = form.querySelector('[data-rating-label]');
     const labels = {
-        1: '1 / 5 — Poor',
-        2: '2 / 5 — Fair',
-        3: '3 / 5 — Good',
-        4: '4 / 5 — Great',
-        5: '5 / 5 — Excellent',
+        1: '1 / 5 — Kurang',
+        2: '2 / 5 — Cukup',
+        3: '3 / 5 — Baik',
+        4: '4 / 5 — Sangat baik',
+        5: '5 / 5 — Luar biasa',
     };
 
     const renderStars = (score) => {
@@ -1614,6 +2294,46 @@ function initSupportRatingWidget() {
     renderStars(Number(scoreInput?.value ?? 5));
 }
 
+function initFloatingSupportWidget() {
+    const widget = document.querySelector('[data-support-widget]');
+    if (!widget) {
+        return;
+    }
+
+    const toggleBtn = widget.querySelector('[data-support-widget-toggle]');
+    const closeBtn = widget.querySelector('[data-support-widget-close]');
+    const panel = widget.querySelector('[data-support-widget-panel]');
+
+    if (!toggleBtn || !panel) {
+        return;
+    }
+
+    const setOpen = (open) => {
+        panel.classList.toggle('hidden', !open);
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    toggleBtn.addEventListener('click', () => {
+        setOpen(panel.classList.contains('hidden'));
+    });
+
+    closeBtn?.addEventListener('click', () => {
+        setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !panel.classList.contains('hidden')) {
+            setOpen(false);
+        }
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!panel.classList.contains('hidden') && !widget.contains(event.target)) {
+            setOpen(false);
+        }
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSidebar();
     const notice = initNoticeBanner();
@@ -1631,9 +2351,11 @@ document.addEventListener('DOMContentLoaded', () => {
     initProjectCarousels();
     initCapabilityAccordion();
     initSettingsWorkspace();
-    initSupportChat();
+    const attachmentPreviewer = initAttachmentPreviewModal();
+    initSupportChat(attachmentPreviewer);
     initSupportAgentDeskListener();
     initSupportRatingWidget();
+    initFloatingSupportWidget();
 });
 
 /**

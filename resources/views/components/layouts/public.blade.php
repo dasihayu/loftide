@@ -13,6 +13,19 @@
     $resolvedOgImage = $ogImage ?: $siteSettings->ogImageUrl();
     $whatsappUrl = $siteSettings->whatsappUrl();
     $socials = $siteSettings->socialLinks();
+    $showFloatingSupport = $siteSettings->live_support_enabled && ! request()->routeIs('support.*');
+    $floatingSupportAgentsCount = 0;
+    $floatingActiveTicket = null;
+
+    if ($showFloatingSupport) {
+        $floatingSupportAgentsCount = \App\Models\User::query()->where('is_available', true)->count();
+        $floatingSupportToken = (string) request()->cookie(\App\Http\Controllers\PublicSupportController::TICKET_COOKIE, '');
+        if ($floatingSupportToken !== '') {
+            $floatingActiveTicket = \App\Models\SupportTicket::query()
+                ->where('public_token', $floatingSupportToken)
+                ->first();
+        }
+    }
 @endphp
 
 <!DOCTYPE html>
@@ -322,22 +335,148 @@
             </div>
         </footer>
 
-        {{-- Floating WhatsApp CTA (Clean Circle on Mobile, Pill on Desktop) --}}
-        @if ($whatsappUrl)
-            <a
-                href="{{ $whatsappUrl }}"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Chat dengan {{ $siteSettings->site_name }} di WhatsApp"
-                class="group fixed right-4 bottom-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-primary text-sm font-medium text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/40 sm:right-5 sm:bottom-5 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-3"
-            >
-                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#25D366] text-white sm:h-6 sm:w-6">
-                    <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.46-8.42ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.9 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
-                    </svg>
-                </span>
-                <span class="hidden sm:inline">Chat WhatsApp</span>
-            </a>
+        {{-- Floating Support Mini-Widget & WhatsApp CTA Stack --}}
+        @if ($showFloatingSupport || $whatsappUrl)
+            <div class="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2.5 sm:right-5 sm:bottom-5" data-support-widget>
+                @if ($showFloatingSupport)
+                    {{-- Expandable Mini Live Support Panel --}}
+                    <div
+                        data-support-widget-panel
+                        class="hidden w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+                        role="dialog"
+                        aria-label="Live Support {{ $siteSettings->site_name }}"
+                    >
+                        <div class="flex items-start justify-between gap-3 bg-primary px-4 py-3.5 text-white">
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 font-mono text-[11px] text-primary-100">
+                                    <span class="h-1.5 w-1.5 rounded-full {{ $floatingSupportAgentsCount > 0 ? 'bg-success' : 'bg-primary-300' }}"></span>
+                                    <span>{{ $floatingSupportAgentsCount > 0 ? $floatingSupportAgentsCount . ' CS Online' : 'Tim Sedang Offline' }}</span>
+                                </div>
+                                <p class="mt-1 text-sm font-semibold text-white">Live Support {{ $siteSettings->site_name }}</p>
+                                <p class="text-[11px] text-primary-200">Tanya cepat tanpa perlu buat akun.</p>
+                            </div>
+                            <button
+                                type="button"
+                                data-support-widget-close
+                                aria-label="Tutup jendela Live Support"
+                                class="cursor-pointer rounded-lg p-1 text-primary-200 transition hover:bg-white/10 hover:text-white"
+                            >
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="space-y-3 p-4">
+                            @if ($floatingActiveTicket)
+                                <a
+                                    href="{{ route('support.show', $floatingActiveTicket) }}"
+                                    class="flex items-center justify-between gap-2 rounded-xl border border-primary-200 bg-primary-soft px-3.5 py-2.5 text-xs transition hover:border-primary"
+                                >
+                                    <div class="min-w-0">
+                                        <p class="font-mono text-[11px] font-semibold text-primary">
+                                            Lanjutkan {{ $floatingActiveTicket->ticket_code }}
+                                        </p>
+                                        <p class="mt-0.5 truncate text-ink-muted">{{ $floatingActiveTicket->subject }}</p>
+                                    </div>
+                                    <span class="shrink-0 font-mono font-semibold text-primary">&rarr;</span>
+                                </a>
+                            @endif
+
+                            <form method="POST" action="{{ route('support.store') }}" class="space-y-2.5">
+                                @csrf
+                                <input type="hidden" name="source" value="widget">
+                                <input type="hidden" name="category" value="General">
+                                <input type="hidden" name="package" value="belum-yakin">
+                                <div class="hidden" aria-hidden="true">
+                                    <input name="website" type="text" tabindex="-1" autocomplete="off">
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input
+                                        name="customer_email"
+                                        type="email"
+                                        required
+                                        placeholder="Email Anda *"
+                                        class="block w-full rounded-lg border border-line bg-surface-subtle px-3 py-2 text-xs text-ink outline-none placeholder:text-ink-muted/70 focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary/20"
+                                    >
+                                    <input
+                                        name="customer_phone"
+                                        type="tel"
+                                        required
+                                        placeholder="No. WA / Telp *"
+                                        class="block w-full rounded-lg border border-line bg-surface-subtle px-3 py-2 text-xs text-ink outline-none placeholder:text-ink-muted/70 focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary/20"
+                                    >
+                                </div>
+
+                                <input
+                                    name="customer_name"
+                                    type="text"
+                                    placeholder="Nama Anda (opsional)"
+                                    class="block w-full rounded-lg border border-line bg-surface-subtle px-3 py-2 text-xs text-ink outline-none placeholder:text-ink-muted/70 focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary/20"
+                                >
+
+                                <textarea
+                                    name="message"
+                                    rows="2"
+                                    required
+                                    placeholder="Tulis pertanyaan singkat Anda..."
+                                    class="block w-full resize-none rounded-lg border border-line bg-surface-subtle px-3 py-2 text-xs text-ink outline-none placeholder:text-ink-muted/70 focus:border-primary focus:bg-surface focus:ring-2 focus:ring-primary/20"
+                                ></textarea>
+
+                                <button
+                                    type="submit"
+                                    class="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-primary-hover"
+                                >
+                                    <span>Mulai Live Chat</span>
+                                    <span aria-hidden="true">&rarr;</span>
+                                </button>
+                            </form>
+
+                            <div class="border-t border-line pt-2.5 text-center">
+                                <a href="{{ route('support.index') }}" class="font-mono text-[11px] font-medium text-ink-muted transition hover:text-primary">
+                                    Pilih paket &amp; topik lengkap di Pusat Bantuan &rarr;
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        data-support-widget-toggle
+                        aria-expanded="false"
+                        aria-label="Buka Live Support {{ $siteSettings->site_name }}"
+                        class="group inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-sm font-medium text-ink shadow-lg transition hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/40 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-2.5"
+                    >
+                        <span class="relative flex h-7 w-7 items-center justify-center rounded-full bg-primary text-white sm:h-6 sm:w-6">
+                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                            </svg>
+                            @if ($floatingSupportAgentsCount > 0)
+                                <span class="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-success"></span>
+                            @endif
+                        </span>
+                        <span class="hidden sm:inline">Live Support</span>
+                    </button>
+                @endif
+
+                @if ($whatsappUrl)
+                    <a
+                        href="{{ $whatsappUrl }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Chat dengan {{ $siteSettings->site_name }} di WhatsApp"
+                        class="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-primary text-sm font-medium text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/40 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-3"
+                    >
+                        <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#25D366] text-white sm:h-6 sm:w-6">
+                            <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.46-8.42ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.9 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+                            </svg>
+                        </span>
+                        <span class="hidden sm:inline">Chat WhatsApp</span>
+                    </a>
+                @endif
+            </div>
         @endif
     </body>
 </html>

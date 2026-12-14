@@ -28,10 +28,17 @@ class SupportMessageSent implements ShouldBroadcastNow
     {
         $ticket = $this->message->ticket;
 
-        return [
+        $channels = [
             new Channel('support.ticket.'.$ticket->public_token),
-            new PrivateChannel('support.agents'),
         ];
+
+        if ($ticket->assigned_to !== null) {
+            $channels[] = new PrivateChannel('support.agent.'.$ticket->assigned_to);
+        } else {
+            $channels[] = new PrivateChannel('support.agents');
+        }
+
+        return $channels;
     }
 
     /**

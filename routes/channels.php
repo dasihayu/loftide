@@ -10,3 +10,7 @@ Broadcast::channel('App.Models.User.{id}', function (User $user, string $id): bo
 Broadcast::channel('support.agents', function (User $user): bool {
     return $user->exists;
 });
+
+Broadcast::channel('support.agent.{id}', function (User $user, string $id): bool {
+    return (string) $user->id === $id;
+});
