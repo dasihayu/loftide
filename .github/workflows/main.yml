@@ -1,0 +1,129 @@
+name: CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, dom, fileinfo, mbstring, pdo_sqlite, sqlite3, xml
+          coverage: none
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install PHP dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Prepare Laravel application
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Run tests
+        run: php artisan test --compact
+
+      - name: Upload production assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-assets
+          path: public/build
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    name: Deploy production
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Download production assets
+        uses: actions/download-artifact@v4
+        with:
+          name: production-assets
+          path: public/build
+
+      - name: Configure production SSH
+        env:
+          PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+          PROD_SSH_KNOWN_HOSTS: ${{ secrets.PROD_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PROD_SSH_PRIVATE_KEY" ] || [ -z "$PROD_SSH_KNOWN_HOSTS" ]; then
+            echo "::error::Set PROD_SSH_PRIVATE_KEY and PROD_SSH_KNOWN_HOSTS in GitHub Actions secrets."
+            exit 1
+          fi
+
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$PROD_SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$PROD_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+          cat > ~/.ssh/config <<'EOF'
+          Host loftide-production
+            HostName loftide.com
+            Port 6699
+            User loftidec
+            IdentityFile ~/.ssh/id_ed25519
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            UserKnownHostsFile ~/.ssh/known_hosts
+          EOF
+          chmod 600 ~/.ssh/config
+
+      - name: Push deployment commit to production
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add prod ssh://loftide-production/home/loftidec/loftide.com
+
+          remote_head="$(git ls-remote --heads prod refs/heads/main)"
+          git add -f public/build
+          tree="$(git write-tree)"
+
+          if [ -n "$remote_head" ]; then
+            git fetch prod refs/heads/main:refs/remotes/prod/main
+            prod_commit="$(git rev-parse refs/remotes/prod/main)"
+            deploy_commit="$(git commit-tree "$tree" -p "$SOURCE_SHA" -p "$prod_commit" -m "build: deploy $SOURCE_SHA")"
+          else
+            deploy_commit="$(git commit-tree "$tree" -p "$SOURCE_SHA" -m "build: deploy $SOURCE_SHA")"
+          fi
+
+          git push prod "$deploy_commit:refs/heads/main"
