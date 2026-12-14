@@ -14,6 +14,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'sender_type',
     'sender_id',
     'body',
+    'attachment_path',
+    'attachment_name',
+    'attachment_mime',
+    'attachment_size',
     'read_at',
 ])]
 class SupportMessage extends Model
@@ -30,6 +34,7 @@ class SupportMessage extends Model
     {
         return [
             'sender_type' => MessageSenderType::class,
+            'attachment_size' => 'integer',
             'read_at' => 'datetime',
         ];
     }
@@ -55,6 +60,63 @@ class SupportMessage extends Model
     }
 
     /**
+     * Determine whether this message carries a file attachment.
+     */
+    public function hasAttachment(): bool
+    {
+        return filled($this->attachment_path) && filled($this->attachment_name);
+    }
+
+    /**
+     * Determine whether the attached file is an inline-renderable image.
+     */
+    public function isImageAttachment(): bool
+    {
+        return $this->hasAttachment()
+            && str_starts_with(strtolower((string) $this->attachment_mime), 'image/');
+    }
+
+    /**
+     * Human-readable file size for chat bubbles.
+     */
+    public function humanAttachmentSize(): string
+    {
+        $bytes = max(0, (int) $this->attachment_size);
+
+        if ($bytes < 1024) {
+            return "{$bytes} B";
+        }
+
+        if ($bytes < 1024 * 1024) {
+            return number_format($bytes / 1024, 1).' KB';
+        }
+
+        return number_format($bytes / (1024 * 1024), 1).' MB';
+    }
+
+    /**
+     * Serialize attachment metadata for customer and agent chat consumers.
+     *
+     * @return array{name: string, mime: string, size: int, human_size: string, is_image: bool, customer_url: string, agent_url: string}|null
+     */
+    public function attachmentPayload(): ?array
+    {
+        if (! $this->hasAttachment() || $this->ticket === null) {
+            return null;
+        }
+
+        return [
+            'name' => (string) $this->attachment_name,
+            'mime' => (string) ($this->attachment_mime ?? 'application/octet-stream'),
+            'size' => (int) ($this->attachment_size ?? 0),
+            'human_size' => $this->humanAttachmentSize(),
+            'is_image' => $this->isImageAttachment(),
+            'customer_url' => route('support.attachments.show', [$this->ticket, $this]),
+            'agent_url' => route('dashboard.support.attachments.show', [$this->ticket, $this]),
+        ];
+    }
+
+    /**
      * Serialize message for realtime Reverb broadcasts and JSON responses.
      *
      * @return array<string, mixed>
@@ -65,8 +127,8 @@ class SupportMessage extends Model
 
         $senderName = match ($this->sender_type) {
             MessageSenderType::Agent => $this->sender?->name ?? 'Loftide Support',
-            MessageSenderType::Customer => $this->ticket?->customerDisplayName() ?? 'Customer',
-            MessageSenderType::System => 'System',
+            MessageSenderType::Customer => $this->ticket?->customerDisplayName() ?? 'Pelanggan',
+            MessageSenderType::System => 'Sistem',
         };
 
         return [
@@ -75,6 +137,7 @@ class SupportMessage extends Model
             'sender_type' => $this->sender_type->value,
             'sender_name' => $senderName,
             'body' => $this->body,
+            'attachment' => $this->attachmentPayload(),
             'created_at' => $this->created_at?->toIso8601String(),
             'time_label' => $this->created_at?->format('H:i'),
         ];

@@ -194,7 +194,7 @@
                             >
                                 @foreach ($categories as $category)
                                     <option value="{{ $category }}" @selected(old('category', 'General') === $category)>
-                                        {{ $category }}
+                                        {{ \App\Http\Requests\Support\CreateSupportTicketRequest::categoryLabel($category) }}
                                     </option>
                                 @endforeach
                             </select>
@@ -205,7 +205,7 @@
 
                         <div>
                             <label for="subject" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Subject <span class="text-danger">*</span>
+                                Subjek <span class="text-danger">*</span>
                             </label>
                             <input
                                 id="subject"
@@ -213,7 +213,7 @@
                                 type="text"
                                 required
                                 value="{{ old('subject') }}"
-                                placeholder="e.g. Question about UI/UX & website sprint"
+                                placeholder="Contoh: Konsultasi desain UI/UX & pengembangan website"
                                 class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                             >
                             @error('subject')
@@ -223,7 +223,7 @@
 
                         <div>
                             <label for="message" class="block text-xs font-medium uppercase tracking-wider text-ink-muted">
-                                Message <span class="text-danger">*</span>
+                                Pesan <span class="text-danger">*</span>
                             </label>
                             <textarea
                                 id="message"

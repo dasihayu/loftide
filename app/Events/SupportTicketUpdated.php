@@ -29,10 +29,21 @@ class SupportTicketUpdated implements ShouldBroadcastNow
      */
     public function broadcastOn(): array
     {
-        return [
+        $channels = [
             new Channel('support.ticket.'.$this->ticket->public_token),
-            new PrivateChannel('support.agents'),
         ];
+
+        if ($this->ticket->assigned_to !== null) {
+            $channels[] = new PrivateChannel('support.agent.'.$this->ticket->assigned_to);
+
+            if ($this->reason === 'claimed') {
+                $channels[] = new PrivateChannel('support.agents');
+            }
+        } else {
+            $channels[] = new PrivateChannel('support.agents');
+        }
+
+        return $channels;
     }
 
     /**

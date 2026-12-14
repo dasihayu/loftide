@@ -4,6 +4,7 @@
     'description' => null,
     'section' => 'Workspace',
     'active' => 'dashboard',
+    'fixedViewport' => false,
 ])
 
 @php
@@ -19,7 +20,9 @@
         ->map(fn (string $part): string => mb_strtoupper(mb_substr($part, 0, 1)))
         ->implode('');
 
-    $activeTicketsCount = \App\Models\SupportTicket::query()->active()->count();
+    $activeTicketsCount = $user !== null
+        ? \App\Models\SupportTicket::query()->visibleTo($user)->active()->count()
+        : 0;
     $unassignedTicketsCount = \App\Models\SupportTicket::query()->unassigned()->count();
     $newOrdersCount = \App\Models\Order::query()->where('status', \App\Enums\OrderStatus::Baru->value)->count();
 
@@ -196,7 +199,7 @@
 @endphp
 
 <x-layouts.app :title="$title">
-    <div class="flex min-h-dvh bg-surface-subtle text-ink">
+    <div class="flex bg-surface-subtle text-ink {{ $fixedViewport ? 'min-h-dvh lg:h-dvh lg:overflow-hidden' : 'min-h-dvh' }}">
         {{-- Mobile Sidebar Backdrop --}}
         <div
             data-sidebar-backdrop
@@ -446,7 +449,7 @@
         </aside>
 
         {{-- Main Shell --}}
-        <div class="flex min-w-0 flex-1 flex-col">
+        <div class="flex min-w-0 flex-1 flex-col {{ $fixedViewport ? 'lg:min-h-0 lg:overflow-hidden' : '' }}">
             {{-- Top Utility Bar --}}
             <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b px-4 backdrop-blur-xs sm:px-6 lg:px-8 {{ $headerSurfaceClass }}">
                 <div class="flex min-w-0 flex-1 items-center gap-3">
@@ -516,9 +519,9 @@
             </header>
 
             {{-- Main Content Area --}}
-            <main class="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+            <main class="mx-auto w-full max-w-[1440px] flex-1 {{ $fixedViewport ? 'flex flex-col px-4 py-4 sm:px-6 lg:min-h-0 lg:overflow-hidden lg:px-8 lg:py-5' : 'px-4 py-6 sm:px-6 lg:px-8 lg:py-8' }}">
                 @if ($heading)
-                    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div class="{{ $fixedViewport ? 'mb-4 shrink-0' : 'mb-6' }} flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h1 class="text-2xl font-semibold tracking-tight text-ink">
                                 {{ $heading }}

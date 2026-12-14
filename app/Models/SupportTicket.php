@@ -147,6 +147,52 @@ class SupportTicket extends Model
     }
 
     /**
+     * Scope tickets visible to a given staff/CS user: unassigned or claimed by them.
+     *
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        return $query->where(static function (Builder $subQuery) use ($user): void {
+            $subQuery->whereNull('assigned_to')
+                ->orWhere('assigned_to', $user->id);
+        });
+    }
+
+    /**
+     * Determine whether this ticket has already been claimed by an agent.
+     */
+    public function isClaimed(): bool
+    {
+        return $this->assigned_to !== null;
+    }
+
+    /**
+     * Determine whether this ticket is claimed by the given user.
+     */
+    public function isClaimedBy(User $user): bool
+    {
+        return $this->assigned_to !== null && (int) $this->assigned_to === (int) $user->id;
+    }
+
+    /**
+     * Determine whether this ticket is already claimed by a different agent.
+     */
+    public function isClaimedByAnother(User $user): bool
+    {
+        return $this->assigned_to !== null && (int) $this->assigned_to !== (int) $user->id;
+    }
+
+    /**
+     * Determine whether the given user is allowed to view this ticket in Support Desk.
+     */
+    public function isVisibleTo(User $user): bool
+    {
+        return ! $this->isClaimedByAnother($user);
+    }
+
+    /**
      * Generate a unique human-readable ticket code.
      */
     public static function generateTicketCode(): string
@@ -259,11 +305,13 @@ class SupportTicket extends Model
             'status_dot_class' => $this->status->dotClass(),
             'status_text_class' => $this->status->textClass(),
             'assigned_to' => $this->assigned_to,
+            'is_claimed' => $this->isClaimed(),
             'assignee_name' => $this->assignee?->name,
             'can_be_rated' => $this->canBeRated(),
             'is_chat_open' => $this->isChatOpen(),
             'rating_score' => $this->rating?->score,
             'last_message_at' => $this->last_message_at?->toIso8601String(),
+            'last_message_human' => $this->last_message_at?->diffForHumans(short: true),
         ];
     }
 }

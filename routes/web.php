@@ -44,6 +44,8 @@ Route::prefix('support')->name('support.')->middleware(EnsureLiveSupportEnabled:
     Route::post('/chat/{ticket:public_token}/messages', [PublicSupportController::class, 'sendMessage'])
         ->middleware('throttle:40,1')
         ->name('messages.store');
+    Route::get('/chat/{ticket:public_token}/attachments/{message}', [PublicSupportController::class, 'attachment'])
+        ->name('attachments.show');
     Route::post('/chat/{ticket:public_token}/rating', [PublicSupportController::class, 'storeRating'])
         ->middleware('throttle:10,1')
         ->name('rating.store');
@@ -107,6 +109,7 @@ Route::middleware('auth')->group(function () {
 
     Route::prefix('dashboard/support')->name('dashboard.support.')->group(function () {
         Route::get('/', [SupportDeskController::class, 'index'])->name('index');
+        Route::get('/queue', [SupportDeskController::class, 'queue'])->name('queue');
         Route::patch('/availability', [SupportDeskController::class, 'toggleAvailability'])->name('availability');
         Route::get('/reports', [SupportReportController::class, 'index'])->name('reports');
         Route::get('/reports/export', [SupportReportController::class, 'exportCsv'])->name('reports.export');
@@ -116,6 +119,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/{ticket}', [SupportDeskController::class, 'show'])->name('show');
         Route::get('/{ticket}/messages', [SupportDeskController::class, 'messages'])->name('messages');
         Route::post('/{ticket}/messages', [SupportDeskController::class, 'sendMessage'])->name('messages.store');
+        Route::get('/{ticket}/attachments/{message}', [SupportDeskController::class, 'attachment'])->name('attachments.show');
         Route::post('/{ticket}/claim', [SupportDeskController::class, 'claim'])->name('claim');
         Route::post('/{ticket}/resolve', [SupportDeskController::class, 'resolve'])->name('resolve');
         Route::post('/{ticket}/reopen', [SupportDeskController::class, 'reopen'])->name('reopen');

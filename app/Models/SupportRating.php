@@ -35,6 +35,27 @@ class SupportRating extends Model
     ];
 
     /**
+     * Indonesian display labels for quick-select CS rating tags.
+     *
+     * @var array<string, string>
+     */
+    public const TAG_LABELS = [
+        'Fast Response' => 'Respons Cepat',
+        'Clear Solution' => 'Solusi Jelas',
+        'Friendly' => 'Ramah',
+        'Knowledgeable' => 'Menguasai Materi',
+        'Patient' => 'Sabar & Telaten',
+    ];
+
+    /**
+     * Resolve the Indonesian display label for a stored rating tag.
+     */
+    public static function tagLabel(string $tag): string
+    {
+        return self::TAG_LABELS[$tag] ?? $tag;
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

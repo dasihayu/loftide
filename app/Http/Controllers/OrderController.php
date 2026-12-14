@@ -168,11 +168,17 @@ class OrderController extends Controller
     /**
      * Convert an order into a support ticket, reusing any ticket already linked.
      */
-    public function createTicket(Order $order): RedirectResponse
+    public function createTicket(Request $request, Order $order): RedirectResponse
     {
         $existing = $order->supportTickets()->latest('id')->first();
 
         if ($existing !== null) {
+            if ($request->user() !== null && $existing->isClaimedByAnother($request->user())) {
+                return redirect()
+                    ->route('orders.show', $order)
+                    ->with('status', "Pesanan {$order->reference_code} sudah memiliki tiket {$existing->ticket_code} yang sedang ditangani CS lain.");
+            }
+
             return redirect()
                 ->route('dashboard.support.show', $existing)
                 ->with('status', "Pesanan {$order->reference_code} sudah memiliki tiket {$existing->ticket_code}.");
