@@ -95,11 +95,12 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
           cat > ~/.ssh/config <<'EOF'
           Host loftide-production
-            HostName loftide.com
+            HostName 195.88.211.25
             Port 6699
             User loftidec
             IdentityFile ~/.ssh/id_ed25519
             IdentitiesOnly yes
+            HostKeyAlias [loftide.com]:6699
             StrictHostKeyChecking yes
             UserKnownHostsFile ~/.ssh/known_hosts
           EOF
