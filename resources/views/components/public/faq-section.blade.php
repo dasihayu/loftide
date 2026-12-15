@@ -13,9 +13,9 @@
         {{ $attributes->merge(['class' => 'mx-auto max-w-6xl px-4 sm:px-6 lg:px-8']) }}
     >
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
-            <div data-reveal="left" class="order-2 space-y-3 lg:order-1 lg:col-span-8">
+            <div data-reveal="left" data-faq-accordion class="order-2 space-y-3 lg:order-1 lg:col-span-8">
                 @foreach ($faqs as $faq)
-                    <details class="group rounded-xl border border-line bg-surface transition hover:border-primary-300">
+                    <details name="faq-accordion-{{ $id }}" class="group rounded-xl border border-line bg-surface transition hover:border-primary-300">
                         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left [&::-webkit-details-marker]:hidden">
                             <h3 class="text-sm font-semibold leading-snug text-ink">
                                 {{ $faq['question'] }}

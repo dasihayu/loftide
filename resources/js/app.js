@@ -1030,6 +1030,8 @@ function initSmartPublicHeader() {
         const currentY = window.scrollY;
         const isMenuOpen = mobileMenu && !mobileMenu.classList.contains('hidden');
 
+        header.classList.toggle('is-scrolled', currentY > 4);
+
         if (isMenuOpen || currentY <= 48) {
             header.classList.remove('is-hidden');
         } else if (currentY > lastScrollY + 4 && currentY > 88) {
@@ -1052,6 +1054,66 @@ function initSmartPublicHeader() {
         },
         { passive: true }
     );
+
+    update();
+}
+
+function initBackToTop() {
+    const button = document.querySelector('[data-back-to-top]');
+    if (!button) {
+        return;
+    }
+
+    let ticking = false;
+
+    const update = () => {
+        const isVisible = window.scrollY > 360;
+        button.classList.toggle('is-visible', isVisible);
+        button.setAttribute('aria-hidden', isVisible ? 'false' : 'true');
+        button.tabIndex = isVisible ? 0 : -1;
+        ticking = false;
+    };
+
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (!ticking) {
+                window.requestAnimationFrame(update);
+                ticking = true;
+            }
+        },
+        { passive: true }
+    );
+
+    button.addEventListener('click', () => {
+        const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        window.scrollTo({
+            top: 0,
+            behavior,
+        });
+    });
+
+    update();
+}
+
+function initFaqAccordion() {
+    document.querySelectorAll('[data-faq-accordion]').forEach((container) => {
+        const items = Array.from(container.querySelectorAll('details'));
+
+        items.forEach((item) => {
+            item.addEventListener('toggle', () => {
+                if (!item.open) {
+                    return;
+                }
+
+                items.forEach((other) => {
+                    if (other !== item && other.open) {
+                        other.open = false;
+                    }
+                });
+            });
+        });
+    });
 }
 
 function initScrollReveals() {
@@ -2443,6 +2505,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initUnsavedFormGuard();
     initPublicNav();
     initSmartPublicHeader();
+    initBackToTop();
+    initFaqAccordion();
     initScrollReveals();
     initProjectCarousels();
     initCapabilityAccordion();

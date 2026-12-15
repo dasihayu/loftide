@@ -63,7 +63,7 @@
     </head>
     <body class="flex min-h-dvh flex-col overflow-x-clip bg-surface-subtle text-ink antialiased selection:bg-primary-100 selection:text-primary-900">
         {{-- Smart Auto-Hide Sticky Public Header --}}
-        <header data-public-header class="public-header sticky top-0 z-40 shrink-0 border-b border-line/90 bg-surface/92 backdrop-blur-md">
+        <header data-public-header class="public-header sticky top-0 z-40 shrink-0 border-b border-transparent bg-surface/92 backdrop-blur-md">
             <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
                 <a href="{{ route('home') }}" class="flex items-center gap-2.5 focus:outline-none sm:gap-3">
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface sm:h-9 sm:w-9">
@@ -339,6 +339,21 @@
                 </div>
             </div>
         </footer>
+
+        {{-- Floating Back-to-Top Button --}}
+        <button
+            type="button"
+            data-back-to-top
+            aria-label="Kembali ke atas"
+            title="Kembali ke atas"
+            aria-hidden="true"
+            tabindex="-1"
+            class="back-to-top fixed bottom-4 left-4 z-30 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface/95 text-ink shadow-lg backdrop-blur-md hover:border-primary/40 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/40 sm:bottom-5 sm:left-5"
+        >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6" />
+            </svg>
+        </button>
 
         {{-- Floating Support Mini-Widget & WhatsApp CTA Stack --}}
         @if ($showFloatingSupport || $whatsappUrl)

@@ -414,6 +414,33 @@
     transform: translate3d(0, -100%, 0);
 }
 
+.public-header.is-scrolled {
+    border-bottom-color: color-mix(in srgb, var(--color-line) 90%, transparent);
+}
+
+/* Floating Back-to-Top Button */
+.back-to-top {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 12px, 0);
+    transition:
+        opacity 0.28s var(--ease-loftide),
+        transform 0.28s var(--ease-loftide),
+        border-color 0.24s var(--ease-loftide),
+        color 0.24s var(--ease-loftide),
+        background-color 0.24s var(--ease-loftide);
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+}
+
+.back-to-top.is-visible:hover {
+    transform: translate3d(0, -2px, 0);
+}
+
 /* Scroll-Triggered Unblur Reveal */
 html.has-reveal-ready [data-reveal] {
     opacity: 0;
@@ -602,6 +629,7 @@ html.has-reveal-ready [data-reveal].is-in {
     }
 
     .public-header,
+    .back-to-top,
     .btn-sweep,
     .btn-sweep::before,
     .capability-row {
