@@ -25,7 +25,13 @@ class PublicServicesTest extends TestCase
             ->assertDontSee('Tidak termasuk')
             ->assertSee('Pertanyaan yang sering diajukan')
             ->assertDontSee('Bandingkan dasar harga dan estimasi waktu.')
-            ->assertDontSee('joki', false);
+            ->assertDontSee('joki', false)
+            ->assertSee('Butuh campuran?')
+            ->assertDontSee('Paket Custom')
+            ->assertDontSee('&nearr;', false)
+            ->assertDontSee('&rarr;', false)
+            ->assertDontSee('&larr;', false)
+            ->assertDontSee('&darr;', false);
     }
 
     public function test_package_prices_are_not_displayed_on_the_public_services_pages(): void

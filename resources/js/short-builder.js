@@ -1,6 +1,7 @@
 import {
     escapeHtml,
     formatIDR,
+    getArrowIconSvg,
     renderCheckoutPreview,
     renderShortPagePreview,
 } from './short-preview';
@@ -322,13 +323,13 @@ function initShortBuilder() {
                 };
             }
             if (previewUrlBar) {
-                previewUrlBar.textContent = `short.loftide.id/buy/${previewProduct?.slug || 'produk'}`;
+                previewUrlBar.textContent = `short.loftide.com/buy/${previewProduct?.slug || 'produk'}`;
             }
             previewHost.innerHTML = renderCheckoutPreview(previewProduct);
         } else {
             const path = page.isHome ? '' : `/${page.rawSlug || page.slug}`;
             if (previewUrlBar) {
-                previewUrlBar.textContent = `short.loftide.id${path}`;
+                previewUrlBar.textContent = `short.loftide.com${path}`;
             }
             previewHost.innerHTML = renderShortPagePreview(page, productsBySlug, state.pages, state.previewUi);
         }
@@ -652,7 +653,7 @@ function initShortBuilder() {
                         <div>
                             <label class="${fieldLabelCls}">Slug URL</label>
                             <div class="flex h-11 items-center rounded-xl border border-line bg-surface-subtle px-3">
-                                <span class="font-mono text-xs text-ink-muted">short.loftide.id/</span>
+                                <span class="font-mono text-xs text-ink-muted">short.loftide.com/</span>
                                 <input type="text" data-page-field="rawSlug" value="${escapeHtml(page.rawSlug || '')}" class="w-full bg-transparent font-mono text-xs font-bold text-ink outline-none" />
                             </div>
                         </div>
@@ -930,7 +931,7 @@ function initShortBuilder() {
                                 })
                                 .join('')}
                         </div>
-                        <button type="button" data-switch-tab="products" class="mt-3 cursor-pointer text-xs font-semibold text-primary hover:underline">+ Kelola / Tambah Produk di Tab Produk &rarr;</button>
+                        <button type="button" data-switch-tab="products" class="mt-3 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-primary hover:underline"><span>+ Kelola / Tambah Produk di Tab Produk</span>${getArrowIconSvg('right')}</button>
                     </div>
                 `;
             }
@@ -1103,8 +1104,8 @@ function initShortBuilder() {
                                             <span class="truncate text-sm font-semibold text-ink">${escapeHtml(summary)}</span>
                                         </button>
                                         <div class="flex shrink-0 items-center gap-1">
-                                            <button type="button" data-move-block="up" data-block-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Naik" class="h-7 w-7 cursor-pointer rounded-lg border border-line text-xs text-ink-muted hover:bg-surface-subtle disabled:opacity-35">&uarr;</button>
-                                            <button type="button" data-move-block="down" data-block-idx="${idx}" ${idx === blocks.length - 1 ? 'disabled' : ''} title="Turun" class="h-7 w-7 cursor-pointer rounded-lg border border-line text-xs text-ink-muted hover:bg-surface-subtle disabled:opacity-35">&darr;</button>
+                                            <button type="button" data-move-block="up" data-block-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Naik" aria-label="Pindah ke atas" class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-line text-ink-muted hover:bg-surface-subtle disabled:opacity-35">${getArrowIconSvg('up', 'h-3.5 w-3.5')}</button>
+                                            <button type="button" data-move-block="down" data-block-idx="${idx}" ${idx === blocks.length - 1 ? 'disabled' : ''} title="Turun" aria-label="Pindah ke bawah" class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-line text-ink-muted hover:bg-surface-subtle disabled:opacity-35">${getArrowIconSvg('down', 'h-3.5 w-3.5')}</button>
                                             <button type="button" data-duplicate-block="${idx}" title="Duplikasi" class="h-7 px-2 cursor-pointer rounded-lg border border-line text-[11px] font-semibold text-ink-muted hover:bg-surface-subtle">Copy</button>
                                             <button type="button" data-delete-block="${idx}" title="Hapus" class="h-7 w-7 cursor-pointer rounded-lg border border-line text-xs font-bold text-danger hover:bg-danger-soft">&times;</button>
                                         </div>
@@ -1441,7 +1442,7 @@ function initShortBuilder() {
                 <div class="rounded-2xl border border-line bg-surface p-5">
                     <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted">Preview Tampilan Google</p>
                     <div class="mt-3 rounded-xl border border-line bg-surface-subtle/50 p-4">
-                        <p class="font-mono text-xs text-emerald-700">https://short.loftide.id${escapeHtml(path)}</p>
+                        <p class="font-mono text-xs text-emerald-700">https://short.loftide.com${escapeHtml(path)}</p>
                         <p class="mt-1 text-base font-semibold text-blue-700" data-seo-preview-title>${escapeHtml(seo.title || page.title)}</p>
                         <p class="mt-1 text-xs leading-relaxed text-ink-muted" data-seo-preview-desc>${escapeHtml(seo.description || page.profile?.bio || '')}</p>
                     </div>
@@ -1553,7 +1554,7 @@ function initShortBuilder() {
                     <div class="w-full overflow-hidden rounded-[34px] border-[7px] border-zinc-900 bg-zinc-900 shadow-2xl transition-all duration-200" style="max-width:${isDesktop ? '500px' : '375px'}">
                         <div class="flex items-center justify-between bg-zinc-900 px-4 py-2 text-[11px] text-zinc-300">
                             <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-                            <span data-preview-url class="truncate font-mono text-[10px] text-zinc-300">short.loftide.id</span>
+                            <span data-preview-url class="truncate font-mono text-[10px] text-zinc-300">short.loftide.com</span>
                             <span class="font-mono text-[9px] uppercase text-zinc-500">Live</span>
                         </div>
                         <div data-preview-canvas class="h-[670px] overflow-y-auto bg-white"></div>
@@ -1586,7 +1587,7 @@ function initShortBuilder() {
                         <div>
                             <label class="${fieldLabelCls}">Slug URL</label>
                             <div class="flex h-11 items-center rounded-xl border border-line bg-surface-subtle px-3">
-                                <span class="font-mono text-xs text-ink-muted">short.loftide.id/</span>
+                                <span class="font-mono text-xs text-ink-muted">short.loftide.com/</span>
                                 <input type="text" name="slug" required placeholder="promo-ramadhan" class="w-full bg-transparent font-mono text-xs font-bold text-ink outline-none" />
                             </div>
                         </div>

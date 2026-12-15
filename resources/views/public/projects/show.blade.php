@@ -9,7 +9,8 @@
             href="{{ route('public.projects.index') }}"
             class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
         >
-            &larr; Semua Karya Pilihan
+            <x-icon.arrow direction="left" />
+            <span>Semua Karya Pilihan</span>
         </a>
 
         <header class="mt-6">
@@ -48,7 +49,7 @@
                             class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover"
                         >
                             <span>Lihat Produk Live</span>
-                            <span aria-hidden="true">&nearr;</span>
+                            <x-icon.arrow direction="up-right" />
                         </a>
                     @endif
                     @if ($project->repository_url)
@@ -58,8 +59,9 @@
                             rel="noopener noreferrer"
                             class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
                         >
+                            <i class="fa-brands fa-github text-sm" aria-hidden="true"></i>
                             <span>Lihat Repository</span>
-                            <span aria-hidden="true">&nearr;</span>
+                            <x-icon.arrow direction="up-right" />
                         </a>
                     @endif
                 </div>
@@ -117,7 +119,7 @@
                     class="group inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-primary-900 shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-50 sm:w-auto"
                 >
                     <span>Mulai Proyek</span>
-                    <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                    <x-icon.arrow class="transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
             </div>
         </div>

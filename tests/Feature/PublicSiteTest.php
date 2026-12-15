@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\InquiryStatus;
+use App\Models\Faq;
 use App\Models\Inquiry;
 use App\Models\Post;
 use App\Models\Project;
@@ -192,5 +193,21 @@ class PublicSiteTest extends TestCase
             ->assertSessionHasErrors(['website', 'email', 'subject', 'message']);
 
         $this->assertDatabaseCount('inquiries', 0);
+    }
+
+    public function test_public_layout_renders_transparent_top_header_back_to_top_and_single_open_faq_accordion(): void
+    {
+        Faq::factory()->count(2)->create(['is_active' => true]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-public-header class="public-header sticky top-0 z-40 shrink-0 border-b border-transparent', false)
+            ->assertSee('data-back-to-top', false)
+            ->assertSee('data-faq-accordion', false)
+            ->assertSee('name="faq-accordion-faq"', false)
+            ->assertDontSee('&nearr;', false)
+            ->assertDontSee('&rarr;', false)
+            ->assertDontSee('&larr;', false)
+            ->assertDontSee('&darr;', false);
     }
 }

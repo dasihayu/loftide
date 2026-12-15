@@ -4,10 +4,7 @@
 >
     <section class="border-b border-line bg-surface">
         <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-            <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                Portofolio
-            </p>
-            <h1 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
+            <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
                 Karya Pilihan
             </h1>
             <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">

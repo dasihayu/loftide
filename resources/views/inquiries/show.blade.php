@@ -17,7 +17,8 @@
             href="{{ route('inquiries.index') }}"
             class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
         >
-            &larr; Kembali ke Inbox
+            <x-icon.arrow direction="left" />
+            <span>Kembali ke Inbox</span>
         </a>
     </x-slot:actions>
 

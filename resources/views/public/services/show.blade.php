@@ -1,6 +1,13 @@
 @php
     $seoTitle = $package['label'] . ' | Paket Layanan ' . $siteSettings->site_name;
     $packageWhatsappUrl = $siteSettings->whatsappUrl("Halo tim Loftide, saya ingin tanya dulu tentang paket {$package['label']}.");
+    $packageIcons = [
+        'bantuan-tugas' => 'fa-solid fa-screwdriver-wrench',
+        'desain-brand' => 'fa-solid fa-palette',
+        'aplikasi-profesional' => 'fa-solid fa-laptop-code',
+        'vendor' => 'fa-solid fa-handshake',
+    ];
+    $packageIcon = $packageIcons[$package['value']] ?? 'fa-solid fa-cubes';
 @endphp
 
 <x-layouts.public
@@ -20,17 +27,19 @@
                 href="{{ route('public.services.index') }}"
                 class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
             >
-                <span aria-hidden="true">&larr;</span>
+                <x-icon.arrow direction="left" />
                 <span>Kembali ke semua paket</span>
             </a>
 
             <div class="mt-8 max-w-3xl">
-                <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                    Detail Paket
-                </p>
-                <h1 class="mt-3 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:text-5xl sm:leading-[1.06]">
-                    {{ $package['label'] }}
-                </h1>
+                <div class="flex items-center gap-3.5">
+                    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-200 bg-primary-soft text-lg text-primary sm:h-12 sm:w-12" aria-hidden="true">
+                        <i class="{{ $packageIcon }}"></i>
+                    </span>
+                    <h1 class="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:text-5xl sm:leading-[1.06]">
+                        {{ $package['label'] }}
+                    </h1>
+                </div>
                 <p class="mt-4 text-[15px] leading-relaxed text-ink-muted sm:text-lg">
                     {{ $package['description'] }}
                 </p>
@@ -49,9 +58,7 @@
                         <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink sm:text-base">
                             @foreach ($package['includes'] as $item)
                                 <li class="flex items-start gap-3">
-                                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6" />
-                                    </svg>
+                                    <i class="fa-solid fa-circle-check mt-1 shrink-0 text-sm text-primary" aria-hidden="true"></i>
                                     <span>{{ $item }}</span>
                                 </li>
                             @endforeach
@@ -67,9 +74,7 @@
                         <ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink-muted sm:text-base">
                             @foreach ($package['excludes'] as $item)
                                 <li class="flex items-start gap-3">
-                                    <svg class="mt-0.5 h-5 w-5 shrink-0 text-ink-muted/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <path stroke-linecap="round" d="M6 12h12" />
-                                    </svg>
+                                    <i class="fa-solid fa-minus mt-1 shrink-0 text-xs text-ink-muted/70" aria-hidden="true"></i>
                                     <span>{{ $item }}</span>
                                 </li>
                             @endforeach
@@ -110,7 +115,7 @@
                         class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
                     >
                         <span>{{ $package['cta'] }}</span>
-                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        <x-icon.arrow class="btn-arrow" />
                     </a>
                     @if ($packageWhatsappUrl)
                         <a
@@ -119,8 +124,9 @@
                             rel="noopener noreferrer"
                             class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary-300 bg-surface px-4 py-2.5 text-sm font-medium text-primary-900 transition hover:border-primary hover:text-primary"
                         >
+                            <i class="fa-brands fa-whatsapp text-base text-[#25D366]" aria-hidden="true"></i>
                             <span>Tanya paket ini via WhatsApp</span>
-                            <span aria-hidden="true">&nearr;</span>
+                            <x-icon.arrow direction="up-right" />
                         </a>
                     @endif
                     <p class="pt-0.5 text-xs leading-relaxed text-primary-900/70">
@@ -135,7 +141,7 @@
                 href="{{ route('public.services.index') }}"
                 class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
             >
-                <span aria-hidden="true">&larr;</span>
+                <x-icon.arrow direction="left" />
                 <span>Lihat paket lainnya</span>
             </a>
         </div>
