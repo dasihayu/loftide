@@ -35,25 +35,11 @@
                 </a>
             </div>
 
-            @if (session('status'))
-                <div
-                    role="status"
-                    class="mt-5 rounded-xl border border-primary-200 bg-primary-soft px-4 py-3 text-sm text-primary-900"
-                >
-                    <div class="flex items-start gap-2.5">
-                        <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-success"></span>
-                        <span>
-                            {{ session('status') }} Salinan tautan juga dikirim ke <strong class="font-mono font-medium">{{ $order->email }}</strong>.
-                        </span>
-                    </div>
-                </div>
-            @endif
-
             <h1 class="mt-4 text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl">
                 Pesanan Anda sudah tercatat.
             </h1>
             <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-                Simpan tautan halaman ini atau cek email konfirmasi Anda. Anda bisa membukanya lagi kapan saja untuk memantau status terbaru tanpa perlu akun.
+                Simpan tautan halaman ini atau cek salinannya di <strong class="font-mono text-ink">{{ $order->email }}</strong>. Anda bisa membukanya lagi kapan saja untuk memantau status terbaru tanpa perlu akun.
             </p>
 
             <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-surface-subtle px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
