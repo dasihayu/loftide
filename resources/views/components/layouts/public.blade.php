@@ -90,6 +90,19 @@
 
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @php
+            $gaService = app(\App\Services\GoogleAnalyticsService::class);
+            $gaMeasurementId = $gaService->shouldRenderTrackingScript() ? $gaService->measurementId() : null;
+        @endphp
+        @if ($gaMeasurementId)
+            <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($gaMeasurementId) }}"></script>
+            <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', @json($gaMeasurementId));
+            </script>
+        @endif
         <x-seo.schema :schemas="$schemas" />
     </head>
     <body class="flex min-h-dvh flex-col overflow-x-clip bg-surface-subtle text-ink antialiased selection:bg-primary-100 selection:text-primary-900">

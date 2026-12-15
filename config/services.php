@@ -40,4 +40,13 @@ return [
         'asset_url' => env('SHORT_API_ASSET_URL'),
     ],
 
+    'google_analytics' => [
+        'measurement_id' => env('GA_MEASUREMENT_ID'),
+        'property_id' => env('GA_PROPERTY_ID'),
+        'credentials_path' => env('GA_CREDENTIALS_PATH', storage_path('app/private/analytics/service-account.json')),
+        'credentials_json' => env('GA_CREDENTIALS_JSON'),
+        'track_in_local' => (bool) env('GA_TRACK_IN_LOCAL', false),
+        'cache_ttl' => (int) env('GA_CACHE_TTL', 900),
+    ],
+
 ];
