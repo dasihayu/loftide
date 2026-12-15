@@ -12,7 +12,8 @@
                 href="{{ route('support.index') }}"
                 class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
             >
-                &larr; Pusat Bantuan
+                <x-icon.arrow direction="left" />
+                <span>Pusat Bantuan</span>
             </a>
 
             <span class="font-mono text-xs text-ink-muted">
@@ -246,7 +247,7 @@
                         class="btn-sweep btn-sweep-primary inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium"
                     >
                         <span>Kirim Penilaian &amp; Tutup Tiket</span>
-                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        <x-icon.arrow class="btn-arrow" />
                     </button>
                 </form>
             </div>

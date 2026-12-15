@@ -17,7 +17,8 @@
             href="{{ route('posts.index') }}"
             class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
         >
-            &larr; Kembali ke Artikel Blog
+            <x-icon.arrow direction="left" />
+            <span>Kembali ke Artikel Blog</span>
         </a>
     </x-slot:actions>
 

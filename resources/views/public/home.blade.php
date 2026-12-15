@@ -52,14 +52,14 @@
                         class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 sm:w-auto"
                     >
                         <span>{{ $siteSettings->hero_primary_cta_label }}</span>
-                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        <x-icon.arrow class="btn-arrow" />
                     </a>
                     <a
                         href="#work"
                         class="btn-sweep btn-sweep-outline inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium sm:w-auto"
                     >
                         <span>{{ $siteSettings->hero_secondary_cta_label }}</span>
-                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        <x-icon.arrow class="btn-arrow" />
                     </a>
                 </div>
 
@@ -69,7 +69,7 @@
                 >
                     <a href="#capabilities" class="inline-flex items-center gap-2 transition hover:text-primary">
                         <span>Gulir untuk jelajahi</span>
-                        <span class="scroll-cue-arrow" aria-hidden="true">&darr;</span>
+                        <x-icon.arrow direction="down" class="scroll-cue-arrow" />
                     </a>
                 </div>
             </div>
@@ -163,8 +163,9 @@
 
             <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-[11px] text-primary-200/75">
                 <p>Klik layanan untuk melihat detailnya.</p>
-                <a href="{{ route('public.services.index') }}" class="font-semibold text-primary-100 underline-offset-2 transition hover:text-white hover:underline">
-                    Lihat semua paket layanan &rarr;
+                <a href="{{ route('public.services.index') }}" class="inline-flex items-center gap-1.5 font-semibold text-primary-100 underline-offset-2 transition hover:text-white hover:underline">
+                    <span>Lihat semua paket layanan</span>
+                    <x-icon.arrow />
                 </a>
             </div>
         </div>
@@ -296,7 +297,7 @@
                                         class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
                                     >
                                         <span>{{ $cta }}</span>
-                                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                                        <x-icon.arrow class="btn-arrow" />
                                     </a>
 
                                     <a
@@ -304,7 +305,7 @@
                                         class="mt-2.5 inline-flex w-full items-center justify-center gap-1 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
                                     >
                                         <span>Detail lengkap paket</span>
-                                        <span aria-hidden="true">&rarr;</span>
+                                        <x-icon.arrow />
                                     </a>
                                 </div>
                             </div>
@@ -319,14 +320,14 @@
                             class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
                         >
                             <span>Pelajari lebih detail</span>
-                            <span aria-hidden="true">&rarr;</span>
+                            <x-icon.arrow />
                         </a>
                         <a
                             href="{{ route('public.orders.create') }}"
                             class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
                         >
                             <span>Belum yakin? Ceritakan kebutuhan Anda</span>
-                            <span aria-hidden="true">&rarr;</span>
+                            <x-icon.arrow />
                         </a>
                         @if ($whatsappUrl)
                             <a
@@ -336,7 +337,7 @@
                                 class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
                             >
                                 <span>Tanya cepat via WhatsApp</span>
-                                <span aria-hidden="true">&nearr;</span>
+                                <x-icon.arrow direction="up-right" />
                             </a>
                         @endif
                     </div>
@@ -362,7 +363,7 @@
                 class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
             >
                 <span>Lihat semua proyek</span>
-                <span aria-hidden="true">&rarr;</span>
+                <x-icon.arrow />
             </a>
         </div>
 
@@ -476,7 +477,7 @@
                                     class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition-all hover:gap-2.5"
                                 >
                                     <span>Baca studi kasus</span>
-                                    <span aria-hidden="true">&rarr;</span>
+                                    <x-icon.arrow />
                                 </a>
                             </div>
                         </article>
@@ -504,7 +505,7 @@
                     class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition-all hover:gap-2.5 hover:text-primary-hover"
                 >
                     <span>Baca semua artikel</span>
-                    <span aria-hidden="true">&rarr;</span>
+                    <x-icon.arrow />
                 </a>
             </div>
 
@@ -542,10 +543,10 @@
                                     </div>
 
                                     <span
-                                        class="mt-1 shrink-0 font-mono text-lg text-ink-muted transition-all group-hover:translate-x-0.5 group-hover:text-primary"
+                                        class="mt-1 shrink-0 text-ink-muted transition-all group-hover:translate-x-0.5 group-hover:text-primary"
                                         aria-hidden="true"
                                     >
-                                        &rarr;
+                                        <x-icon.arrow class="h-4 w-4" />
                                     </span>
                                 </a>
                             </article>
@@ -617,9 +618,10 @@
                                     href="{{ $whatsappUrl }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="text-white underline underline-offset-2"
+                                    class="inline-flex items-center gap-1 text-white underline underline-offset-2"
                                 >
-                                    WhatsApp &nearr;
+                                    <span>WhatsApp</span>
+                                    <x-icon.arrow direction="up-right" />
                                 </a>
                             @endif
                         </div>
@@ -768,7 +770,7 @@
                                 class="btn-sweep btn-sweep-primary inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 sm:w-auto sm:py-2.5"
                             >
                                 <span>Kirim Pertanyaan</span>
-                                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                                <x-icon.arrow class="btn-arrow" />
                             </button>
                         </div>
                     </form>
@@ -806,7 +808,7 @@
                         class="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-50 sm:w-auto"
                     >
                         <span>{{ $siteSettings->hero_primary_cta_label }}</span>
-                        <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                        <x-icon.arrow class="transition-transform duration-200 group-hover:translate-x-1" />
                     </a>
                     @if ($whatsappUrl)
                         <a
@@ -816,7 +818,7 @@
                             class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-white/20 sm:w-auto"
                         >
                             <span>Tanya via WhatsApp</span>
-                            <span aria-hidden="true">&nearr;</span>
+                            <x-icon.arrow direction="up-right" />
                         </a>
                     @endif
                 </div>

@@ -1,6 +1,7 @@
 import {
     escapeHtml,
     formatIDR,
+    getArrowIconSvg,
     renderCheckoutPreview,
     renderShortPagePreview,
 } from './short-preview';
@@ -930,7 +931,7 @@ function initShortBuilder() {
                                 })
                                 .join('')}
                         </div>
-                        <button type="button" data-switch-tab="products" class="mt-3 cursor-pointer text-xs font-semibold text-primary hover:underline">+ Kelola / Tambah Produk di Tab Produk &rarr;</button>
+                        <button type="button" data-switch-tab="products" class="mt-3 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold text-primary hover:underline"><span>+ Kelola / Tambah Produk di Tab Produk</span>${getArrowIconSvg('right')}</button>
                     </div>
                 `;
             }
@@ -1103,8 +1104,8 @@ function initShortBuilder() {
                                             <span class="truncate text-sm font-semibold text-ink">${escapeHtml(summary)}</span>
                                         </button>
                                         <div class="flex shrink-0 items-center gap-1">
-                                            <button type="button" data-move-block="up" data-block-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Naik" class="h-7 w-7 cursor-pointer rounded-lg border border-line text-xs text-ink-muted hover:bg-surface-subtle disabled:opacity-35">&uarr;</button>
-                                            <button type="button" data-move-block="down" data-block-idx="${idx}" ${idx === blocks.length - 1 ? 'disabled' : ''} title="Turun" class="h-7 w-7 cursor-pointer rounded-lg border border-line text-xs text-ink-muted hover:bg-surface-subtle disabled:opacity-35">&darr;</button>
+                                            <button type="button" data-move-block="up" data-block-idx="${idx}" ${idx === 0 ? 'disabled' : ''} title="Naik" aria-label="Pindah ke atas" class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-line text-ink-muted hover:bg-surface-subtle disabled:opacity-35">${getArrowIconSvg('up', 'h-3.5 w-3.5')}</button>
+                                            <button type="button" data-move-block="down" data-block-idx="${idx}" ${idx === blocks.length - 1 ? 'disabled' : ''} title="Turun" aria-label="Pindah ke bawah" class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg border border-line text-ink-muted hover:bg-surface-subtle disabled:opacity-35">${getArrowIconSvg('down', 'h-3.5 w-3.5')}</button>
                                             <button type="button" data-duplicate-block="${idx}" title="Duplikasi" class="h-7 px-2 cursor-pointer rounded-lg border border-line text-[11px] font-semibold text-ink-muted hover:bg-surface-subtle">Copy</button>
                                             <button type="button" data-delete-block="${idx}" title="Hapus" class="h-7 w-7 cursor-pointer rounded-lg border border-line text-xs font-bold text-danger hover:bg-danger-soft">&times;</button>
                                         </div>

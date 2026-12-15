@@ -36,7 +36,7 @@
                     class="hidden items-center gap-1.5 rounded-lg border border-line bg-surface-subtle px-3 py-1.5 font-mono text-xs font-medium text-ink transition hover:border-primary/40 hover:text-primary"
                 >
                     <span>Tab Baru</span>
-                    <span aria-hidden="true">&nearr;</span>
+                    <x-icon.arrow direction="up-right" />
                 </a>
                 <a
                     href="#"

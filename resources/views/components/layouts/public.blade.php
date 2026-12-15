@@ -123,7 +123,7 @@
                         class="btn-sweep btn-sweep-primary inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
                     >
                         <span>{{ $siteSettings->hero_primary_cta_label }}</span>
-                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        <x-icon.arrow class="btn-arrow" />
                     </a>
                 </div>
 
@@ -176,8 +176,9 @@
                         </a>
                     @endif
                     <div class="pt-2.5">
-                        <a href="{{ $primaryCtaUrl }}" class="block w-full rounded-xl bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground transition hover:bg-primary-hover">
-                            {{ $siteSettings->hero_primary_cta_label }} &rarr;
+                        <a href="{{ $primaryCtaUrl }}" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground transition hover:bg-primary-hover">
+                            <span>{{ $siteSettings->hero_primary_cta_label }}</span>
+                            <x-icon.arrow />
                         </a>
                     </div>
                 </nav>
@@ -325,7 +326,7 @@
                                 <p class="font-mono text-xs text-primary-200">
                                     <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-primary-200 transition hover:text-white hover:underline">
                                         <span>Chat lewat WhatsApp</span>
-                                        <span aria-hidden="true">&nearr;</span>
+                                        <x-icon.arrow direction="up-right" />
                                     </a>
                                 </p>
                             @endif
@@ -399,7 +400,7 @@
                                         </p>
                                         <p class="mt-0.5 truncate text-ink-muted">{{ $floatingActiveTicket->subject }}</p>
                                     </div>
-                                    <span class="shrink-0 font-mono font-semibold text-primary">&rarr;</span>
+                                    <x-icon.arrow class="shrink-0 text-primary" />
                                 </a>
                             @endif
 
@@ -449,13 +450,14 @@
                                     class="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-primary-hover"
                                 >
                                     <span>Mulai Live Chat</span>
-                                    <span aria-hidden="true">&rarr;</span>
+                                    <x-icon.arrow />
                                 </button>
                             </form>
 
                             <div class="border-t border-line pt-2.5 text-center">
-                                <a href="{{ route('support.index') }}" class="font-mono text-[11px] font-medium text-ink-muted transition hover:text-primary">
-                                    Pilih paket &amp; topik lengkap di Pusat Bantuan &rarr;
+                                <a href="{{ route('support.index') }}" class="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-ink-muted transition hover:text-primary">
+                                    <span>Pilih paket &amp; topik lengkap di Pusat Bantuan</span>
+                                    <x-icon.arrow />
                                 </a>
                             </div>
                         </div>

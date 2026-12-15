@@ -20,7 +20,7 @@
                 href="{{ route('public.services.index') }}"
                 class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
             >
-                <span aria-hidden="true">&larr;</span>
+                <x-icon.arrow direction="left" />
                 <span>Kembali ke semua paket</span>
             </a>
 
@@ -110,7 +110,7 @@
                         class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
                     >
                         <span>{{ $package['cta'] }}</span>
-                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        <x-icon.arrow class="btn-arrow" />
                     </a>
                     @if ($packageWhatsappUrl)
                         <a
@@ -120,7 +120,7 @@
                             class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-primary-300 bg-surface px-4 py-2.5 text-sm font-medium text-primary-900 transition hover:border-primary hover:text-primary"
                         >
                             <span>Tanya paket ini via WhatsApp</span>
-                            <span aria-hidden="true">&nearr;</span>
+                            <x-icon.arrow direction="up-right" />
                         </a>
                     @endif
                     <p class="pt-0.5 text-xs leading-relaxed text-primary-900/70">
@@ -135,7 +135,7 @@
                 href="{{ route('public.services.index') }}"
                 class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
             >
-                <span aria-hidden="true">&larr;</span>
+                <x-icon.arrow direction="left" />
                 <span>Lihat paket lainnya</span>
             </a>
         </div>

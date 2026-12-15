@@ -9,7 +9,8 @@
             href="{{ route('public.blog.index') }}"
             class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
         >
-            &larr; Semua Catatan Engineering
+            <x-icon.arrow direction="left" />
+            <span>Semua Catatan Engineering</span>
         </a>
 
         <header class="mt-6">

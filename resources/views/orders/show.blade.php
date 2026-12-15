@@ -28,7 +28,8 @@
             href="{{ route('orders.index') }}"
             class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
         >
-            &larr; Kembali ke Pesanan
+            <x-icon.arrow direction="left" />
+            <span>Kembali ke Pesanan</span>
         </a>
     </x-slot:actions>
 
@@ -109,8 +110,8 @@
                                     href="{{ route('orders.attachment', [$order, $attachment]) }}"
                                     class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono text-xs font-medium text-primary transition hover:border-primary-300 hover:bg-primary-soft"
                                 >
-                                    Unduh
-                                    <span aria-hidden="true">&darr;</span>
+                                    <span>Unduh</span>
+                                    <x-icon.arrow direction="down" />
                                 </a>
                             </li>
                         @endforeach
@@ -203,9 +204,10 @@
                             href="https://wa.me/{{ preg_replace('/[^0-9]/', '', $order->whatsapp) }}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex items-center rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono text-xs font-medium text-primary transition hover:border-primary-300 hover:bg-primary-soft"
+                            class="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 font-mono text-xs font-medium text-primary transition hover:border-primary-300 hover:bg-primary-soft"
                         >
-                            WhatsApp &nearr;
+                            <span>WhatsApp</span>
+                            <x-icon.arrow direction="up-right" />
                         </a>
                     @endif
                 </div>
@@ -245,8 +247,14 @@
                     </button>
                 </form>
 
-                <p class="mt-3 border-t border-line pt-3 font-mono text-[11px] text-ink-muted">
-                    Alur: Baru &rarr; Dihubungi &rarr; Penawaran Dikirim &rarr; Deal / Batal.
+                <p class="mt-3 flex flex-wrap items-center gap-1 border-t border-line pt-3 font-mono text-[11px] text-ink-muted">
+                    <span>Alur: Baru</span>
+                    <x-icon.arrow />
+                    <span>Dihubungi</span>
+                    <x-icon.arrow />
+                    <span>Penawaran Dikirim</span>
+                    <x-icon.arrow />
+                    <span>Deal / Batal.</span>
                 </p>
             </x-dashboard.panel>
 

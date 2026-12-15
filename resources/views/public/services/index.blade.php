@@ -66,14 +66,14 @@
                         class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 sm:w-auto"
                     >
                         <span>Ajukan Kebutuhan</span>
-                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        <x-icon.arrow class="btn-arrow" />
                     </a>
                     <a
                         href="#paket"
                         class="btn-sweep btn-sweep-outline inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium sm:w-auto"
                     >
                         <span>Bandingkan Paket</span>
-                        <span class="btn-arrow" aria-hidden="true">&darr;</span>
+                        <x-icon.arrow direction="down" class="btn-arrow" />
                     </a>
                 </div>
             </div>
@@ -178,7 +178,7 @@
                                 class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
                             >
                                 <span>{{ $package['cta'] }}</span>
-                                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                                <x-icon.arrow class="btn-arrow" />
                             </a>
 
                             <a
@@ -186,7 +186,7 @@
                                 class="mt-2.5 inline-flex w-full items-center justify-center gap-1 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
                             >
                                 <span>Detail lengkap paket</span>
-                                <span aria-hidden="true">&rarr;</span>
+                                <x-icon.arrow />
                             </a>
                         </div>
                     </div>
@@ -194,34 +194,40 @@
             @endforeach
             </div>
 
-            {{-- Custom Card --}}
-            <div class="mt-6 overflow-hidden rounded-2xl border border-primary-200 bg-primary-soft">
-                <div class="flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
-                    <div>
-                        <h2 class="text-lg font-semibold tracking-tight text-primary-900">
+            {{-- Custom Card (disamakan desainnya dengan CTA penutup di halaman beranda) --}}
+            <div data-reveal="scale" class="relative mt-6 overflow-hidden rounded-2xl border border-primary-700/60 bg-primary px-5 py-8 text-white shadow-sm sm:px-8 sm:py-11 lg:px-10">
+                <x-public.cta-waves />
+
+                <div class="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                    <div class="max-w-2xl">
+                        <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
+                            Paket Custom
+                        </p>
+                        <h2 class="mt-2 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
                             Butuh campuran?
                         </h2>
-                        <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-primary-900/80">
+                        <p class="mt-2 text-sm leading-relaxed text-primary-100/85">
                             Desain sekaligus aplikasi, atau bantuan lepas yang tidak masuk satu paket? Ceritakan kebutuhannya, kami susun penawaran yang sesuai.
                         </p>
                     </div>
-                    <div class="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row">
+
+                    <div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
                         <a
                             href="{{ route('public.orders.create', ['paket' => 'belum-yakin']) }}"
-                            class="btn-sweep btn-sweep-primary inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium sm:w-auto"
+                            class="group inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-50 sm:w-auto"
                         >
                             <span>Ceritakan Kebutuhan</span>
-                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                            <x-icon.arrow class="transition-transform duration-200 group-hover:translate-x-1" />
                         </a>
                         @if ($whatsappUrl)
                             <a
                                 href="{{ $whatsappUrl }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-primary-300 bg-surface px-4 py-2.5 text-sm font-medium text-primary-900 transition hover:border-primary hover:text-primary sm:w-auto"
+                                class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-white/20 sm:w-auto"
                             >
                                 <span>Tanya via WhatsApp</span>
-                                <span aria-hidden="true">&nearr;</span>
+                                <x-icon.arrow direction="up-right" />
                             </a>
                         @endif
                     </div>
@@ -279,7 +285,7 @@
                         class="group inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-50 md:w-auto"
                     >
                         <span>Ajukan Kebutuhan</span>
-                        <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                        <x-icon.arrow class="transition-transform duration-200 group-hover:translate-x-1" />
                     </a>
                     @if ($whatsappUrl)
                         <a
@@ -289,7 +295,7 @@
                             class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-white/20 md:w-auto"
                         >
                             <span>Tanya via WhatsApp</span>
-                            <span aria-hidden="true">&nearr;</span>
+                            <x-icon.arrow direction="up-right" />
                         </a>
                     @endif
                 </div>

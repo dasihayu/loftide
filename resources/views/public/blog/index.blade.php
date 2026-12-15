@@ -80,9 +80,10 @@
                                 </span>
                                 <a
                                     href="{{ route('public.blog.show', $post) }}"
-                                    class="font-medium text-primary transition hover:text-primary-hover"
+                                    class="inline-flex items-center gap-1 font-medium text-primary transition hover:text-primary-hover"
                                 >
-                                    Baca &rarr;
+                                    <span>Baca</span>
+                                    <x-icon.arrow />
                                 </a>
                             </div>
                         </div>

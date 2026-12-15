@@ -51,7 +51,7 @@
                     class="btn-sweep btn-sweep-primary inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium sm:w-auto"
                 >
                     <span>Lanjutkan Live Chat</span>
-                    <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                    <x-icon.arrow class="btn-arrow" />
                 </a>
             </div>
         @endif
@@ -244,7 +244,7 @@
                                 class="btn-sweep btn-sweep-primary inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium sm:w-auto"
                             >
                                 <span>Mulai Live Chat</span>
-                                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                                <x-icon.arrow class="btn-arrow" />
                             </button>
                         </div>
                     </form>

@@ -204,6 +204,10 @@ class PublicSiteTest extends TestCase
             ->assertSee('data-public-header class="public-header sticky top-0 z-40 shrink-0 border-b border-transparent', false)
             ->assertSee('data-back-to-top', false)
             ->assertSee('data-faq-accordion', false)
-            ->assertSee('name="faq-accordion-faq"', false);
+            ->assertSee('name="faq-accordion-faq"', false)
+            ->assertDontSee('&nearr;', false)
+            ->assertDontSee('&rarr;', false)
+            ->assertDontSee('&larr;', false)
+            ->assertDontSee('&darr;', false);
     }
 }

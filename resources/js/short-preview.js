@@ -26,6 +26,19 @@ const SHADOW_MAP = {
     brutal: '4px 4px 0px #1C1917',
 };
 
+const ARROW_ICON_PATHS = {
+    right: 'M4.5 12h15m0 0-5.5-5.5M19.5 12l-5.5 5.5',
+    left: 'M19.5 12h-15m0 0 5.5 5.5M4.5 12l5.5-5.5',
+    up: 'M12 19.5v-15m0 0-5.5 5.5M12 4.5l5.5 5.5',
+    down: 'M12 4.5v15m0 0 5.5-5.5M12 19.5l-5.5-5.5',
+    'up-right': 'M6.5 17.5 17.5 6.5m0 0H9m8.5 0V15',
+};
+
+export function getArrowIconSvg(direction = 'right', className = 'h-[1.1em] w-[1.1em]') {
+    const path = ARROW_ICON_PATHS[direction] || ARROW_ICON_PATHS.right;
+    return `<svg class="inline-block shrink-0 ${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="${path}" /></svg>`;
+}
+
 export function escapeHtml(str) {
     return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -189,7 +202,7 @@ function renderBlockHtml(block, theme, productsBySlug, openFaqKey) {
                         </div>
                         <h3 class="mt-1.5 text-sm font-bold leading-snug">${escapeHtml(block.title || '')}</h3>
                         ${block.description ? `<p class="mt-1 text-xs leading-relaxed" style="color:var(--bio-card-muted)">${escapeHtml(block.description)}</p>` : ''}
-                        ${block.ctaLabel ? `<span class="mt-3 inline-flex items-center gap-1 text-xs font-bold" style="color:var(--bio-accent)">${escapeHtml(block.ctaLabel)} &nearr;</span>` : ''}
+                        ${block.ctaLabel ? `<span class="mt-3 inline-flex items-center gap-1 text-xs font-bold" style="color:var(--bio-accent)"><span>${escapeHtml(block.ctaLabel)}</span>${getArrowIconSvg('up-right')}</span>` : ''}
                     </div>
                 </div>
             `;
@@ -206,7 +219,7 @@ function renderBlockHtml(block, theme, productsBySlug, openFaqKey) {
                             <h3 class="text-[15px] font-bold leading-snug">${escapeHtml(block.title || '')}</h3>
                             ${block.subtitle ? `<p class="mt-1 text-xs leading-relaxed" style="color:var(--bio-card-muted)">${escapeHtml(block.subtitle)}</p>` : ''}
                         </div>
-                        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style="background-color:var(--bio-badge-bg);color:var(--bio-badge-text)">&nearr;</span>
+                        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style="background-color:var(--bio-badge-bg);color:var(--bio-badge-text)">${getArrowIconSvg('up-right', 'h-4 w-4')}</span>
                     </div>
                 </div>
             `;
@@ -226,7 +239,7 @@ function renderBlockHtml(block, theme, productsBySlug, openFaqKey) {
                         </div>
                         ${block.subtitle ? `<p class="mt-0.5 truncate text-xs" style="color:${hl ? 'var(--bio-accent-text)' : 'var(--bio-card-muted)'};opacity:${hl ? '0.85' : '1'}">${escapeHtml(block.subtitle)}</p>` : ''}
                     </div>
-                    <span class="shrink-0 text-sm opacity-75">&nearr;</span>
+                    <span class="inline-flex shrink-0 items-center opacity-75">${getArrowIconSvg('up-right', 'h-4 w-4')}</span>
                 </div>
             `;
         }
@@ -387,7 +400,7 @@ export function renderShortPagePreview(page, productsBySlug, allPages, uiState =
             <div class="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between p-4">
                 ${
                     !page.isHome
-                        ? `<span class="inline-flex h-9 items-center gap-1.5 rounded-full bg-black/35 px-3 text-xs font-semibold text-white backdrop-blur-md">&larr; Loftide</span>`
+                        ? `<span class="inline-flex h-9 items-center gap-1.5 rounded-full bg-black/35 px-3 text-xs font-semibold text-white backdrop-blur-md">${getArrowIconSvg('left')}<span>Loftide</span></span>`
                         : `<span></span>`
                 }
                 <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-md">
@@ -531,8 +544,9 @@ export function renderShortPagePreview(page, productsBySlug, allPages, uiState =
                                     </div>
                                     <p class="mt-2.5 text-xs leading-relaxed text-zinc-600">${escapeHtml(modalProduct.description)}</p>
                                     <div class="mt-4 flex gap-2">
-                                        <button type="button" data-preview-go-checkout="${escapeHtml(modalProduct.slug)}" class="h-11 flex-1 cursor-pointer rounded-2xl bg-emerald-600 px-4 text-xs font-bold text-white hover:bg-emerald-700">
-                                            ${modalProduct.isFree ? 'Akses Gratis Sekarang' : 'Beli Sekarang'} &rarr;
+                                        <button type="button" data-preview-go-checkout="${escapeHtml(modalProduct.slug)}" class="inline-flex h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-2xl bg-emerald-600 px-4 text-xs font-bold text-white hover:bg-emerald-700">
+                                            <span>${modalProduct.isFree ? 'Akses Gratis Sekarang' : 'Beli Sekarang'}</span>
+                                            ${getArrowIconSvg('right')}
                                         </button>
                                     </div>
                                 </div>
@@ -556,7 +570,7 @@ export function renderCheckoutPreview(product) {
     return `
         <div class="min-h-[680px] bg-white text-zinc-950" style="font-family:'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;">
             <header class="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-100 bg-white/95 px-4 py-3 backdrop-blur-md">
-                <span class="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-800">&larr; Kembali</span>
+                <span class="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-3 py-1 text-xs font-bold text-zinc-800">${getArrowIconSvg('left')}<span>Kembali</span></span>
                 <span class="text-xs font-bold text-zinc-900">&#10024; Checkout Loftide</span>
                 <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">Aman</span>
             </header>

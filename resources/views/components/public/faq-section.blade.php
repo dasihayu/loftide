@@ -54,7 +54,7 @@
                         class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
                     >
                         <span>Masih ada pertanyaan? Tanya via WhatsApp</span>
-                        <span aria-hidden="true">&nearr;</span>
+                        <x-icon.arrow direction="up-right" />
                     </a>
                 @endif
             </div>

@@ -61,7 +61,7 @@
             class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
         >
             <span>Laporan KPI CS</span>
-            <span aria-hidden="true">&rarr;</span>
+            <x-icon.arrow />
         </a>
     </x-slot:actions>
 
@@ -286,9 +286,10 @@
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         title="Buka tampilan ruang chat pelanggan"
-                                        class="rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 font-mono text-xs text-ink-muted transition hover:text-ink"
+                                        class="inline-flex items-center gap-1 rounded-lg border border-line bg-surface-subtle px-2.5 py-1.5 font-mono text-xs text-ink-muted transition hover:text-ink"
                                     >
-                                        Tampilan Pelanggan &nearr;
+                                        <span>Tampilan Pelanggan</span>
+                                        <x-icon.arrow direction="up-right" />
                                     </a>
                                 @endif
                             </div>
