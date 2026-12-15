@@ -1481,7 +1481,7 @@ function renderSupportAttachmentHtml(attachment, role, isOwn) {
     const iconClass = isOwn ? 'text-white' : 'text-primary';
     const badgeClass = isOwn ? 'bg-white/15 text-white' : 'bg-primary-soft text-primary';
 
-    return `<button type="button" data-attachment-preview data-preview-url="${safeUrl}" data-attachment-name="${safeName}" data-attachment-mime="${safeMime}" data-attachment-size="${safeSize}" data-attachment-is-image="${isImageFlag}" class="mb-2 mt-1 flex w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${cardClass}"><svg class="h-4 w-4 shrink-0 ${iconClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" /></svg><span class="min-w-0 flex-1 truncate font-medium">${safeName}</span><span class="shrink-0 font-mono text-[10px] ${sizeClass}">${safeSize}</span><span class="shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${badgeClass}">Pratinjau</span></button>`;
+    return `<button type="button" data-attachment-preview data-preview-url="${safeUrl}" data-attachment-name="${safeName}" data-attachment-mime="${safeMime}" data-attachment-size="${safeSize}" data-attachment-is-image="${isImageFlag}" class="mb-2 mt-1 flex w-full cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${cardClass}"><i class="fa-solid fa-paperclip shrink-0 text-sm ${iconClass}" aria-hidden="true"></i><span class="min-w-0 flex-1 truncate font-medium">${safeName}</span><span class="shrink-0 font-mono text-[10px] ${sizeClass}">${safeSize}</span><span class="shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${badgeClass}">Pratinjau</span></button>`;
 }
 
 function initAttachmentPreviewModal() {
@@ -2199,7 +2199,7 @@ function initSupportAgentDeskListener() {
                         : '';
                 const ownerLabel = item.assignee_name ? `Milik Anda (${item.assignee_name})` : 'Belum Diklaim';
                 const rightMeta = item.rating_score
-                    ? `<span class="font-semibold text-primary">${Number(item.rating_score)}/5 &#9733;</span>`
+                    ? `<span class="inline-flex items-center gap-1 font-semibold text-primary"><span>${Number(item.rating_score)}/5</span><i class="fa-solid fa-star text-[10px]" aria-hidden="true"></i></span>`
                     : escapeHtml(item.last_message_human ?? '');
 
                 return `<a href="${escapeHtml(item.show_url)}" data-queue-item-id="${Number(item.id)}" class="block px-4 py-3.5 transition ${rowClass}"><div class="flex items-center justify-between gap-2 font-mono text-[11px]"><div class="flex items-center gap-1.5"><span class="font-semibold text-primary">${escapeHtml(item.ticket_code)}</span>${unreadBadge}</div><span class="inline-flex items-center gap-1 ${escapeHtml(item.status_text_class ?? '')}"><span class="h-1.5 w-1.5 rounded-full ${escapeHtml(item.status_dot_class ?? '')}"></span>${escapeHtml(item.status_label ?? '')}</span></div><p class="mt-1 truncate text-sm font-semibold text-ink">${escapeHtml(item.subject)}</p><p class="mt-0.5 truncate font-mono text-[11px] text-ink-muted">${escapeHtml(item.customer_name)} &middot; ${escapeHtml(item.customer_phone)}</p><div class="mt-2 flex items-center justify-between gap-2 font-mono text-[10px] text-ink-muted"><span>${escapeHtml(ownerLabel)}</span><span>${rightMeta}</span></div></a>`;
@@ -2473,7 +2473,8 @@ function initCopyButtons() {
     buttons.forEach((button) => {
         button.addEventListener('click', async () => {
             const text = button.getAttribute('data-copy-text') || '';
-            const defaultLabel = button.getAttribute('data-copy-label') || button.textContent || '';
+            const labelEl = button.querySelector('[data-copy-label-el]') || button;
+            const defaultLabel = button.getAttribute('data-copy-label') || labelEl.textContent || '';
 
             if (!text) {
                 return;
@@ -2481,9 +2482,9 @@ function initCopyButtons() {
 
             try {
                 await navigator.clipboard.writeText(text);
-                button.textContent = 'Tersalin!';
+                labelEl.textContent = 'Tersalin!';
                 window.setTimeout(() => {
-                    button.textContent = defaultLabel;
+                    labelEl.textContent = defaultLabel;
                 }, 1800);
             } catch {
                 // Ignore clipboard errors when unavailable.

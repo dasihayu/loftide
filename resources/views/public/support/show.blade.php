@@ -113,9 +113,7 @@
                                             data-attachment-is-image="0"
                                             class="mb-2 flex w-full cursor-pointer items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-left text-xs text-white transition hover:bg-white/15"
                                         >
-                                            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-                                            </svg>
+                                            <i class="fa-solid fa-paperclip shrink-0 text-sm" aria-hidden="true"></i>
                                             <span class="min-w-0 flex-1 truncate font-medium">{{ $msg->attachment_name }}</span>
                                             <span class="shrink-0 font-mono text-[10px] text-primary-200">{{ $msg->humanAttachmentSize() }}</span>
                                             <span class="shrink-0 rounded bg-white/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold">Pratinjau</span>
@@ -162,9 +160,7 @@
                                             data-attachment-is-image="0"
                                             class="mt-1.5 mb-1.5 flex w-full cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface-subtle px-3 py-2 text-left text-xs text-ink transition hover:border-primary/40 hover:bg-primary-soft/50"
                                         >
-                                            <svg class="h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-                                            </svg>
+                                            <i class="fa-solid fa-paperclip shrink-0 text-sm text-primary" aria-hidden="true"></i>
                                             <span class="min-w-0 flex-1 truncate font-medium">{{ $msg->attachment_name }}</span>
                                             <span class="shrink-0 font-mono text-[10px] text-ink-muted">{{ $msg->humanAttachmentSize() }}</span>
                                             <span class="shrink-0 rounded bg-primary-soft px-1.5 py-0.5 font-mono text-[10px] font-semibold text-primary">Pratinjau</span>
@@ -216,7 +212,7 @@
                                 aria-label="Beri nilai {{ $star }} dari 5 bintang"
                                 class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-primary bg-primary text-lg text-white transition hover:scale-105"
                             >
-                                &#9733;
+                                <i class="fa-solid fa-star text-sm" aria-hidden="true"></i>
                             </button>
                         @endfor
                         <span data-rating-label class="ml-2 font-mono text-xs font-semibold text-primary">
@@ -256,8 +252,10 @@
             @if ($ticket->rating)
                 <div class="border-t border-line bg-primary-soft/50 px-5 py-4 sm:px-6">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <p class="font-mono text-xs font-semibold text-primary">
-                            Nilai {{ $ticket->rating->score }}/5 &#9733; &mdash; Terima kasih atas masukan Anda!
+                        <p class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary">
+                            <span>Nilai {{ $ticket->rating->score }}/5</span>
+                            <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
+                            <span>&mdash; Terima kasih atas masukan Anda!</span>
                         </p>
                         @if (is_array($ticket->rating->tags) && count($ticket->rating->tags) > 0)
                             <div class="flex flex-wrap gap-1.5">
@@ -284,9 +282,7 @@
                     class="mb-2.5 hidden items-center justify-between gap-2 rounded-xl border border-primary-200 bg-primary-soft/60 px-3 py-2 text-xs text-primary-900"
                 >
                     <div class="flex min-w-0 items-center gap-2">
-                        <svg class="h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-                        </svg>
+                        <i class="fa-solid fa-paperclip shrink-0 text-sm text-primary" aria-hidden="true"></i>
                         <span data-chat-file-name class="truncate font-medium"></span>
                         <span data-chat-file-size class="shrink-0 font-mono text-[10px] text-primary"></span>
                     </div>
@@ -328,9 +324,7 @@
                             accept=".jpg,.jpeg,.png,.webp,.gif,.pdf,.doc,.docx,.zip,.txt"
                             class="hidden"
                         >
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-                        </svg>
+                        <i class="fa-solid fa-paperclip text-sm" aria-hidden="true"></i>
                         <span class="sr-only">Lampirkan file</span>
                     </label>
                     <textarea

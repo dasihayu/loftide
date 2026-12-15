@@ -249,9 +249,7 @@
                     class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg transition lg:hidden {{ $isCs ? 'text-ink-muted hover:bg-surface-muted hover:text-ink' : 'text-primary-200 hover:bg-primary-700 hover:text-white' }}"
                     aria-label="Close navigation"
                 >
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                    </svg>
+                    <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
                 </button>
             </div>
 
@@ -289,77 +287,40 @@
                                         <span class="flex items-center gap-2.5">
                                             @switch($item['icon'])
                                                 @case('grid')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <rect x="3" y="3" width="7" height="7" rx="1.5" />
-                                                        <rect x="14" y="3" width="7" height="7" rx="1.5" />
-                                                        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-                                                        <rect x="14" y="14" width="7" height="7" rx="1.5" />
-                                                    </svg>
+                                                    <i class="fa-solid fa-gauge-high w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                                 @case('layout')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <rect x="3" y="4" width="18" height="16" rx="2" />
-                                                        <path d="M3 9h18M9 9v11" />
-                                                    </svg>
+                                                    <i class="fa-solid fa-globe w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                                 @case('document')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13h6M9 17h4" />
-                                                    </svg>
+                                                    <i class="fa-regular fa-file-lines w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                                 @case('layers')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" />
-                                                    </svg>
+                                                    <i class="fa-solid fa-layer-group w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                                 @case('link')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-                                                    </svg>
+                                                    <i class="fa-solid fa-link w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                                 @case('question')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <circle cx="12" cy="12" r="9" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 9.5a2.5 2.5 0 0 1 4.35 1.65c0 1.4-1.85 1.9-1.85 3.1M12 17h.01" />
-                                                    </svg>
+                                                    <i class="fa-regular fa-circle-question w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                                 @case('chat')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z" />
-                                                    </svg>
+                                                    <i class="fa-solid fa-comments w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                                 @case('chart')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 15v-4M12 15V7M17 15v-6" />
-                                                    </svg>
+                                                    <i class="fa-solid fa-chart-column w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                                 @case('inbox')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7m-18 0 2.5 6a1.5 1.5 0 0 0 1.4.9h10.2a1.5 1.5 0 0 0 1.4-.9L21 13m-18 0h5.5l1.5 2.5h4L15.5 13H21" />
-                                                    </svg>
+                                                    <i class="fa-solid fa-inbox w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                                 @case('mail')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <rect x="3" y="5" width="18" height="14" rx="2" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6" />
-                                                    </svg>
+                                                    <i class="fa-regular fa-envelope w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                                 @case('orders')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2Z" />
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 8h6M9 12h4" />
-                                                    </svg>
+                                                    <i class="fa-solid fa-list-check w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                                 @case('sliders')
-                                                    <svg class="h-4 w-4 shrink-0 {{ $navIconClass }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h9m4 0h3M4 12h3m4 0h9M4 18h11m4 0h1" />
-                                                        <circle cx="15" cy="6" r="2" />
-                                                        <circle cx="9" cy="12" r="2" />
-                                                        <circle cx="17" cy="18" r="2" />
-                                                    </svg>
+                                                    <i class="fa-solid fa-sliders w-4 shrink-0 text-center text-sm {{ $navIconClass }}" aria-hidden="true"></i>
                                                     @break
                                             @endswitch
                                             <span>{{ $item['label'] }}</span>
@@ -453,9 +414,7 @@
                                 aria-label="Keluar"
                                 class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border transition {{ $isCs ? 'border-line bg-surface text-ink-muted hover:border-danger/30 hover:bg-danger-soft hover:text-danger' : 'border-primary-600 bg-primary-700/70 text-primary-100 hover:border-danger/50 hover:bg-danger/20 hover:text-white' }}"
                             >
-                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
-                                </svg>
+                                <i class="fa-solid fa-right-from-bracket text-xs" aria-hidden="true"></i>
                             </button>
                         </form>
                     </div>
@@ -474,9 +433,7 @@
                         class="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition lg:hidden {{ $isCs ? 'border-line bg-surface-subtle text-ink hover:bg-surface-muted' : 'border-primary-600 bg-primary-700 text-primary-100 hover:bg-primary-600' }}"
                         aria-label="Open navigation"
                     >
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
+                        <i class="fa-solid fa-bars text-sm" aria-hidden="true"></i>
                     </button>
 
                     <div class="flex min-w-0 items-center gap-2 text-sm">
@@ -500,15 +457,10 @@
                             class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition hover:border-primary-300 hover:bg-primary-soft hover:text-primary-800"
                         >
                             @if ($active === 'orders')
-                                <svg class="h-3.5 w-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8Z" />
-                                </svg>
+                                <i class="fa-solid fa-comments text-xs text-primary" aria-hidden="true"></i>
                                 <span>Live Support</span>
                             @else
-                                <svg class="h-3.5 w-3.5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2Z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 8h6M9 12h4" />
-                                </svg>
+                                <i class="fa-solid fa-list-check text-xs text-primary" aria-hidden="true"></i>
                                 <span>Pesanan</span>
                             @endif
                         </a>
@@ -524,9 +476,7 @@
                             href="{{ route('inquiries.index') }}"
                             class="inline-flex items-center gap-2 rounded-lg border border-primary-600 bg-primary-700 px-3 py-1.5 text-xs font-medium text-primary-100 transition hover:border-primary-500 hover:bg-primary-600"
                         >
-                            <svg class="h-3.5 w-3.5 text-primary-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7m-18 0 2.5 6a1.5 1.5 0 0 0 1.4.9h10.2a1.5 1.5 0 0 0 1.4-.9L21 13m-18 0h5.5l1.5 2.5h4L15.5 13H21" />
-                            </svg>
+                            <i class="fa-solid fa-inbox text-xs text-primary-200" aria-hidden="true"></i>
                             <span>Inbox</span>
                         </a>
                     @endif
@@ -578,9 +528,7 @@
         <div class="relative z-10 w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-lg">
             <div class="flex items-start gap-3.5">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-danger/20 bg-danger-soft text-danger">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
-                    </svg>
+                    <i class="fa-solid fa-triangle-exclamation text-base" aria-hidden="true"></i>
                 </span>
                 <div>
                     <h2 id="unsaved-modal-title" class="text-base font-semibold tracking-tight text-ink">

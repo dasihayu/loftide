@@ -61,10 +61,7 @@
                 {{-- Left Info Column --}}
                 <div class="flex flex-col justify-between border-b border-line bg-primary p-6 text-white sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0">
                     <div>
-                        <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
-                            Cara Kerjanya
-                        </p>
-                        <h2 class="mt-3 text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">
+                        <h2 class="text-xl font-semibold leading-snug tracking-tight text-white sm:text-2xl">
                             Akses langsung ke specialist sungguhan.
                         </h2>
 

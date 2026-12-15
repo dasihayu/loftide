@@ -135,9 +135,7 @@
                     aria-label="Buka/tutup menu navigasi"
                     class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-line bg-surface text-ink transition hover:bg-surface-muted md:hidden"
                 >
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-                    </svg>
+                    <i class="fa-solid fa-bars text-base" aria-hidden="true"></i>
                 </button>
             </div>
 
@@ -240,43 +238,28 @@
                                     >
                                         @switch($platform)
                                             @case('instagram')
-                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                    <rect x="3" y="3" width="18" height="18" rx="5" />
-                                                    <circle cx="12" cy="12" r="4" />
-                                                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                                                </svg>
+                                                <i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i>
                                                 @break
                                             @case('dribbble')
-                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                    <circle cx="12" cy="12" r="9" />
-                                                    <path stroke-linecap="round" d="M8.56 3.69c4.37 5.5 6 9.4 7.03 16.57M19.12 7.56c-3.5 3.24-8.1 4.69-16.06 4.74M20.9 13.84c-5.4-1.15-10.35.42-14.25 5.42" />
-                                                </svg>
+                                                <i class="fa-brands fa-dribbble text-sm" aria-hidden="true"></i>
                                                 @break
                                             @case('behance')
-                                                <span class="font-mono text-[11px] font-bold">Bē</span>
+                                                <i class="fa-brands fa-behance text-sm" aria-hidden="true"></i>
                                                 @break
                                             @case('linkedin')
-                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                    <rect x="3" y="3" width="18" height="18" rx="3" />
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 11v5M8 8v.01M12 16v-5m0 2a2 2 0 0 1 4 0v3" />
-                                                </svg>
+                                                <i class="fa-brands fa-linkedin-in text-sm" aria-hidden="true"></i>
                                                 @break
                                             @case('github')
-                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.59 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.59 17.52 2 12 2Z" />
-                                                </svg>
+                                                <i class="fa-brands fa-github text-sm" aria-hidden="true"></i>
                                                 @break
                                             @case('x')
-                                                <span class="font-mono text-xs font-bold">X</span>
+                                                <i class="fa-brands fa-x-twitter text-sm" aria-hidden="true"></i>
                                                 @break
                                             @case('youtube')
-                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                                    <rect x="3" y="6" width="18" height="12" rx="3" />
-                                                    <path fill="currentColor" stroke="none" d="m10 9.5 5 2.5-5 2.5v-5Z" />
-                                                </svg>
+                                                <i class="fa-brands fa-youtube text-sm" aria-hidden="true"></i>
                                                 @break
                                             @case('tiktok')
-                                                <span class="font-mono text-[10px] font-bold">TT</span>
+                                                <i class="fa-brands fa-tiktok text-sm" aria-hidden="true"></i>
                                                 @break
                                         @endswitch
                                     </a>
@@ -306,10 +289,7 @@
                         </p>
                         <div class="mt-3.5 space-y-3 text-sm">
                             <div class="flex items-start gap-2.5 text-primary-100">
-                                <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11Z" />
-                                    <circle cx="12" cy="10" r="2.5" />
-                                </svg>
+                                <i class="fa-solid fa-location-dot mt-1 w-4 shrink-0 text-center text-xs text-primary-300" aria-hidden="true"></i>
                                 <div>
                                     <p class="font-medium text-white">{{ $siteSettings->location }}</p>
                                     @if ($siteSettings->location_detail)
@@ -323,7 +303,8 @@
                             </p>
 
                             @if ($whatsappUrl)
-                                <p class="font-mono text-xs text-primary-200">
+                                <p class="flex items-center gap-2.5 font-mono text-xs text-primary-200">
+                                    <i class="fa-brands fa-whatsapp w-4 shrink-0 text-center text-sm text-[#25D366]" aria-hidden="true"></i>
                                     <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-primary-200 transition hover:text-white hover:underline">
                                         <span>Chat lewat WhatsApp</span>
                                         <x-icon.arrow direction="up-right" />
@@ -351,9 +332,7 @@
             tabindex="-1"
             class="back-to-top fixed bottom-4 left-4 z-30 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line bg-surface/95 text-ink shadow-lg backdrop-blur-md hover:border-primary/40 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/40 sm:bottom-5 sm:left-5"
         >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m-6 6 6-6 6 6" />
-            </svg>
+            <i class="fa-solid fa-arrow-up text-sm" aria-hidden="true"></i>
         </button>
 
         {{-- Floating Support Mini-Widget & WhatsApp CTA Stack --}}
@@ -382,9 +361,7 @@
                                 aria-label="Tutup jendela Live Support"
                                 class="cursor-pointer rounded-lg p-1 text-primary-200 transition hover:bg-white/10 hover:text-white"
                             >
-                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12" />
-                                </svg>
+                                <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
                             </button>
                         </div>
 
@@ -471,9 +448,7 @@
                         class="group inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-sm font-medium text-ink shadow-lg transition hover:-translate-y-0.5 hover:border-primary/40 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/40 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-2.5"
                     >
                         <span class="relative flex h-7 w-7 items-center justify-center rounded-full bg-primary text-white sm:h-6 sm:w-6">
-                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                            </svg>
+                            <i class="fa-solid fa-comments text-xs" aria-hidden="true"></i>
                             @if ($floatingSupportAgentsCount > 0)
                                 <span class="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-success"></span>
                             @endif
@@ -491,9 +466,7 @@
                         class="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-primary text-sm font-medium text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary/40 sm:h-auto sm:w-auto sm:gap-2.5 sm:px-4 sm:py-3"
                     >
                         <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#25D366] text-white sm:h-6 sm:w-6">
-                            <svg class="h-4 w-4 sm:h-3.5 sm:w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.75 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.46-8.42ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.91-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7.01c0 5.46-4.45 9.87-9.9 9.87Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
-                            </svg>
+                            <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
                         </span>
                         <span class="hidden sm:inline">Tanya via WhatsApp</span>
                     </a>

@@ -29,7 +29,7 @@
 
                 <p
                     style="--hero-i: 1;"
-                    class="hero-stagger mt-3.5 font-mono text-xs font-medium tracking-wide text-primary-700 sm:text-sm"
+                    class="hero-stagger mt-3.5 font-mono text-xs font-semibold tracking-wide text-primary-700 sm:text-sm"
                 >
                     {{ $siteSettings->services_line }}
                 </p>
@@ -45,6 +45,24 @@
 
                 <div
                     style="--hero-i: 3;"
+                    class="hero-stagger mt-5 flex flex-wrap items-center gap-2"
+                >
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3 py-1 font-mono text-[11px] text-ink">
+                        <i class="fa-solid fa-file-lines text-primary" aria-hidden="true"></i>
+                        <span>Penawaran tertulis</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3 py-1 font-mono text-[11px] text-ink">
+                        <i class="fa-regular fa-clock text-primary" aria-hidden="true"></i>
+                        <span>Estimasi waktu jelas</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3 py-1 font-mono text-[11px] text-ink">
+                        <i class="fa-solid fa-comments text-primary" aria-hidden="true"></i>
+                        <span>Gratis diskusi awal</span>
+                    </span>
+                </div>
+
+                <div
+                    style="--hero-i: 4;"
                     class="hero-stagger mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center"
                 >
                     <a
@@ -64,7 +82,7 @@
                 </div>
 
                 <div
-                    style="--hero-i: 4;"
+                    style="--hero-i: 5;"
                     class="hero-stagger mt-10 hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted sm:inline-flex"
                 >
                     <a href="#capabilities" class="inline-flex items-center gap-2 transition hover:text-primary">
@@ -97,10 +115,7 @@
         <div class="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
             <div data-reveal="up" class="flex flex-col justify-between gap-4 md:flex-row md:items-end md:gap-6">
                 <div>
-                    <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
-                        Layanan
-                    </p>
-                    <h2 class="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                    <h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                         {{ $siteSettings->capabilities_heading }}
                     </h2>
                 </div>
@@ -111,9 +126,23 @@
                 @endif
             </div>
 
+            @php
+                $capabilityIcons = [
+                    'fa-solid fa-globe',
+                    'fa-solid fa-pen-nib',
+                    'fa-solid fa-mobile-screen-button',
+                    'fa-solid fa-palette',
+                    'fa-solid fa-laptop-code',
+                    'fa-solid fa-gears',
+                ];
+            @endphp
+
             {{-- Interactive Expandable Capabilities (Revealed on Hover / Tap) --}}
             <div data-reveal-group data-capability-list class="mt-8 space-y-3 sm:mt-10 sm:space-y-3.5">
                 @foreach ($capabilities as $item)
+                    @php
+                        $capIcon = $capabilityIcons[$loop->index % count($capabilityIcons)];
+                    @endphp
                     <button
                         type="button"
                         data-reveal="up"
@@ -122,26 +151,29 @@
                         class="capability-row block w-full p-5 text-left focus:outline-none focus:ring-2 focus:ring-white/40 sm:p-6"
                     >
                         <div class="flex items-center justify-between gap-4">
-                            <div class="flex items-baseline gap-4">
-                                <span class="cap-num font-mono text-sm font-semibold tabular-nums">
-                                    {{ $item['num'] }}
+                            <div class="flex items-center gap-3.5 sm:gap-4">
+                                <span class="cap-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-sm" aria-hidden="true">
+                                    <i class="{{ $capIcon }}"></i>
                                 </span>
-                                <h3 class="text-lg font-semibold tracking-tight sm:text-xl">
-                                    {{ $item['title'] }}
-                                </h3>
+                                <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
+                                    <span class="cap-num font-mono text-xs font-semibold tabular-nums sm:text-sm">
+                                        {{ $item['num'] }}
+                                    </span>
+                                    <h3 class="text-base font-semibold tracking-tight sm:text-xl">
+                                        {{ $item['title'] }}
+                                    </h3>
+                                </div>
                             </div>
 
                             <span class="cap-plus inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-current/20" aria-hidden="true">
-                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" d="M12 5v14M5 12h14" />
-                                </svg>
+                                <i class="fa-solid fa-plus text-xs"></i>
                             </span>
                         </div>
 
                         <div class="cap-body">
                             <div class="cap-body-inner">
                                 <div class="mt-4 grid grid-cols-1 gap-4 border-t border-line/80 pt-4 lg:grid-cols-12 lg:items-center lg:gap-6">
-                                    <p class="cap-desc text-sm leading-relaxed lg:col-span-8 lg:pl-9">
+                                    <p class="cap-desc text-sm leading-relaxed lg:col-span-8 lg:pl-14">
                                         {{ $item['description'] }}
                                     </p>
 
@@ -161,8 +193,7 @@
                 @endforeach
             </div>
 
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-[11px] text-primary-200/75">
-                <p>Klik layanan untuk melihat detailnya.</p>
+            <div class="mt-4 flex justify-end font-mono text-[11px] text-primary-200/85">
                 <a href="{{ route('public.services.index') }}" class="inline-flex items-center gap-1.5 font-semibold text-primary-100 underline-offset-2 transition hover:text-white hover:underline">
                     <span>Lihat semua paket layanan</span>
                     <x-icon.arrow />
@@ -190,10 +221,7 @@
             <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
                 <div data-reveal="up" class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
-                        <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                            Paket
-                        </p>
-                        <h2 class="mt-2 max-w-xl text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                        <h2 class="max-w-xl text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                             Empat titik masuk. Pilih yang paling dekat dengan kebutuhan Anda.
                         </h2>
                     </div>
@@ -209,6 +237,12 @@
                         'aplikasi-profesional' => 'Perusahaan, tim operasional',
                         'vendor' => 'Vendor tetap, tambah kapasitas',
                     ];
+                    $packageIcons = [
+                        'bantuan-tugas' => 'fa-solid fa-screwdriver-wrench',
+                        'desain-brand' => 'fa-solid fa-palette',
+                        'aplikasi-profesional' => 'fa-solid fa-laptop-code',
+                        'vendor' => 'fa-solid fa-handshake',
+                    ];
                 @endphp
 
                 <div data-reveal-group class="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-12">
@@ -219,6 +253,7 @@
                             $includes = array_values((array) ($packageCopy['includes'] ?? []));
                             $timeline = (string) ($packageCopy['timeline'] ?? '');
                             $cta = (string) ($packageCopy['cta'] ?? 'Pesan paket ini');
+                            $packageIcon = $packageIcons[$package['value']] ?? 'fa-solid fa-cubes';
                         @endphp
 
                         <article
@@ -240,15 +275,16 @@
                                     <path fill="none" stroke="#eff3f2" stroke-width="1" d="M0,112 C100,88 190,118 280,102 C340,92 375,100 400,94" />
                                 </svg>
                                 <div class="relative flex h-full items-center justify-between px-4 {{ $isFeaturedPackage ? 'lg:flex-col lg:items-start lg:justify-between lg:p-8' : '' }}">
-                                    <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-200 {{ $isFeaturedPackage ? 'rounded-full border border-primary-300/40 bg-primary-900/70 px-3 py-1 text-white' : '' }}">
+                                    <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-200 {{ $isFeaturedPackage ? 'rounded-full border border-primary-300/40 bg-primary-900/70 px-3 py-1 text-white' : '' }}">
                                         @if ($isFeaturedPackage)
-                                            Best Seller
+                                            <i class="fa-solid fa-star text-[10px] text-amber-300" aria-hidden="true"></i>
+                                            <span>Best Seller</span>
                                         @else
-                                            Paket {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
+                                            <span>Paket {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                                         @endif
                                     </span>
-                                    <span class="font-mono text-xl font-bold tracking-tight text-white/85 {{ $isFeaturedPackage ? 'lg:text-5xl' : '' }}" aria-hidden="true">
-                                        {{ mb_strtoupper(mb_substr($package['label'], 0, 2)) }}<span class="text-primary-300">.</span>
+                                    <span class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white backdrop-blur-xs {{ $isFeaturedPackage ? 'h-10 w-10 text-base lg:h-16 lg:w-16 lg:rounded-2xl lg:text-2xl' : 'h-10 w-10 text-base' }}" aria-hidden="true">
+                                        <i class="{{ $packageIcon }}"></i>
                                     </span>
                                 </div>
                             </div>
@@ -263,7 +299,7 @@
 
                                 @if (! empty($fitSummary[$package['value']] ?? null))
                                     <p class="mt-2 font-mono text-xs leading-relaxed text-ink-muted">
-                                        Cocok untuk: <span class="font-medium text-ink">{{ $fitSummary[$package['value']] }}</span>
+                                        Cocok untuk: <span class="text-ink">{{ $fitSummary[$package['value']] }}</span>
                                     </p>
                                 @endif
 
@@ -275,9 +311,7 @@
                                         <ul class="mt-2 space-y-2 text-sm leading-relaxed text-ink">
                                             @foreach ($includes as $item)
                                                 <li class="flex items-start gap-2">
-                                                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6" />
-                                                    </svg>
+                                                    <i class="fa-solid fa-circle-check mt-1 shrink-0 text-xs text-primary" aria-hidden="true"></i>
                                                     <span>{{ $item }}</span>
                                                 </li>
                                             @endforeach
@@ -288,7 +322,7 @@
                                 <div class="mt-auto pt-4">
                                     @if ($timeline !== '')
                                         <p class="mb-2.5 border-t border-line pt-2.5 font-mono text-xs leading-relaxed text-ink-muted">
-                                            Estimasi waktu: <span class="font-medium text-ink">{{ $timeline }}</span>
+                                            Estimasi waktu: <span class="text-ink">{{ $timeline }}</span>
                                         </p>
                                     @endif
 
@@ -302,7 +336,7 @@
 
                                     <a
                                         href="{{ route('public.services.show', ['package' => $package['value']]) }}"
-                                        class="mt-2.5 inline-flex w-full items-center justify-center gap-1 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
+                                        class="mt-2.5 inline-flex w-full items-center justify-center gap-1 font-mono text-xs font-semibold text-ink-muted transition hover:text-primary"
                                     >
                                         <span>Detail lengkap paket</span>
                                         <x-icon.arrow />
@@ -312,36 +346,6 @@
                         </article>
                     @endforeach
                 </div>
-
-                <div class="mt-6 flex flex-col items-start justify-end gap-3 border-t border-line pt-5 sm:flex-row sm:items-center">
-                    <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                        <a
-                            href="{{ route('public.services.index') }}"
-                            class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
-                        >
-                            <span>Pelajari lebih detail</span>
-                            <x-icon.arrow />
-                        </a>
-                        <a
-                            href="{{ route('public.orders.create') }}"
-                            class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
-                        >
-                            <span>Belum yakin? Ceritakan kebutuhan Anda</span>
-                            <x-icon.arrow />
-                        </a>
-                        @if ($whatsappUrl)
-                            <a
-                                href="{{ $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat tentang paket layanan Loftide.') }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
-                            >
-                                <span>Tanya cepat via WhatsApp</span>
-                                <x-icon.arrow direction="up-right" />
-                            </a>
-                        @endif
-                    </div>
-                </div>
             </div>
         </section>
     @endif
@@ -350,10 +354,7 @@
     <section id="work" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-24 lg:px-8">
         <div data-reveal="up" class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-                <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                    Karya Pilihan
-                </p>
-                <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                     Pengalaman digital terbaru yang sudah kami luncurkan.
                 </h2>
             </div>
@@ -379,22 +380,18 @@
                         data-project-carousel-previous
                         aria-label="Lihat karya sebelumnya"
                         aria-controls="featured-projects-carousel"
-                        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-primary-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-primary-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
                     >
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m15 18-6-6 6-6" />
-                        </svg>
+                        <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
                     </button>
                     <button
                         type="button"
                         data-project-carousel-next
                         aria-label="Lihat karya berikutnya"
                         aria-controls="featured-projects-carousel"
-                        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-primary-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-primary-300 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
                     >
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
-                        </svg>
+                        <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
                     </button>
                 </div>
 
@@ -491,10 +488,7 @@
     <section id="blog" class="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-24 lg:px-8">
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
             <div data-reveal="left" class="lg:col-span-4">
-                <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                    Jurnal &amp; Catatan
-                </p>
-                <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                     Catatan lapangan dari tim desain &amp; engineering kami.
                 </h2>
                 <p class="mt-3 text-sm leading-relaxed text-ink-muted">
@@ -568,10 +562,7 @@
                 {{-- Left 5 Columns: Engagement Info --}}
                 <div class="flex flex-col justify-between border-b border-line bg-primary p-5 text-white sm:p-8 lg:col-span-5 lg:border-r lg:border-b-0 lg:p-10">
                     <div>
-                        <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
-                            Mulai Proyek
-                        </p>
-                        <h2 class="mt-3 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
+                        <h2 class="text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
                             {{ $siteSettings->contact_heading }}
                         </h2>
                         @if ($siteSettings->contact_description)
@@ -598,10 +589,7 @@
 
                     <div class="mt-8 space-y-3 border-t border-white/15 pt-6 text-xs text-primary-200">
                         <div class="flex items-start gap-2.5">
-                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11Z" />
-                                <circle cx="12" cy="10" r="2.5" />
-                            </svg>
+                            <i class="fa-solid fa-location-dot mt-1 w-4 shrink-0 text-center text-xs text-primary-300" aria-hidden="true"></i>
                             <div>
                                 <p class="font-medium text-white">{{ $siteSettings->location }}</p>
                                 @if ($siteSettings->location_detail)
@@ -618,8 +606,9 @@
                                     href="{{ $whatsappUrl }}"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    class="inline-flex items-center gap-1 text-white underline underline-offset-2"
+                                    class="inline-flex items-center gap-1.5 text-white underline underline-offset-2"
                                 >
+                                    <i class="fa-brands fa-whatsapp text-sm text-[#25D366]" aria-hidden="true"></i>
                                     <span>WhatsApp</span>
                                     <x-icon.arrow direction="up-right" />
                                 </a>
@@ -786,10 +775,7 @@
 
             <div class="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                 <div class="max-w-2xl">
-                    <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
-                        Mulai Pesanan
-                    </p>
-                    <h2 class="mt-2 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
+                    <h2 class="text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
                         {{ $siteSettings->contact_heading }}
                     </h2>
                     @if ($siteSettings->contact_description)
@@ -797,9 +783,6 @@
                             {{ $siteSettings->contact_description }}
                         </p>
                     @endif
-                    <p class="mt-3 font-mono text-xs text-primary-200/90">
-                        Isi form pesanan untuk dapat kode referensi &amp; penawaran tertulis, atau tanya cepat dulu lewat WhatsApp.
-                    </p>
                 </div>
 
                 <div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
@@ -817,6 +800,7 @@
                             rel="noopener noreferrer"
                             class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-white/20 sm:w-auto"
                         >
+                            <i class="fa-brands fa-whatsapp text-base text-[#25D366]" aria-hidden="true"></i>
                             <span>Tanya via WhatsApp</span>
                             <x-icon.arrow direction="up-right" />
                         </a>

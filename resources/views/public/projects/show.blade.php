@@ -59,6 +59,7 @@
                             rel="noopener noreferrer"
                             class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
                         >
+                            <i class="fa-brands fa-github text-sm" aria-hidden="true"></i>
                             <span>Lihat Repository</span>
                             <x-icon.arrow direction="up-right" />
                         </a>

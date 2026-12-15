@@ -16,7 +16,7 @@
         <header class="mt-6">
             <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs text-ink-muted">
                 @if ($post->category)
-                    <span class="rounded-md border border-primary-200 bg-primary-soft px-2 py-0.5 font-medium text-primary-800">
+                    <span class="rounded-md border border-primary-200 bg-primary-soft px-2 py-0.5 text-primary-800">
                         {{ $post->category }}
                     </span>
                 @endif
@@ -25,7 +25,7 @@
                 <span class="tabular-nums">{{ $post->reading_time_minutes }} mnt baca</span>
                 @if ($post->author)
                     <span>&middot;</span>
-                    <span>Oleh <strong class="font-medium text-ink">{{ $post->author->name }}</strong></span>
+                    <span>Oleh <strong class="font-semibold text-ink">{{ $post->author->name }}</strong></span>
                 @endif
             </div>
 

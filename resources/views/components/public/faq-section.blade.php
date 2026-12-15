@@ -3,10 +3,6 @@
     'id' => 'faq',
 ])
 
-@php
-    $faqWhatsappUrl = $siteSettings->whatsappUrl('Halo tim Loftide, saya masih ada pertanyaan sebelum memesan layanan.');
-@endphp
-
 @if (! empty($faqs))
     <section
         id="{{ $id }}"
@@ -20,10 +16,8 @@
                             <h3 class="text-sm font-semibold leading-snug text-ink">
                                 {{ $faq['question'] }}
                             </h3>
-                            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-line text-ink-muted transition group-open:rotate-45" aria-hidden="true">
-                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" d="M12 5v14M5 12h14" />
-                                </svg>
+                            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-line text-ink-muted transition group-open:rotate-45 group-open:border-primary-300 group-open:text-primary" aria-hidden="true">
+                                <i class="fa-solid fa-plus text-xs"></i>
                             </span>
                         </summary>
                         <div class="border-t border-line px-5 pb-4 pt-3">
@@ -36,27 +30,12 @@
             </div>
 
             <div data-reveal="right" class="order-1 lg:order-2 lg:col-span-4 lg:text-right">
-                <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                    FAQ
-                </p>
-                <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                     Pertanyaan yang sering diajukan
                 </h2>
                 <p class="mt-3 text-sm leading-relaxed text-ink-muted">
                     Hal yang paling sering ditanyakan sebelum mulai bekerja sama.
                 </p>
-
-                @if ($faqWhatsappUrl)
-                    <a
-                        href="{{ $faqWhatsappUrl }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="mt-5 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary transition hover:text-primary-hover"
-                    >
-                        <span>Masih ada pertanyaan? Tanya via WhatsApp</span>
-                        <x-icon.arrow direction="up-right" />
-                    </a>
-                @endif
             </div>
         </div>
     </section>
