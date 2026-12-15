@@ -140,9 +140,9 @@ jobs:
           if [ -n "$remote_head" ]; then
             git fetch prod refs/heads/main:refs/remotes/prod/main
             prod_commit="$(git rev-parse refs/remotes/prod/main)"
-            deploy_commit="$(git commit-tree "$tree" -p "$SOURCE_SHA" -p "$prod_commit" -m "build: deploy $SOURCE_SHA")"
+            deploy_commit="$(git commit-tree "$tree" -p "$prod_commit" -m "build: deploy $SOURCE_SHA")"
           else
-            deploy_commit="$(git commit-tree "$tree" -p "$SOURCE_SHA" -m "build: deploy $SOURCE_SHA")"
+            deploy_commit="$(git commit-tree "$tree" -m "build: deploy $SOURCE_SHA")"
           fi
 
           git push prod "$deploy_commit:refs/heads/main"
