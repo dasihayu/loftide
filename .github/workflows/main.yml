@@ -81,44 +81,54 @@ jobs:
           name: production-assets
           path: public/build
 
-      - name: Configure production SSH
+      - name: Deploy to production
         env:
           PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+          PROD_SSH_KEY_PASSPHRASE: ${{ secrets.PROD_SSH_KEY_PASSPHRASE }}
           PROD_SSH_KNOWN_HOSTS: ${{ secrets.PROD_SSH_KNOWN_HOSTS }}
+          SOURCE_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           if [ -z "$PROD_HOST" ] || [ -z "$PROD_PORT" ] || [ -z "$PROD_USER" ]; then
             echo "::error::Set PROD_HOST, PROD_PORT, and PROD_USER in GitHub Actions variables."
             exit 1
           fi
-          if [ -z "$PROD_SSH_PRIVATE_KEY" ] || [ -z "$PROD_SSH_KNOWN_HOSTS" ]; then
-            echo "::error::Set PROD_SSH_PRIVATE_KEY and PROD_SSH_KNOWN_HOSTS in GitHub Actions secrets."
+          if [ -z "$PROD_SSH_PRIVATE_KEY" ] || [ -z "$PROD_SSH_KEY_PASSPHRASE" ] || [ -z "$PROD_SSH_KNOWN_HOSTS" ]; then
+            echo "::error::Set PROD_SSH_PRIVATE_KEY, PROD_SSH_KEY_PASSPHRASE, and PROD_SSH_KNOWN_HOSTS in GitHub Actions secrets."
             exit 1
           fi
 
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$PROD_SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$PROD_SSH_PRIVATE_KEY" > ~/.ssh/prod_deploy_key
+          chmod 600 ~/.ssh/prod_deploy_key
           printf '%s\n' "$PROD_SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
+
+          cat > ~/.ssh/askpass <<'EOF'
+          #!/bin/sh
+          printf '%s\n' "$PROD_SSH_KEY_PASSPHRASE"
+          EOF
+          chmod 700 ~/.ssh/askpass
+          eval "$(ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null 2>&1 || true' EXIT
+          export SSH_ASKPASS="$HOME/.ssh/askpass"
+          export SSH_ASKPASS_REQUIRE=force
+          export DISPLAY="${DISPLAY:-:0}"
+          ssh-add ~/.ssh/prod_deploy_key
+
           cat > ~/.ssh/config <<EOF
           Host loftide-production
             HostName ${PROD_HOST}
             Port ${PROD_PORT}
             User ${PROD_USER}
-            IdentityFile ~/.ssh/id_ed25519
-            IdentitiesOnly yes
             HostKeyAlias [loftide.com]:${PROD_PORT}
             StrictHostKeyChecking yes
             UserKnownHostsFile ~/.ssh/known_hosts
+            PreferredAuthentications publickey
+            PasswordAuthentication no
+            KbdInteractiveAuthentication no
           EOF
           chmod 600 ~/.ssh/config
-
-      - name: Push deployment commit to production
-        env:
-          SOURCE_SHA: ${{ github.sha }}
-        run: |
-          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add prod "ssh://loftide-production/home/${PROD_USER}/loftide.com"
