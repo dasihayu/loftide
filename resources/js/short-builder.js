@@ -322,13 +322,13 @@ function initShortBuilder() {
                 };
             }
             if (previewUrlBar) {
-                previewUrlBar.textContent = `short.loftide.id/buy/${previewProduct?.slug || 'produk'}`;
+                previewUrlBar.textContent = `short.loftide.com/buy/${previewProduct?.slug || 'produk'}`;
             }
             previewHost.innerHTML = renderCheckoutPreview(previewProduct);
         } else {
             const path = page.isHome ? '' : `/${page.rawSlug || page.slug}`;
             if (previewUrlBar) {
-                previewUrlBar.textContent = `short.loftide.id${path}`;
+                previewUrlBar.textContent = `short.loftide.com${path}`;
             }
             previewHost.innerHTML = renderShortPagePreview(page, productsBySlug, state.pages, state.previewUi);
         }
@@ -652,7 +652,7 @@ function initShortBuilder() {
                         <div>
                             <label class="${fieldLabelCls}">Slug URL</label>
                             <div class="flex h-11 items-center rounded-xl border border-line bg-surface-subtle px-3">
-                                <span class="font-mono text-xs text-ink-muted">short.loftide.id/</span>
+                                <span class="font-mono text-xs text-ink-muted">short.loftide.com/</span>
                                 <input type="text" data-page-field="rawSlug" value="${escapeHtml(page.rawSlug || '')}" class="w-full bg-transparent font-mono text-xs font-bold text-ink outline-none" />
                             </div>
                         </div>
@@ -1441,7 +1441,7 @@ function initShortBuilder() {
                 <div class="rounded-2xl border border-line bg-surface p-5">
                     <p class="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted">Preview Tampilan Google</p>
                     <div class="mt-3 rounded-xl border border-line bg-surface-subtle/50 p-4">
-                        <p class="font-mono text-xs text-emerald-700">https://short.loftide.id${escapeHtml(path)}</p>
+                        <p class="font-mono text-xs text-emerald-700">https://short.loftide.com${escapeHtml(path)}</p>
                         <p class="mt-1 text-base font-semibold text-blue-700" data-seo-preview-title>${escapeHtml(seo.title || page.title)}</p>
                         <p class="mt-1 text-xs leading-relaxed text-ink-muted" data-seo-preview-desc>${escapeHtml(seo.description || page.profile?.bio || '')}</p>
                     </div>
@@ -1553,7 +1553,7 @@ function initShortBuilder() {
                     <div class="w-full overflow-hidden rounded-[34px] border-[7px] border-zinc-900 bg-zinc-900 shadow-2xl transition-all duration-200" style="max-width:${isDesktop ? '500px' : '375px'}">
                         <div class="flex items-center justify-between bg-zinc-900 px-4 py-2 text-[11px] text-zinc-300">
                             <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-                            <span data-preview-url class="truncate font-mono text-[10px] text-zinc-300">short.loftide.id</span>
+                            <span data-preview-url class="truncate font-mono text-[10px] text-zinc-300">short.loftide.com</span>
                             <span class="font-mono text-[9px] uppercase text-zinc-500">Live</span>
                         </div>
                         <div data-preview-canvas class="h-[670px] overflow-y-auto bg-white"></div>
@@ -1586,7 +1586,7 @@ function initShortBuilder() {
                         <div>
                             <label class="${fieldLabelCls}">Slug URL</label>
                             <div class="flex h-11 items-center rounded-xl border border-line bg-surface-subtle px-3">
-                                <span class="font-mono text-xs text-ink-muted">short.loftide.id/</span>
+                                <span class="font-mono text-xs text-ink-muted">short.loftide.com/</span>
                                 <input type="text" name="slug" required placeholder="promo-ramadhan" class="w-full bg-transparent font-mono text-xs font-bold text-ink outline-none" />
                             </div>
                         </div>

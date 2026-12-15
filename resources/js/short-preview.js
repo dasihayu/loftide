@@ -369,7 +369,7 @@ export function renderShortPagePreview(page, productsBySlug, allPages, uiState =
     const isBrutalist = theme.buttonStyle === 'brutalist';
     const hasBanner = Boolean(profile.banner);
     const shortPath = page.isHome ? '' : `/${page.rawSlug || page.slug}`;
-    const shortDisplayUrl = `short.loftide.id${shortPath}`;
+    const shortDisplayUrl = `short.loftide.com${shortPath}`;
 
     const stats = Array.isArray(profile.stats) ? profile.stats.filter((s) => s.label || s.value) : [];
     const socials = Array.isArray(profile.socials) ? profile.socials.filter((s) => s.url) : [];
