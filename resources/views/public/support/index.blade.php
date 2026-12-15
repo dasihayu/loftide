@@ -6,6 +6,7 @@
 <x-layouts.public
     :title="'Live Support — ' . $siteSettings->site_name"
     :metaDescription="'Buka tiket support langsung dengan ' . $siteSettings->site_name . ' hanya dengan email dan nomor telepon. Tanpa perlu akun.'"
+    :canonical="route('support.index')"
 >
     <section class="border-b border-line bg-surface">
         <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">

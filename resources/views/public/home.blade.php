@@ -3,11 +3,17 @@
     $contactSocials = $siteSettings->socialLinks();
     $whatsappUrl = $siteSettings->whatsappUrl();
     $primaryCtaUrl = $siteSettings->contact_form_enabled ? '#contact' : route('public.orders.create');
+    $homeSchemas = [
+        \App\Support\SeoSchema::organization($siteSettings),
+        \App\Support\SeoSchema::website($siteSettings),
+    ];
 @endphp
 
 <x-layouts.public
     :title="$siteSettings->meta_title"
     :metaDescription="$siteSettings->meta_description"
+    :canonical="route('home')"
+    :schemas="$homeSchemas"
 >
     {{-- Hero Section with Staggered Entrance & Animated Ocean Horizon --}}
     <section class="relative overflow-hidden bg-surface pt-10 sm:pt-20">
@@ -418,6 +424,10 @@
                                     <img
                                         src="{{ $project->coverImageUrl() }}"
                                         alt="{{ $project->title }}"
+                                        width="800"
+                                        height="500"
+                                        loading="lazy"
+                                        decoding="async"
                                         class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                                     >
                                 @else
@@ -519,9 +529,12 @@
                                     <div class="min-w-0">
                                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-ink-muted">
                                             <span class="text-primary-700">{{ $post->category ?: 'Engineering' }}</span>
-                                            <span class="tabular-nums">
-                                                {{ ($post->published_at ?? $post->created_at)?->locale('id')->translatedFormat('j F Y') }}
-                                            </span>
+                                            @php $postDate = $post->published_at ?? $post->created_at; @endphp
+                                            @if ($postDate)
+                                                <time datetime="{{ $postDate->toDateString() }}" class="tabular-nums">
+                                                    {{ $postDate->locale('id')->translatedFormat('j F Y') }}
+                                                </time>
+                                            @endif
                                             <span class="tabular-nums">{{ $post->reading_time_minutes }} mnt baca</span>
                                         </div>
 

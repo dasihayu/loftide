@@ -212,7 +212,7 @@ class SiteSetting extends Model
             return Storage::disk('public')->url($this->logo_path);
         }
 
-        return asset('images/loftide.png');
+        return asset('images/loftide-logo.png');
     }
 
     /**
@@ -224,7 +224,7 @@ class SiteSetting extends Model
             return Storage::disk('public')->path($this->logo_path);
         }
 
-        return public_path('images/loftide.png');
+        return public_path('images/loftide-logo.png');
     }
 
     /**
@@ -236,7 +236,7 @@ class SiteSetting extends Model
             return Storage::disk('public')->url($this->favicon_path);
         }
 
-        return asset('images/loftide-white.png');
+        return asset('images/loftide-favicon.png');
     }
 
     /**
@@ -244,7 +244,7 @@ class SiteSetting extends Model
      */
     public function faviconMimeType(): string
     {
-        $path = strtolower((string) ($this->favicon_path ?: 'images/loftide-white.png'));
+        $path = strtolower((string) ($this->favicon_path ?: 'images/loftide-favicon.png'));
 
         return match (true) {
             str_ends_with($path, '.png') => 'image/png',
@@ -264,7 +264,7 @@ class SiteSetting extends Model
             return Storage::disk('public')->url($this->og_image_path);
         }
 
-        return $this->logoUrl();
+        return asset('images/og-default.png');
     }
 
     /**

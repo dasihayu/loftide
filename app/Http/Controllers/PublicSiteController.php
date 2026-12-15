@@ -112,6 +112,19 @@ class PublicSiteController extends Controller
         }
 
         $prices = SiteSetting::current()->packagePrices();
+        $otherPackages = [];
+
+        foreach (ServicePackage::cases() as $other) {
+            if ($other === ServicePackage::BelumYakin || $other === $servicePackage) {
+                continue;
+            }
+
+            $otherPackages[] = [
+                'value' => $other->value,
+                'label' => $other->label(),
+                'description' => $other->description(),
+            ];
+        }
 
         return view('public.services.show', [
             'package' => [
@@ -125,6 +138,7 @@ class PublicSiteController extends Controller
                 'excludes' => $servicePackage->excludes(),
                 'price' => trim((string) ($prices[$servicePackage->value] ?? '')),
             ],
+            'otherPackages' => $otherPackages,
         ]);
     }
 

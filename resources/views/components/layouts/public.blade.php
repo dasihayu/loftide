@@ -5,11 +5,18 @@
     'canonical' => null,
     'ogImage' => null,
     'ogType' => 'website',
+    'noindex' => false,
+    'articlePublishedTime' => null,
+    'articleModifiedTime' => null,
+    'articleSection' => null,
+    'schemas' => [],
 ])
 
 @php
     $resolvedTitle = $title ?: $siteSettings->meta_title;
-    $resolvedDescription = $metaDescription ?: ($siteSettings->meta_description ?: $siteSettings->hero_description);
+    $rawDescription = $metaDescription ?: ($siteSettings->meta_description ?: $siteSettings->hero_description);
+    $resolvedDescription = $rawDescription ? \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags((string) $rawDescription))), 160) : null;
+    $resolvedCanonical = $canonical ?: url()->current();
     $resolvedOgImage = $ogImage ?: $siteSettings->ogImageUrl();
     $whatsappUrl = $siteSettings->whatsappUrl();
     $socials = $siteSettings->socialLinks();
@@ -40,26 +47,50 @@
         @if ($resolvedDescription)
             <meta name="description" content="{{ $resolvedDescription }}">
         @endif
-        @if ($metaKeywords || $siteSettings->meta_keywords)
-            <meta name="keywords" content="{{ $metaKeywords ?: $siteSettings->meta_keywords }}">
+        <meta name="robots" content="{{ $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large' }}">
+
+        @if (! $noindex && $resolvedCanonical)
+            <link rel="canonical" href="{{ $resolvedCanonical }}">
         @endif
 
-        @if ($canonical)
-            <link rel="canonical" href="{{ $canonical }}">
-        @endif
-
+        <meta property="og:site_name" content="{{ $siteSettings->site_name }}">
+        <meta property="og:locale" content="id_ID">
         <meta property="og:title" content="{{ $resolvedTitle }}">
         @if ($resolvedDescription)
             <meta property="og:description" content="{{ $resolvedDescription }}">
         @endif
         <meta property="og:type" content="{{ $ogType }}">
+        @if (! $noindex && $resolvedCanonical)
+            <meta property="og:url" content="{{ $resolvedCanonical }}">
+        @endif
         <meta property="og:image" content="{{ $resolvedOgImage }}">
+        <meta property="og:image:alt" content="{{ $resolvedTitle }}">
+        @if ($ogType === 'article')
+            @if ($articlePublishedTime)
+                <meta property="article:published_time" content="{{ $articlePublishedTime }}">
+            @endif
+            @if ($articleModifiedTime)
+                <meta property="article:modified_time" content="{{ $articleModifiedTime }}">
+            @endif
+            @if ($articleSection)
+                <meta property="article:section" content="{{ $articleSection }}">
+            @endif
+        @endif
 
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ $resolvedTitle }}">
+        @if ($resolvedDescription)
+            <meta name="twitter:description" content="{{ $resolvedDescription }}">
+        @endif
+        <meta name="twitter:image" content="{{ $resolvedOgImage }}">
+
+        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
         <link rel="icon" type="{{ $siteSettings->faviconMimeType() }}" href="{{ $siteSettings->faviconUrl() }}">
         <link rel="apple-touch-icon" href="{{ $siteSettings->faviconUrl() }}">
 
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <x-seo.schema :schemas="$schemas" />
     </head>
     <body class="flex min-h-dvh flex-col overflow-x-clip bg-surface-subtle text-ink antialiased selection:bg-primary-100 selection:text-primary-900">
         {{-- Smart Auto-Hide Sticky Public Header --}}
@@ -70,6 +101,9 @@
                         <img
                             src="{{ $siteSettings->logoUrl() }}"
                             alt="{{ $siteSettings->site_name }} logo"
+                            width="36"
+                            height="36"
+                            decoding="async"
                             class="h-full w-full scale-125 object-contain"
                         >
                     </span>
@@ -210,6 +244,10 @@
                                 <img
                                     src="{{ $siteSettings->logoUrl() }}"
                                     alt="{{ $siteSettings->site_name }}"
+                                    width="36"
+                                    height="36"
+                                    loading="lazy"
+                                    decoding="async"
                                     class="h-full w-full scale-125 object-contain"
                                 >
                             </span>
