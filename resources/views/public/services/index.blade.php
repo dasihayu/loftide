@@ -12,19 +12,29 @@
         'vendor' => 'Vendor tetap, tambah kapasitas',
     ];
 
+    $packageIcons = [
+        'bantuan-tugas' => 'fa-solid fa-screwdriver-wrench',
+        'desain-brand' => 'fa-solid fa-palette',
+        'aplikasi-profesional' => 'fa-solid fa-laptop-code',
+        'vendor' => 'fa-solid fa-handshake',
+    ];
+
     $flowSteps = [
         [
             'num' => '01',
+            'icon' => 'fa-solid fa-paper-plane',
             'title' => 'Kirim kebutuhan',
             'description' => 'Isi form pesanan dengan tujuan, perkiraan anggaran, dan target waktu. Brief belum lengkap juga tidak masalah.',
         ],
         [
             'num' => '02',
+            'icon' => 'fa-solid fa-comments',
             'title' => 'Diskusi lingkup',
             'description' => 'Kami hubungi Anda untuk memastikan batas pekerjaan, tenggat, dan hal yang tidak termasuk.',
         ],
         [
             'num' => '03',
+            'icon' => 'fa-solid fa-file-lines',
             'title' => 'Penawaran dan mulai',
             'description' => 'Anda menerima rincian tertulis berisi penawaran, jadwal, dan hasil yang akan diserahkan sebelum pekerjaan dimulai.',
         ],
@@ -47,11 +57,7 @@
 
         <div class="relative mx-auto max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-16 sm:pb-14 lg:px-8">
             <div class="max-w-3xl">
-                <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                    Paket &amp; Layanan
-                </p>
-
-                <h1 class="mt-4 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:text-5xl sm:leading-[1.06]">
+                <h1 class="text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:text-5xl sm:leading-[1.06]">
                     Pilih cara kami bekerja sama dengan Anda.
                 </h1>
 
@@ -59,6 +65,20 @@
                     Empat paket untuk empat kebutuhan yang berbeda, dari bantuan cepat sampai tim yang bekerja bersama Anda setiap bulan. Setiap paket punya lingkup yang jelas, jadi Anda tahu apa yang dikerjakan dan kapan selesai.
                 </p>
 
+                <div class="mt-5 flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3 py-1 font-mono text-[11px] text-ink">
+                        <i class="fa-solid fa-shield-halved text-primary" aria-hidden="true"></i>
+                        <span>Lingkup transparan</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3 py-1 font-mono text-[11px] text-ink">
+                        <i class="fa-solid fa-file-lines text-primary" aria-hidden="true"></i>
+                        <span>Penawaran tertulis sebelum mulai</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-subtle px-3 py-1 font-mono text-[11px] text-ink">
+                        <i class="fa-regular fa-clock text-primary" aria-hidden="true"></i>
+                        <span>Estimasi waktu terukur</span>
+                    </span>
+                </div>
 
                 <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
                     <a
@@ -66,14 +86,14 @@
                         class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 sm:w-auto"
                     >
                         <span>Ajukan Kebutuhan</span>
-                        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                        <x-icon.arrow class="btn-arrow" />
                     </a>
                     <a
                         href="#paket"
                         class="btn-sweep btn-sweep-outline inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium sm:w-auto"
                     >
                         <span>Bandingkan Paket</span>
-                        <span class="btn-arrow" aria-hidden="true">&darr;</span>
+                        <x-icon.arrow direction="down" class="btn-arrow" />
                     </a>
                 </div>
             </div>
@@ -85,10 +105,7 @@
         <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
             <div class="mb-8 flex flex-col justify-between gap-4 sm:mb-10 sm:flex-row sm:items-end">
                 <div>
-                    <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                        Pilih Paket
-                    </p>
-                    <h2 class="mt-2 max-w-xl text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+                    <h2 class="max-w-xl text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                         Temukan layanan yang sesuai kebutuhan Anda.
                     </h2>
                 </div>
@@ -102,6 +119,7 @@
                 @php
                     $isFeaturedPackage = $package['value'] === 'bantuan-tugas';
                     $includes = $package['includes'] ?? [];
+                    $packageIcon = $packageIcons[$package['value']] ?? 'fa-solid fa-cubes';
                 @endphp
 
                 <article
@@ -121,15 +139,16 @@
                             <path fill="none" stroke="#eff3f2" stroke-width="1" d="M0,112 C100,88 190,118 280,102 C340,92 375,100 400,94" />
                         </svg>
                         <div class="relative flex h-full items-center justify-between px-4 {{ $isFeaturedPackage ? 'lg:flex-col lg:items-start lg:justify-between lg:p-8' : '' }}">
-                            <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-200 {{ $isFeaturedPackage ? 'rounded-full border border-primary-300/40 bg-primary-900/70 px-3 py-1 text-white' : '' }}">
+                            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-200 {{ $isFeaturedPackage ? 'rounded-full border border-primary-300/40 bg-primary-900/70 px-3 py-1 text-white' : '' }}">
                                 @if ($isFeaturedPackage)
-                                    Best Seller
+                                    <i class="fa-solid fa-star text-[10px] text-amber-300" aria-hidden="true"></i>
+                                    <span>Best Seller</span>
                                 @else
-                                    Paket {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}
+                                    <span>Paket {{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                                 @endif
                             </span>
-                            <span class="font-mono text-xl font-bold tracking-tight text-white/85 {{ $isFeaturedPackage ? 'lg:text-5xl' : '' }}" aria-hidden="true">
-                                {{ mb_strtoupper(mb_substr($package['label'], 0, 2)) }}<span class="text-primary-300">.</span>
+                            <span class="inline-flex items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white backdrop-blur-xs {{ $isFeaturedPackage ? 'h-10 w-10 text-base lg:h-16 lg:w-16 lg:rounded-2xl lg:text-2xl' : 'h-10 w-10 text-base' }}" aria-hidden="true">
+                                <i class="{{ $packageIcon }}"></i>
                             </span>
                         </div>
                     </div>
@@ -144,7 +163,7 @@
 
                         @if (! empty($fitSummary[$package['value']] ?? null))
                             <p class="mt-2 font-mono text-xs leading-relaxed text-ink-muted">
-                                Cocok untuk: <span class="font-medium text-ink">{{ $fitSummary[$package['value']] }}</span>
+                                Cocok untuk: <span class="text-ink">{{ $fitSummary[$package['value']] }}</span>
                             </p>
                         @endif
 
@@ -156,9 +175,7 @@
                                 <ul class="mt-2 space-y-2 text-sm leading-relaxed text-ink">
                                     @foreach ($includes as $item)
                                         <li class="flex items-start gap-2">
-                                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6" />
-                                            </svg>
+                                            <i class="fa-solid fa-circle-check mt-1 shrink-0 text-xs text-primary" aria-hidden="true"></i>
                                             <span>{{ $item }}</span>
                                         </li>
                                     @endforeach
@@ -169,7 +186,7 @@
                         <div class="mt-auto pt-5">
                             @if (! empty($package['timeline']))
                                 <p class="mb-2.5 border-t border-line pt-2.5 font-mono text-xs leading-relaxed text-ink-muted">
-                                    Estimasi waktu: <span class="font-medium text-ink">{{ $package['timeline'] }}</span>
+                                    Estimasi waktu: <span class="text-ink">{{ $package['timeline'] }}</span>
                                 </p>
                             @endif
 
@@ -178,7 +195,7 @@
                                 class="btn-sweep btn-sweep-primary inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30"
                             >
                                 <span>{{ $package['cta'] }}</span>
-                                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                                <x-icon.arrow class="btn-arrow" />
                             </a>
 
                             <a
@@ -186,7 +203,7 @@
                                 class="mt-2.5 inline-flex w-full items-center justify-center gap-1 font-mono text-xs font-medium text-ink-muted transition hover:text-primary"
                             >
                                 <span>Detail lengkap paket</span>
-                                <span aria-hidden="true">&rarr;</span>
+                                <x-icon.arrow />
                             </a>
                         </div>
                     </div>
@@ -194,34 +211,38 @@
             @endforeach
             </div>
 
-            {{-- Custom Card --}}
-            <div class="mt-6 overflow-hidden rounded-2xl border border-primary-200 bg-primary-soft">
-                <div class="flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
-                    <div>
-                        <h2 class="text-lg font-semibold tracking-tight text-primary-900">
+            {{-- Custom Card (disamakan desainnya dengan CTA penutup di halaman beranda) --}}
+            <div data-reveal="scale" class="relative mt-6 overflow-hidden rounded-2xl border border-primary-700/60 bg-primary px-5 py-8 text-white shadow-sm sm:px-8 sm:py-11 lg:px-10">
+                <x-public.cta-waves />
+
+                <div class="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+                    <div class="max-w-2xl">
+                        <h2 class="text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
                             Butuh campuran?
                         </h2>
-                        <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-primary-900/80">
+                        <p class="mt-2 text-sm leading-relaxed text-primary-100/85">
                             Desain sekaligus aplikasi, atau bantuan lepas yang tidak masuk satu paket? Ceritakan kebutuhannya, kami susun penawaran yang sesuai.
                         </p>
                     </div>
-                    <div class="flex w-full shrink-0 flex-col gap-2.5 sm:w-auto sm:flex-row">
+
+                    <div class="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
                         <a
                             href="{{ route('public.orders.create', ['paket' => 'belum-yakin']) }}"
-                            class="btn-sweep btn-sweep-primary inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium sm:w-auto"
+                            class="group inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-50 sm:w-auto"
                         >
                             <span>Ceritakan Kebutuhan</span>
-                            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                            <x-icon.arrow class="transition-transform duration-200 group-hover:translate-x-1" />
                         </a>
                         @if ($whatsappUrl)
                             <a
                                 href="{{ $whatsappUrl }}"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-primary-300 bg-surface px-4 py-2.5 text-sm font-medium text-primary-900 transition hover:border-primary hover:text-primary sm:w-auto"
+                                class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-white/20 sm:w-auto"
                             >
+                                <i class="fa-brands fa-whatsapp text-base text-[#25D366]" aria-hidden="true"></i>
                                 <span>Tanya via WhatsApp</span>
-                                <span aria-hidden="true">&nearr;</span>
+                                <x-icon.arrow direction="up-right" />
                             </a>
                         @endif
                     </div>
@@ -233,10 +254,7 @@
     {{-- Alur Kerja --}}
     <section class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16 lg:px-8">
         <div class="max-w-2xl">
-            <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                Alur Kerja
-            </p>
-            <h2 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
                 Tiga langkah dari kebutuhan ke pekerjaan.
             </h2>
         </div>
@@ -244,8 +262,13 @@
         <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             @foreach ($flowSteps as $step)
                 <div class="rounded-2xl border border-line bg-surface p-5">
-                    <span class="font-mono text-sm font-semibold text-primary">{{ $step['num'] }}</span>
-                    <h3 class="mt-2 text-base font-semibold text-ink">{{ $step['title'] }}</h3>
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-primary-200 bg-primary-soft text-sm text-primary" aria-hidden="true">
+                            <i class="{{ $step['icon'] }}"></i>
+                        </span>
+                        <span class="font-mono text-xs font-semibold text-primary-600">{{ $step['num'] }}</span>
+                    </div>
+                    <h3 class="mt-4 text-base font-semibold text-ink">{{ $step['title'] }}</h3>
                     <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{{ $step['description'] }}</p>
                 </div>
             @endforeach
@@ -262,10 +285,7 @@
 
             <div class="relative z-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                 <div class="max-w-2xl">
-                    <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-200">
-                        Langkah Pertama
-                    </p>
-                    <h2 class="mt-2 text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
+                    <h2 class="text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl">
                         Ceritakan kebutuhan Anda, kami bantu tentukan paketnya.
                     </h2>
                     <p class="mt-2 text-sm leading-relaxed text-primary-100/85">
@@ -279,7 +299,7 @@
                         class="group inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-medium text-primary shadow-sm transition hover:-translate-y-0.5 hover:bg-primary-50 md:w-auto"
                     >
                         <span>Ajukan Kebutuhan</span>
-                        <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                        <x-icon.arrow class="transition-transform duration-200 group-hover:translate-x-1" />
                     </a>
                     @if ($whatsappUrl)
                         <a
@@ -288,8 +308,9 @@
                             rel="noopener noreferrer"
                             class="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-white/20 md:w-auto"
                         >
+                            <i class="fa-brands fa-whatsapp text-base text-[#25D366]" aria-hidden="true"></i>
                             <span>Tanya via WhatsApp</span>
-                            <span aria-hidden="true">&nearr;</span>
+                            <x-icon.arrow direction="up-right" />
                         </a>
                     @endif
                 </div>

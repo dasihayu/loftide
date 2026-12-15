@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -85,6 +86,11 @@
         width: 0;
         height: 0;
     }
+}
+
+/* Improve readability of small monospace labels, metadata, and badges */
+.font-mono:not(.font-bold):not(.font-extrabold):not(.font-black) {
+    font-weight: 600;
 }
 
 .loftide-prose:empty::before {
@@ -195,6 +201,7 @@
     padding: 0.125rem 0.375rem;
     font-family: var(--font-mono);
     font-size: 0.8em;
+    font-weight: 600;
     color: var(--color-primary-800);
 }
 
@@ -414,6 +421,33 @@
     transform: translate3d(0, -100%, 0);
 }
 
+.public-header.is-scrolled {
+    border-bottom-color: color-mix(in srgb, var(--color-line) 90%, transparent);
+}
+
+/* Floating Back-to-Top Button */
+.back-to-top {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 12px, 0);
+    transition:
+        opacity 0.28s var(--ease-loftide),
+        transform 0.28s var(--ease-loftide),
+        border-color 0.24s var(--ease-loftide),
+        color 0.24s var(--ease-loftide),
+        background-color 0.24s var(--ease-loftide);
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+}
+
+.back-to-top.is-visible:hover {
+    transform: translate3d(0, -2px, 0);
+}
+
 /* Scroll-Triggered Unblur Reveal */
 html.has-reveal-ready [data-reveal] {
     opacity: 0;
@@ -533,6 +567,16 @@ html.has-reveal-ready [data-reveal].is-in {
         transform var(--dur-short) var(--ease-loftide);
 }
 
+.capability-row .cap-icon {
+    border-color: rgba(239, 243, 242, 0.2);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--color-primary-100);
+    transition:
+        background-color var(--dur-micro) var(--ease-loftide),
+        border-color var(--dur-micro) var(--ease-loftide),
+        color var(--dur-micro) var(--ease-loftide);
+}
+
 .capability-row .cap-body {
     display: grid;
     grid-template-rows: 0fr;
@@ -569,6 +613,12 @@ html.has-reveal-ready [data-reveal].is-in {
     color: var(--color-primary);
 }
 
+.capability-row[aria-expanded='true'] .cap-icon {
+    border-color: var(--color-primary-200);
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
 .capability-row[aria-expanded='true'] .cap-plus {
     transform: rotate(45deg);
 }
@@ -602,6 +652,7 @@ html.has-reveal-ready [data-reveal].is-in {
     }
 
     .public-header,
+    .back-to-top,
     .btn-sweep,
     .btn-sweep::before,
     .capability-row {

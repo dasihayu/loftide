@@ -56,7 +56,7 @@
             class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-surface-muted"
         >
             <span>Lihat Situs</span>
-            <span aria-hidden="true">&nearr;</span>
+            <x-icon.arrow direction="up-right" />
         </a>
     </x-slot:actions>
 

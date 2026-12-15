@@ -119,13 +119,15 @@ class FaqManagementTest extends TestCase
 
         $this->get(route('home'))
             ->assertOk()
-            ->assertSeeInOrder(['FAQ Pertama', 'FAQ Kedua', 'Mulai Pesanan'])
-            ->assertDontSee('FAQ Tersembunyi');
+            ->assertSeeInOrder(['FAQ Pertama', 'FAQ Kedua', 'Ceritakan apa yang ingin Anda bangun.'])
+            ->assertDontSee('FAQ Tersembunyi')
+            ->assertDontSee('Masih ada pertanyaan? Tanya via WhatsApp');
 
         $this->get(route('public.services.index'))
             ->assertOk()
-            ->assertSeeInOrder(['FAQ Pertama', 'FAQ Kedua', 'Langkah Pertama'])
-            ->assertDontSee('FAQ Tersembunyi');
+            ->assertSeeInOrder(['FAQ Pertama', 'FAQ Kedua', 'Ceritakan kebutuhan Anda, kami bantu tentukan paketnya.'])
+            ->assertDontSee('FAQ Tersembunyi')
+            ->assertDontSee('Masih ada pertanyaan? Tanya via WhatsApp');
     }
 
     public function test_faq_seeder_populates_default_faqs_idempotently(): void

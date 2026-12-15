@@ -32,7 +32,7 @@
             class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 font-mono text-xs font-medium text-ink transition hover:bg-surface-muted"
         >
             <span>Export CSV</span>
-            <span aria-hidden="true">&darr;</span>
+            <x-icon.arrow direction="down" />
         </a>
 
         <a

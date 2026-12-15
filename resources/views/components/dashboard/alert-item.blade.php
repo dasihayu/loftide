@@ -52,7 +52,7 @@
             class="mt-2 inline-flex items-center gap-1 font-mono text-[11px] font-semibold underline-offset-2 hover:underline {{ $styles['title'] }}"
         >
             <span>{{ $actionLabel }}</span>
-            <span aria-hidden="true">&rarr;</span>
+            <x-icon.arrow />
         </a>
     @endif
 </div>
