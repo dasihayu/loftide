@@ -4,10 +4,16 @@
 ])
 
 @if (! empty($faqs))
+    @php
+        $faqSchema = \App\Support\SeoSchema::faqPage($faqs);
+    @endphp
     <section
         id="{{ $id }}"
         {{ $attributes->merge(['class' => 'mx-auto max-w-6xl px-4 sm:px-6 lg:px-8']) }}
     >
+        @if ($faqSchema !== null)
+            <x-seo.schema :schemas="$faqSchema" />
+        @endif
         <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
             <div data-reveal="left" data-faq-accordion class="order-2 space-y-3 lg:order-1 lg:col-span-8">
                 @foreach ($faqs as $faq)

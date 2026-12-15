@@ -1,8 +1,28 @@
+@php
+    $postUrl = route('public.blog.show', $post);
+    $postPublishedAt = $post->published_at ?? $post->created_at;
+    $postModifiedAt = $post->updated_at ?? $postPublishedAt;
+    $showUpdatedDate = $postPublishedAt !== null && $postModifiedAt !== null && $postModifiedAt->diffInDays($postPublishedAt) >= 1 && $postModifiedAt->isAfter($postPublishedAt);
+    $postSchemas = [
+        \App\Support\SeoSchema::blogPosting($post, $siteSettings, $postUrl),
+        \App\Support\SeoSchema::breadcrumbs([
+            ['name' => 'Beranda', 'url' => route('home')],
+            ['name' => 'Blog Engineering', 'url' => route('public.blog.index')],
+            ['name' => $post->title, 'url' => $postUrl],
+        ]),
+    ];
+@endphp
+
 <x-layouts.public
-    :title="($post->meta_title ?: $post->title) . ' — Blog Loftide'"
-    :metaDescription="$post->meta_description ?: ($post->excerpt ?: 'Catatan engineering oleh Loftide Software Studio.')"
+    :title="$post->meta_title ?: ($post->title . ' — Blog ' . $siteSettings->site_name)"
+    :metaDescription="$post->meta_description ?: ($post->excerpt ?: 'Catatan engineering oleh ' . $siteSettings->site_name . '.')"
+    :canonical="$postUrl"
     :ogImage="$post->coverImageUrl()"
     ogType="article"
+    :articlePublishedTime="$postPublishedAt?->toIso8601String()"
+    :articleModifiedTime="$postModifiedAt?->toIso8601String()"
+    :articleSection="$post->category ?: 'Engineering'"
+    :schemas="$postSchemas"
 >
     <article class="mx-auto max-w-3xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <a
@@ -20,7 +40,13 @@
                         {{ $post->category }}
                     </span>
                 @endif
-                <span class="tabular-nums">{{ ($post->published_at ?? $post->created_at)?->locale('id')->translatedFormat('j F Y') }}</span>
+                @if ($postPublishedAt)
+                    <time datetime="{{ $postPublishedAt->toDateString() }}" class="tabular-nums">{{ $postPublishedAt->locale('id')->translatedFormat('j F Y') }}</time>
+                @endif
+                @if ($showUpdatedDate)
+                    <span>&middot;</span>
+                    <span>Diperbarui <time datetime="{{ $postModifiedAt->toDateString() }}" class="tabular-nums">{{ $postModifiedAt->locale('id')->translatedFormat('j F Y') }}</time></span>
+                @endif
                 <span>&middot;</span>
                 <span class="tabular-nums">{{ $post->reading_time_minutes }} mnt baca</span>
                 @if ($post->author)
@@ -45,6 +71,10 @@
                 <img
                     src="{{ $post->coverImageUrl() }}"
                     alt="{{ $post->title }}"
+                    width="1200"
+                    height="675"
+                    decoding="async"
+                    fetchpriority="high"
                     class="w-full object-cover"
                 >
             </div>

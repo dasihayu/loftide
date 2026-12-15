@@ -228,8 +228,11 @@
                 <a href="{{ $homeHref }}" class="flex items-center gap-3 focus:outline-none">
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg">
                         <img
-                            src="{{ $isCs ? $siteSettings->logoUrl() : asset('images/loftide-white.png') }}"
+                            src="{{ $isCs ? $siteSettings->logoUrl() : asset('images/loftide-white-sm.png') }}"
                             alt="{{ $siteSettings->site_name }} logo"
+                            width="36"
+                            height="36"
+                            decoding="async"
                             class="h-full w-full scale-125 object-contain"
                         >
                     </span>

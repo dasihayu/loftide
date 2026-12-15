@@ -5,11 +5,19 @@
     $inputClass = 'mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20';
     $labelClass = 'block text-xs font-medium uppercase tracking-wider text-ink-muted';
     $whatsappUrl = $activePackage['whatsapp_url'] ?? $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat dulu sebelum mengisi form pesanan.');
+    $orderSchemas = [
+        \App\Support\SeoSchema::breadcrumbs([
+            ['name' => 'Beranda', 'url' => route('home')],
+            ['name' => 'Ajukan Pesanan', 'url' => route('public.orders.create')],
+        ]),
+    ];
 @endphp
 
 <x-layouts.public
     :title="'Ajukan Pesanan — ' . $siteSettings->site_name"
     metaDescription="Ceritakan kebutuhan Anda dan pilih paket Loftide. Kami balas dengan lingkup serta penawaran tertulis."
+    :canonical="route('public.orders.create')"
+    :schemas="$orderSchemas"
 >
     {{-- Header --}}
     <section class="border-b border-line bg-surface">

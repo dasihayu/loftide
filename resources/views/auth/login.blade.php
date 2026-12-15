@@ -6,6 +6,9 @@
                     <img
                         src="{{ $siteSettings->logoUrl() }}"
                         alt="{{ $siteSettings->site_name }} logo"
+                        width="44"
+                        height="44"
+                        decoding="async"
                         class="h-full w-full scale-125 object-contain"
                     >
                 </div>

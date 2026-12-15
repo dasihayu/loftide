@@ -1,4 +1,7 @@
-@props(['title' => config('app.name', 'Laravel')])
+@props([
+    'title' => config('app.name', 'Laravel'),
+    'noindex' => true,
+])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -6,9 +9,13 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        @if ($noindex)
+            <meta name="robots" content="noindex, nofollow">
+        @endif
 
         <title>{{ $title }}</title>
 
+        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
         <link rel="icon" type="{{ $siteSettings->faviconMimeType() }}" href="{{ $siteSettings->faviconUrl() }}">
         <link rel="apple-touch-icon" href="{{ $siteSettings->faviconUrl() }}">
 

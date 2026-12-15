@@ -1,6 +1,20 @@
+@php
+    $blogTitle = $selectedCategory !== ''
+        ? "Artikel {$selectedCategory} — Blog Engineering {$siteSettings->site_name}"
+        : "Blog Engineering & Catatan Produk Digital — {$siteSettings->site_name}";
+    $blogSchemas = [
+        \App\Support\SeoSchema::breadcrumbs([
+            ['name' => 'Beranda', 'url' => route('home')],
+            ['name' => 'Blog Engineering', 'url' => route('public.blog.index')],
+        ]),
+    ];
+@endphp
+
 <x-layouts.public
-    title="Blog Engineering — Loftide"
-    metaDescription="Artikel teknis, catatan arsitektur, dan pelajaran pengiriman produk dari tim engineering Loftide."
+    :title="$blogTitle"
+    metaDescription="Artikel teknis, catatan arsitektur Laravel, desain UI/UX, dan pelajaran pengiriman produk software dari tim engineering Loftide."
+    :canonical="route('public.blog.index')"
+    :schemas="$blogSchemas"
 >
     <section class="border-b border-line bg-surface">
         <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
@@ -46,6 +60,10 @@
                                 <img
                                     src="{{ $post->coverImageUrl() }}"
                                     alt="{{ $post->title }}"
+                                    width="800"
+                                    height="450"
+                                    loading="lazy"
+                                    decoding="async"
                                     class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                                 >
                             </a>
@@ -72,14 +90,18 @@
                             </div>
 
                             <div class="mt-5 flex items-center justify-between border-t border-line pt-4 font-mono text-xs">
-                                <span class="tabular-nums text-ink-muted">
-                                    {{ ($post->published_at ?? $post->created_at)?->locale('id')->translatedFormat('j F Y') }}
-                                </span>
+                                @php $postDate = $post->published_at ?? $post->created_at; @endphp
+                                @if ($postDate)
+                                    <time datetime="{{ $postDate->toDateString() }}" class="tabular-nums text-ink-muted">
+                                        {{ $postDate->locale('id')->translatedFormat('j F Y') }}
+                                    </time>
+                                @endif
                                 <a
                                     href="{{ route('public.blog.show', $post) }}"
                                     class="inline-flex items-center gap-1 font-medium text-primary transition hover:text-primary-hover"
                                 >
                                     <span>Baca</span>
+                                    <span class="sr-only"> artikel {{ $post->title }}</span>
                                     <x-icon.arrow />
                                 </a>
                             </div>

@@ -1,6 +1,20 @@
+@php
+    $projectsTitle = $selectedCategory !== ''
+        ? "Portofolio {$selectedCategory} — Studi Kasus {$siteSettings->site_name}"
+        : "Portofolio & Studi Kasus Aplikasi Web — {$siteSettings->site_name}";
+    $projectsSchemas = [
+        \App\Support\SeoSchema::breadcrumbs([
+            ['name' => 'Beranda', 'url' => route('home')],
+            ['name' => 'Karya Pilihan', 'url' => route('public.projects.index')],
+        ]),
+    ];
+@endphp
+
 <x-layouts.public
-    title="Karya Pilihan — Loftide"
-    metaDescription="Jelajahi platform web produksi, API, dan studi kasus produk yang direkayasa oleh Loftide."
+    :title="$projectsTitle"
+    metaDescription="Jelajahi portofolio website, sistem operasional, API, dan studi kasus pengembangan produk digital bersama tim desain dan engineering Loftide."
+    :canonical="route('public.projects.index')"
+    :schemas="$projectsSchemas"
 >
     <section class="border-b border-line bg-surface">
         <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
@@ -46,6 +60,10 @@
                                 <img
                                     src="{{ $project->coverImageUrl() }}"
                                     alt="{{ $project->title }}"
+                                    width="800"
+                                    height="500"
+                                    loading="lazy"
+                                    decoding="async"
                                     class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                                 >
                             @else
