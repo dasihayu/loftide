@@ -1,8 +1,27 @@
+@php
+    $projectUrl = route('public.projects.show', $project);
+    $projectPublishedAt = $project->published_at ?? $project->created_at;
+    $projectModifiedAt = $project->updated_at ?? $projectPublishedAt;
+    $projectSchemas = [
+        \App\Support\SeoSchema::projectCaseStudy($project, $siteSettings, $projectUrl),
+        \App\Support\SeoSchema::breadcrumbs([
+            ['name' => 'Beranda', 'url' => route('home')],
+            ['name' => 'Karya Pilihan', 'url' => route('public.projects.index')],
+            ['name' => $project->title, 'url' => $projectUrl],
+        ]),
+    ];
+@endphp
+
 <x-layouts.public
-    :title="$project->title . ' — Studi Kasus — Loftide'"
-    :metaDescription="$project->summary ?: 'Studi kasus engineering oleh Loftide Software Studio.'"
+    :title="$project->title . ' — Studi Kasus — ' . $siteSettings->site_name"
+    :metaDescription="$project->summary ?: 'Studi kasus pengembangan aplikasi dan desain digital oleh ' . $siteSettings->site_name . '.'"
+    :canonical="$projectUrl"
     :ogImage="$project->coverImageUrl()"
     ogType="article"
+    :articlePublishedTime="$projectPublishedAt?->toIso8601String()"
+    :articleModifiedTime="$projectModifiedAt?->toIso8601String()"
+    :articleSection="$project->category ?: 'Studi Kasus'"
+    :schemas="$projectSchemas"
 >
     <article class="mx-auto max-w-4xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
         <a
@@ -25,7 +44,7 @@
                 @endif
                 @if ($project->published_at)
                     <span>&middot;</span>
-                    <span class="tabular-nums">{{ $project->published_at->locale('id')->translatedFormat('F Y') }}</span>
+                    <time datetime="{{ $project->published_at->toDateString() }}" class="tabular-nums">{{ $project->published_at->locale('id')->translatedFormat('F Y') }}</time>
                 @endif
             </div>
 
@@ -73,6 +92,10 @@
                 <img
                     src="{{ $project->coverImageUrl() }}"
                     alt="{{ $project->title }}"
+                    width="1200"
+                    height="675"
+                    decoding="async"
+                    fetchpriority="high"
                     class="w-full object-cover"
                 >
             </div>

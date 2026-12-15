@@ -5,6 +5,7 @@
 <x-layouts.public
     :title="$ticket->ticket_code . ' — Live Support — ' . $siteSettings->site_name"
     :metaDescription="'Sesi dukungan langsung ' . $ticket->ticket_code . ' dengan ' . $siteSettings->site_name"
+    :noindex="true"
 >
     <section class="mx-auto max-w-4xl px-4 pt-6 sm:px-6 sm:pt-10 lg:px-8">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2">

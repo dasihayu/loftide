@@ -39,13 +39,20 @@
             'description' => 'Anda menerima rincian tertulis berisi penawaran, jadwal, dan hasil yang akan diserahkan sebelum pekerjaan dimulai.',
         ],
     ];
+    $serviceSchemas = [
+        \App\Support\SeoSchema::servicesList($packages, $siteSettings),
+        \App\Support\SeoSchema::breadcrumbs([
+            ['name' => 'Beranda', 'url' => route('home')],
+            ['name' => 'Paket & Layanan', 'url' => route('public.services.index')],
+        ]),
+    ];
 @endphp
 
 <x-layouts.public
     :title="$seoTitle"
     :metaDescription="$seoDescription"
-    :metaKeywords="$seoKeywords"
     :canonical="route('public.services.index')"
+    :schemas="$serviceSchemas"
 >
     {{-- Hero --}}
     <section class="relative overflow-hidden border-b border-line bg-surface">

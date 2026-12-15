@@ -3,49 +3,6 @@ import './short-builder';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-const CHART_DATASETS = {
-    '7d': {
-        points: [
-            { label: 'Dec 05', views: 468, leads: 2 },
-            { label: 'Dec 06', views: 512, leads: 3 },
-            { label: 'Dec 07', views: 445, leads: 1 },
-            { label: 'Dec 08', views: 590, leads: 4 },
-            { label: 'Dec 09', views: 742, leads: 5 },
-            { label: 'Dec 10', views: 684, leads: 3 },
-            { label: 'Dec 11', views: 625, leads: 4 },
-        ],
-    },
-    '30d': {
-        points: [
-            { label: 'Nov 13', views: 340, leads: 3 },
-            { label: 'Nov 16', views: 412, leads: 4 },
-            { label: 'Nov 19', views: 388, leads: 3 },
-            { label: 'Nov 22', views: 495, leads: 5 },
-            { label: 'Nov 25', views: 530, leads: 6 },
-            { label: 'Nov 28', views: 462, leads: 4 },
-            { label: 'Dec 01', views: 584, leads: 7 },
-            { label: 'Dec 04', views: 618, leads: 6 },
-            { label: 'Dec 07', views: 540, leads: 5 },
-            { label: 'Dec 09', views: 742, leads: 8 },
-            { label: 'Dec 11', views: 668, leads: 5 },
-        ],
-    },
-    '90d': {
-        points: [
-            { label: 'Sep 15', views: 290, leads: 9 },
-            { label: 'Sep 25', views: 348, leads: 12 },
-            { label: 'Oct 05', views: 410, leads: 15 },
-            { label: 'Oct 15', views: 382, leads: 13 },
-            { label: 'Oct 25', views: 476, leads: 18 },
-            { label: 'Nov 04', views: 520, leads: 19 },
-            { label: 'Nov 14', views: 498, leads: 17 },
-            { label: 'Nov 24', views: 612, leads: 24 },
-            { label: 'Dec 04', views: 688, leads: 26 },
-            { label: 'Dec 11', views: 742, leads: 28 },
-        ],
-    },
-};
-
 function createSvgElement(tag, attributes = {}) {
     const element = document.createElementNS(SVG_NS, tag);
     Object.entries(attributes).forEach(([key, value]) => {
@@ -162,6 +119,13 @@ function initTrafficChart() {
         return;
     }
 
+    let datasets = {};
+    try {
+        datasets = JSON.parse(svg.getAttribute('data-chart-datasets') || '{}');
+    } catch {
+        return;
+    }
+
     const gridGroup = svg.querySelector('[data-chart-grid]');
     const axesGroup = svg.querySelector('[data-chart-axes]');
     const hitboxGroup = svg.querySelector('[data-chart-hitboxes]');
@@ -186,22 +150,28 @@ function initTrafficChart() {
     const plotHeight = bounds.bottom - bounds.top;
 
     const renderRange = (rangeKey) => {
-        const dataset = CHART_DATASETS[rangeKey] ?? CHART_DATASETS['30d'];
-        const points = dataset.points;
-        const maxViews = Math.ceil(Math.max(...points.map((p) => p.views)) / 100) * 100;
-        const maxLeads = Math.max(...points.map((p) => p.leads), 1);
+        const dataset = datasets[rangeKey] ?? datasets['30d'] ?? Object.values(datasets)[0];
+        const points = Array.isArray(dataset?.points) ? dataset.points : [];
+        if (points.length === 0) {
+            return;
+        }
+
+        const rawMaxViews = Math.max(...points.map((p) => Number(p.views) || 0), 0);
+        const maxViews = rawMaxViews > 0 ? Math.ceil(rawMaxViews / Math.max(10, Math.pow(10, Math.floor(Math.log10(rawMaxViews)) - 1))) * Math.max(10, Math.pow(10, Math.floor(Math.log10(rawMaxViews)) - 1)) : 10;
+        const maxLeads = Math.max(...points.map((p) => Number(p.leads) || 0), 1);
 
         const coords = points.map((point, index) => {
+            const views = Number(point.views) || 0;
+            const leads = Number(point.leads) || 0;
             const x = bounds.left + (plotWidth / Math.max(points.length - 1, 1)) * index;
-            const y = bounds.bottom - (point.views / maxViews) * plotHeight;
-            return { ...point, x, y };
+            const y = bounds.bottom - (views / maxViews) * plotHeight;
+            return { ...point, views, leads, x, y };
         });
 
-        const leadCoords = points.map((point, index) => {
-            const x = bounds.left + (plotWidth / Math.max(points.length - 1, 1)) * index;
+        const leadCoords = coords.map((point) => {
             const normalizedLead = (point.leads / maxLeads) * 0.55;
             const y = bounds.bottom - normalizedLead * plotHeight;
-            return { x, y };
+            return { x: point.x, y };
         });
 
         gridGroup.innerHTML = '';
@@ -237,7 +207,7 @@ function initTrafficChart() {
             axesGroup.appendChild(yLabel);
         }
 
-        const labelStep = points.length > 8 ? 2 : 1;
+        const labelStep = Math.max(1, Math.ceil(points.length / 7));
         coords.forEach((point, index) => {
             if (index % labelStep === 0 || index === coords.length - 1) {
                 const xLabel = createSvgElement('text', {
@@ -282,7 +252,7 @@ function initTrafficChart() {
                 dot.setAttribute('opacity', '1');
 
                 if (readout) {
-                    readout.textContent = `${point.label} · ${point.views.toLocaleString()} visits · ${point.leads} inquiries`;
+                    readout.textContent = `${point.label} · ${point.views.toLocaleString('id-ID')} views · ${point.leads} leads`;
                     readout.classList.remove('text-ink-muted');
                     readout.classList.add('text-primary-800', 'font-medium');
                 }
@@ -295,21 +265,21 @@ function initTrafficChart() {
             crosshair.setAttribute('opacity', '0');
             dot.setAttribute('opacity', '0');
             if (readout) {
-                readout.textContent = 'Hover chart to inspect daily metrics';
+                readout.textContent = 'Arahkan kursor ke grafik untuk detail harian';
                 readout.classList.add('text-ink-muted');
                 readout.classList.remove('text-primary-800', 'font-medium');
             }
         };
 
-        const peak = Math.max(...points.map((p) => p.views));
-        const avg = Math.round(points.reduce((sum, p) => sum + p.views, 0) / points.length);
-        const totalLeads = points.reduce((sum, p) => sum + p.leads, 0);
+        const peak = Math.max(...coords.map((p) => p.views), 0);
+        const avg = Math.round(coords.reduce((sum, p) => sum + p.views, 0) / coords.length);
+        const totalLeads = coords.reduce((sum, p) => sum + p.leads, 0);
 
         if (peakEl) {
-            peakEl.textContent = `${peak.toLocaleString()} visits`;
+            peakEl.textContent = `${peak.toLocaleString('id-ID')} views`;
         }
         if (avgEl) {
-            avgEl.textContent = `${avg.toLocaleString()} visits`;
+            avgEl.textContent = `${avg.toLocaleString('id-ID')} views`;
         }
         if (leadsEl) {
             leadsEl.textContent = `${totalLeads} leads`;

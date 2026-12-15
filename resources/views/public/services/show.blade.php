@@ -8,12 +8,22 @@
         'vendor' => 'fa-solid fa-handshake',
     ];
     $packageIcon = $packageIcons[$package['value']] ?? 'fa-solid fa-cubes';
+    $packageUrl = route('public.services.show', ['package' => $package['value']]);
+    $packageSchemas = [
+        \App\Support\SeoSchema::service($package, $siteSettings, $packageUrl),
+        \App\Support\SeoSchema::breadcrumbs([
+            ['name' => 'Beranda', 'url' => route('home')],
+            ['name' => 'Paket & Layanan', 'url' => route('public.services.index')],
+            ['name' => $package['label'], 'url' => $packageUrl],
+        ]),
+    ];
 @endphp
 
 <x-layouts.public
     :title="$seoTitle"
     :metaDescription="$package['description']"
-    :canonical="route('public.services.show', ['package' => $package['value']])"
+    :canonical="$packageUrl"
+    :schemas="$packageSchemas"
 >
     <section class="relative overflow-hidden border-b border-line bg-surface">
         <div
@@ -135,6 +145,35 @@
                 </div>
             </aside>
         </div>
+
+        @if (! empty($otherPackages ?? []))
+            <div class="mt-10 border-t border-line pt-8">
+                <h2 class="text-base font-semibold tracking-tight text-ink">
+                    Bandingkan dengan paket layanan lainnya
+                </h2>
+                <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    @foreach ($otherPackages as $otherPackage)
+                        <a
+                            href="{{ route('public.services.show', ['package' => $otherPackage['value']]) }}"
+                            class="group flex flex-col justify-between rounded-2xl border border-line bg-surface p-4 transition hover:border-primary-300"
+                        >
+                            <div>
+                                <h3 class="text-sm font-semibold text-ink transition group-hover:text-primary">
+                                    {{ $otherPackage['label'] }}
+                                </h3>
+                                <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-ink-muted">
+                                    {{ $otherPackage['description'] }}
+                                </p>
+                            </div>
+                            <span class="mt-3 inline-flex items-center gap-1 font-mono text-xs text-primary">
+                                <span>Lihat detail</span>
+                                <x-icon.arrow />
+                            </span>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        @endif
 
         <div class="mt-8 border-t border-line pt-5">
             <a

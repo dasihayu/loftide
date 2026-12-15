@@ -12,12 +12,16 @@ use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\PublicSupportController;
 use App\Http\Controllers\ShortPageController;
 use App\Http\Controllers\ShortProductController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SiteSettingController;
 use App\Http\Controllers\SupportDeskController;
 use App\Http\Controllers\SupportReportController;
 use App\Http\Middleware\EnsureContactFormEnabled;
 use App\Http\Middleware\EnsureLiveSupportEnabled;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 Route::get('/', [PublicSiteController::class, 'home'])->name('home');
 Route::get('/projects', [PublicSiteController::class, 'projects'])->name('public.projects.index');
