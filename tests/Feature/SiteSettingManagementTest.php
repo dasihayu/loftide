@@ -6,12 +6,28 @@ use App\Models\SiteSetting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class SiteSettingManagementTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_public_site_normalizes_the_legacy_default_title_from_cached_settings(): void
+    {
+        $settings = SiteSetting::currentOrCreate();
+        $legacyTitle = 'Loftide — Software & Creative Studio';
+        $settings->update(['meta_title' => $legacyTitle]);
+        Cache::forever(SiteSetting::CACHE_KEY, [
+            ...$settings->toArray(),
+            'meta_title' => $legacyTitle,
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('<title>Loftide - Software and Creative Studio</title>', false);
+    }
 
     public function test_guests_cannot_access_settings_routes(): void
     {

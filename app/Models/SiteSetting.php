@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\ServicePackage;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -52,6 +53,8 @@ class SiteSetting extends Model
 {
     public const CACHE_KEY = 'site_settings.current';
 
+    private const DEFAULT_META_TITLE = 'Loftide - Software and Creative Studio';
+
     /**
      * Boot model events to keep the cached settings fresh.
      */
@@ -83,6 +86,19 @@ class SiteSetting extends Model
     }
 
     /**
+     * @return Attribute<string|null, never>
+     */
+    protected function metaTitle(): Attribute
+    {
+        return Attribute::get(static fn (?string $title): ?string => match ($title) {
+            'Loftide — Software & Creative Studio',
+            'Loftide  Software & Creative Studio',
+            'Loftide | Software and Creative Studio' => self::DEFAULT_META_TITLE,
+            default => $title,
+        });
+    }
+
+    /**
      * Get the default site settings values.
      *
      * @return array<string, mixed>
@@ -97,7 +113,7 @@ class SiteSetting extends Model
             'logo_path' => null,
             'favicon_path' => null,
             'og_image_path' => null,
-            'meta_title' => 'Loftide | Software and Creative Studio',
+            'meta_title' => self::DEFAULT_META_TITLE,
             'meta_description' => 'Website cepat, UI/UX yang jelas, aplikasi siap pakai, dan identitas visual yang mudah dikenali. Diskusikan kebutuhan digital bisnis Anda bersama tim Loftide.',
             'meta_keywords' => 'studio software, creative studio, web development, desain ui ux, aplikasi mobile, desain visual',
             'hero_headline' => 'Mengubah ide menjadi pengalaman digital.',
