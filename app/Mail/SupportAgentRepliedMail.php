@@ -30,7 +30,7 @@ class SupportAgentRepliedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "Balasan baru pada tiket {$this->ticket->ticket_code} — {$this->ticket->subject}",
+            subject: "Balasan baru pada tiket {$this->ticket->ticket_code}  {$this->ticket->subject}",
         );
     }
 

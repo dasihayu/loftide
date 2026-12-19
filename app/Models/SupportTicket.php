@@ -259,7 +259,7 @@ class SupportTicket extends Model
     public static function formatDuration(?float $seconds): string
     {
         if ($seconds === null) {
-            return '—';
+            return '';
         }
 
         $total = (int) round($seconds);

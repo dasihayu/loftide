@@ -1,4 +1,4 @@
-# Paket Layanan Loftide — Copy Final
+# Paket Layanan Loftide  Copy Final
 
 Dokumen ini berisi copy siap pakai untuk halaman paket layanan: teks halaman, isi tiap kartu paket, label form pesanan, sampai elemen SEO. Harga ditulis sebagai placeholder `Rp X` karena angka final adalah keputusan bisnis, bukan sesuatu yang bisa ditebak dari kode.
 
@@ -22,7 +22,7 @@ Harga di bawah adalah rentang awal. Penawaran final menyesuaikan lingkup, tengga
 
 ## 2. Isi kartu paket
 
-### Paket 1 — Bantuan & Tugas
+### Paket 1  Bantuan & Tugas
 
 **Satu kalimat:** Error, revisi, atau tugas yang bikin macet. Selesai hitungan jam sampai beberapa hari.
 
@@ -48,7 +48,7 @@ Harga di bawah adalah rentang awal. Penawaran final menyesuaikan lingkup, tengga
 
 ---
 
-### Paket 2 — Desain & Brand
+### Paket 2  Desain & Brand
 
 **Satu kalimat:** Identitas visual yang konsisten, dari logo sampai template media sosial.
 
@@ -74,7 +74,7 @@ Harga di bawah adalah rentang awal. Penawaran final menyesuaikan lingkup, tengga
 
 ---
 
-### Paket 3 — Aplikasi Profesional
+### Paket 3  Aplikasi Profesional
 
 **Satu kalimat:** Sistem yang dipakai tim Anda setiap hari, dibangun bertahap dan terukur.
 
@@ -102,7 +102,7 @@ Harga di bawah adalah rentang awal. Penawaran final menyesuaikan lingkup, tengga
 
 ---
 
-### Paket 4 — Sewa sebagai Vendor
+### Paket 4  Sewa sebagai Vendor
 
 **Satu kalimat:** Tim desain dan engineering kami jadi bagian dari tim Anda, dengan kapasitas bulanan yang pasti.
 
@@ -127,7 +127,7 @@ Harga di bawah adalah rentang awal. Penawaran final menyesuaikan lingkup, tengga
 
 ---
 
-### Kartu tambahan — Custom
+### Kartu tambahan  Custom
 
 **Judul:** Butuh campuran?
 

@@ -75,9 +75,9 @@
                 @if ($order->utm_source || $order->utm_medium || $order->utm_campaign)
                     <p class="mt-3 font-mono text-[11px] text-ink-muted">
                         UTM:
-                        <span class="text-ink">{{ $order->utm_source ?: '—' }}</span> /
-                        <span class="text-ink">{{ $order->utm_medium ?: '—' }}</span> /
-                        <span class="text-ink">{{ $order->utm_campaign ?: '—' }}</span>
+                        <span class="text-ink">{{ $order->utm_source ?: '' }}</span> /
+                        <span class="text-ink">{{ $order->utm_medium ?: '' }}</span> /
+                        <span class="text-ink">{{ $order->utm_campaign ?: '' }}</span>
                     </p>
                 @endif
             </x-dashboard.panel>
@@ -177,7 +177,7 @@
                     <div class="flex items-start justify-between gap-3 border-b border-line pb-3">
                         <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">WhatsApp</dt>
                         <dd class="text-right font-mono text-xs text-ink">
-                            {{ $order->whatsapp ?: '—' }}
+                            {{ $order->whatsapp ?: '' }}
                         </dd>
                     </div>
                     <div class="flex items-start justify-between gap-3 border-b border-line pb-3">
