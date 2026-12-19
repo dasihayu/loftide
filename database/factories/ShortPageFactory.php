@@ -32,7 +32,7 @@ class ShortPageFactory extends Factory
             'theme' => $presets['storefront-emerald'],
             'blocks' => [],
             'seo' => [
-                'title' => Str::title($title).' — Loftide',
+                'title' => Str::title($title).'  Loftide',
                 'description' => fake()->sentence(),
             ],
         ];

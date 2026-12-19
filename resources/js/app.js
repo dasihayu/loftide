@@ -411,7 +411,7 @@ function initEmailComposer(notice) {
         event.preventDefault();
         close();
         form.reset();
-        notice.show('Template preview — email dispatch backend will be wired in the next step.');
+        notice.show('Template preview  email dispatch backend will be wired in the next step.');
     });
 }
 
@@ -1598,7 +1598,7 @@ function initAttachmentPreviewModal() {
                     data.name ?? name,
                     data.extension ?? ext,
                     data.human_size ?? size,
-                    'Pratinjau isi otomatis belum tersedia untuk format file ini. File tidak diunduh otomatis—klik tombol Unduh di atas bila ingin membukanya di perangkat Anda.'
+                    'Pratinjau isi otomatis belum tersedia untuk format file ini. File tidak diunduh otomatisklik tombol Unduh di atas bila ingin membukanya di perangkat Anda.'
                 );
             }
         } catch (error) {
@@ -2220,7 +2220,7 @@ function initSupportAgentDeskListener() {
             const text = `Pesan baru pada ${ticket.ticket_code} dari ${ticket.customer_name}.`;
             showAlertBanner(text);
             playSupportChime();
-            showSupportBrowserNotification(`Pesan Baru — ${ticket.ticket_code}`, `${ticket.customer_name}: ${msg.body || 'Mengirim lampiran'}`);
+            showSupportBrowserNotification(`Pesan Baru  ${ticket.ticket_code}`, `${ticket.customer_name}: ${msg.body || 'Mengirim lampiran'}`);
         }
     };
 
@@ -2268,11 +2268,11 @@ function initSupportRatingWidget() {
     const stars = Array.from(form.querySelectorAll('[data-rating-star]'));
     const labelEl = form.querySelector('[data-rating-label]');
     const labels = {
-        1: '1 / 5 — Kurang',
-        2: '2 / 5 — Cukup',
-        3: '3 / 5 — Baik',
-        4: '4 / 5 — Sangat baik',
-        5: '5 / 5 — Luar biasa',
+        1: '1 / 5  Kurang',
+        2: '2 / 5  Cukup',
+        3: '3 / 5  Baik',
+        4: '4 / 5  Sangat baik',
+        5: '5 / 5  Luar biasa',
     };
 
     const renderStars = (score) => {

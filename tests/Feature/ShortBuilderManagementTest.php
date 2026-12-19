@@ -58,7 +58,7 @@ class ShortBuilderManagementTest extends TestCase
                 ],
             ],
             'seo' => [
-                'title' => 'Promo Ramadhan — Loftide',
+                'title' => 'Promo Ramadhan  Loftide',
                 'description' => 'Diskon spesial Ramadhan.',
             ],
         ]);

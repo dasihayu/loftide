@@ -429,7 +429,7 @@ function initShortBuilder() {
                     profile: baseProfile,
                     theme: deepClone(preset),
                     blocks: [createDefaultBlock('link', state.products)],
-                    seo: { title: `${title} — Loftide`, description: '' },
+                    seo: { title: `${title}  Loftide`, description: '' },
                 }),
             });
             const data = await res.json();

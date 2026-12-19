@@ -47,7 +47,7 @@
             'typeLabel' => 'Blog',
             'status' => 'Draft',
             'statusTone' => 'muted',
-            'views' => '—',
+            'views' => '',
             'updated' => '2026-12-10',
         ],
         [
@@ -57,7 +57,7 @@
             'typeLabel' => 'Project',
             'status' => 'Scheduled',
             'statusTone' => 'info',
-            'views' => '—',
+            'views' => '',
             'updated' => '2026-12-14',
         ],
     ];

@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('og_image_path')->nullable();
 
             // SEO & Metadata
-            $table->string('meta_title', 160)->default('Loftide — Software & Creative Studio');
+            $table->string('meta_title', 160)->default('Loftide  Software & Creative Studio');
             $table->string('meta_description', 320)->nullable();
             $table->string('meta_keywords', 255)->nullable();
 

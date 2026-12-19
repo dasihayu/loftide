@@ -41,7 +41,7 @@ class SiteSettingManagementTest extends TestCase
             'site_subtitle' => 'Creative & Code',
             'tagline' => 'Product & Visual Studio',
             'services_line' => 'Websites • Branding • Apps • Motion',
-            'meta_title' => 'Loftide Digital — Custom SEO Title',
+            'meta_title' => 'Loftide Digital  Custom SEO Title',
             'meta_description' => 'Custom SEO meta description for Loftide Digital studio.',
             'meta_keywords' => 'loftide, ui ux, apps',
             'hero_headline' => 'Crafting bold digital products.',
@@ -100,7 +100,7 @@ class SiteSettingManagementTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('Loftide Digital')
-            ->assertSee('Loftide Digital — Custom SEO Title')
+            ->assertSee('Loftide Digital  Custom SEO Title')
             ->assertSee('Custom SEO meta description for Loftide Digital studio.')
             ->assertSee('Crafting bold digital products.')
             ->assertSee('Book Discovery')

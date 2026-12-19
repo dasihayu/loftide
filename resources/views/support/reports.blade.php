@@ -79,7 +79,7 @@
 
         <x-dashboard.kpi-card
             label="CSAT & Avg Rating"
-            :value="$summary['avg_rating'] !== null ? number_format($summary['avg_rating'], 2) : '—'"
+            :value="$summary['avg_rating'] !== null ? number_format($summary['avg_rating'], 2) : ''"
             unit="/ 5.0"
             :subvalue="$summary['ratings_count'] . ' customer rating' . ($summary['ratings_count'] === 1 ? '' : 's')"
             :delta="$summary['csat_percent'] !== null ? $summary['csat_percent'] . '% CSAT' : 'No ratings'"
@@ -132,16 +132,16 @@
                                 {{ $agent['avg_frt_label'] }}
                             </td>
                             <td class="px-4 py-3.5 text-right font-mono text-xs font-medium tabular-nums {{ ($agent['sla_percent'] ?? 100) >= 80 ? 'text-primary' : 'text-danger' }}">
-                                {{ $agent['sla_percent'] !== null ? $agent['sla_percent'] . '%' : '—' }}
+                                {{ $agent['sla_percent'] !== null ? $agent['sla_percent'] . '%' : '' }}
                             </td>
                             <td class="px-4 py-3.5 text-right font-mono text-xs tabular-nums text-ink-muted">
                                 {{ $agent['avg_resolution_label'] }}
                             </td>
                             <td class="px-4 py-3.5 text-right font-mono text-xs font-semibold tabular-nums text-ink">
-                                {{ $agent['avg_rating'] !== null ? number_format($agent['avg_rating'], 2) . ' ★' : '—' }}
+                                {{ $agent['avg_rating'] !== null ? number_format($agent['avg_rating'], 2) . ' ★' : '' }}
                             </td>
                             <td class="px-5 py-3.5 text-right font-mono text-xs font-semibold tabular-nums {{ ($agent['csat_percent'] ?? 100) >= 85 ? 'text-primary' : 'text-danger' }}">
-                                {{ $agent['csat_percent'] !== null ? $agent['csat_percent'] . '%' : '—' }}
+                                {{ $agent['csat_percent'] !== null ? $agent['csat_percent'] . '%' : '' }}
                             </td>
                         </tr>
                     @endforeach

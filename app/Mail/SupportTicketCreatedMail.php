@@ -47,7 +47,7 @@ class SupportTicketCreatedMail extends Mailable
             .'<tr><td style="padding:8px 12px;color:#5b6472;">Subjek</td><td style="padding:8px 12px;">'.e($ticket->subject).'</td></tr>'
             .'<tr><td style="padding:8px 12px;color:#5b6472;">Kebutuhan</td><td style="padding:8px 12px;">'.e($packageLabel).'</td></tr>'
             .'</table>'
-            .'<p style="margin:0 0 16px;line-height:1.6;">Simpan email ini agar Anda bisa membuka kembali ruang chat kapan saja—meski berpindah perangkat atau browser:</p>'
+            .'<p style="margin:0 0 16px;line-height:1.6;">Simpan email ini agar Anda bisa membuka kembali ruang chat kapan sajameski berpindah perangkat atau browser:</p>'
             .'<p style="margin:0 0 20px;"><a href="'.e($chatUrl).'" style="display:inline-block;background:#1253d1;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:bold;">Buka Ruang Live Chat '.e($ticket->ticket_code).'</a></p>'
             .'<p style="margin:0;color:#5b6472;font-size:13px;">Tautan ini bersifat pribadi khusus untuk tiket Anda. Jangan bagikan tautan ke orang lain.</p>'
             .'</div>';
