@@ -170,7 +170,7 @@
                     </div>
                     <div class="flex items-start justify-between gap-3 border-b border-line pb-3">
                         <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Company</dt>
-                        <dd class="text-right text-ink">{{ $inquiry->company ?: '—' }}</dd>
+                        <dd class="text-right text-ink">{{ $inquiry->company ?: '' }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-3 border-b border-line pb-3">
                         <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Received</dt>

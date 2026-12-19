@@ -88,7 +88,7 @@ class DashboardController extends Controller
                     PostStatus::Scheduled => 'info',
                     default => 'muted',
                 },
-                'views' => $gaReport['connected'] ? number_format((int) ($views ?? 0)) : '—',
+                'views' => $gaReport['connected'] ? number_format((int) ($views ?? 0)) : '',
                 'updated' => $post->updated_at?->format('Y-m-d') ?? '—',
                 'sortTs' => $post->updated_at?->getTimestamp() ?? 0,
             ];
@@ -104,7 +104,7 @@ class DashboardController extends Controller
                 'typeLabel' => 'Proyek',
                 'status' => $project->status->label(),
                 'statusTone' => $project->status === ProjectStatus::Published ? 'live' : 'muted',
-                'views' => $gaReport['connected'] ? number_format((int) ($views ?? 0)) : '—',
+                'views' => $gaReport['connected'] ? number_format((int) ($views ?? 0)) : '',
                 'updated' => $project->updated_at?->format('Y-m-d') ?? '—',
                 'sortTs' => $project->updated_at?->getTimestamp() ?? 0,
             ];

@@ -226,7 +226,7 @@
                                     {{ config('packages.budget_ranges.' . $order->budget_range, $order->budget_range) }}
                                 </td>
                                 <td class="px-4 py-3.5 font-mono text-xs text-ink-muted">
-                                    {{ $order->target_date?->locale('id')->translatedFormat('j M Y') ?? '—' }}
+                                    {{ $order->target_date?->locale('id')->translatedFormat('j M Y') ?? '' }}
                                 </td>
                                 <td class="px-4 py-3.5">
                                     <span class="inline-flex items-center gap-1.5 font-mono text-xs font-medium {{ $order->status?->textClass() ?? 'text-ink-muted' }}">

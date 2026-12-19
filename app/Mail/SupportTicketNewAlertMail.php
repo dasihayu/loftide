@@ -30,7 +30,7 @@ class SupportTicketNewAlertMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: "[Live Support] Tiket baru {$this->ticket->ticket_code} — {$this->ticket->subject}",
+            subject: "[Live Support] Tiket baru {$this->ticket->ticket_code}  {$this->ticket->subject}",
         );
     }
 

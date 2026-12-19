@@ -249,7 +249,7 @@
                                             @endif
                                         </div>
                                     @else
-                                        <span class="font-mono text-xs text-ink-muted">—</span>
+                                        <span class="font-mono text-xs text-ink-muted"></span>
                                     @endif
                                 </td>
 

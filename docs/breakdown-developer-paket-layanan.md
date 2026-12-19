@@ -1,4 +1,4 @@
-# Breakdown Developer — Paket Layanan & Alur Pesanan
+# Breakdown Developer  Paket Layanan & Alur Pesanan
 
 Dokumen ini menerjemahkan `docs/paket-layanan.md` menjadi daftar kerja teknis yang bisa langsung dieksekusi. Urutannya dibuat supaya tiap fase bisa dirilis sendiri dan tidak menunggu semua selesai.
 
@@ -197,11 +197,11 @@ Tampilkan kode referensi, ringkasan paket, status, dan kontak. Token acak 64 kar
 
 `app/Http/Controllers/OrderController.php`:
 
-- `index` — daftar dengan filter paket, status, dan rentang tanggal; pencarian nama/email/kode.
-- `show` — detail pesanan, lampiran, catatan internal.
-- `updateStatus` — ubah status pipeline.
-- `updateNote` — simpan catatan internal.
-- `exportCsv` — ekspor laporan pesanan.
+- `index`  daftar dengan filter paket, status, dan rentang tanggal; pencarian nama/email/kode.
+- `show`  detail pesanan, lampiran, catatan internal.
+- `updateStatus`  ubah status pipeline.
+- `updateNote`  simpan catatan internal.
+- `exportCsv`  ekspor laporan pesanan.
 
 ### 4.2 Tampilan
 
