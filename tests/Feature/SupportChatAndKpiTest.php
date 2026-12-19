@@ -73,6 +73,8 @@ class SupportChatAndKpiTest extends TestCase
 
         $this->get(route('support.show', $ticket))
             ->assertOk()
+            ->assertSee('<meta name="robots" content="noindex">', false)
+            ->assertDontSee('rel="canonical"', false)
             ->assertSee($ticket->ticket_code)
             ->assertSee('Mobile app design sprint inquiry');
     }

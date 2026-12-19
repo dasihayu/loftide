@@ -14,6 +14,39 @@ class PublicSiteTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_sitemap_lists_indexable_public_pages_and_published_content(): void
+    {
+        SiteSetting::currentOrCreate()->update(['live_support_enabled' => false]);
+        $project = Project::factory()->published()->create();
+        $draftProject = Project::factory()->draft()->create();
+        $post = Post::factory()->published()->create();
+        $scheduledPost = Post::factory()->scheduled()->create();
+
+        $this->get(route('sitemap'))
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+            ->assertSee('<loc>'.route('home').'</loc>', false)
+            ->assertSee('<loc>'.route('public.services.show', ['package' => 'desain-brand']).'</loc>', false)
+            ->assertSee('<loc>'.route('public.projects.show', $project).'</loc>', false)
+            ->assertSee('<loc>'.route('public.blog.show', $post).'</loc>', false)
+            ->assertDontSee(route('public.projects.show', $draftProject), false)
+            ->assertDontSee(route('public.blog.show', $scheduledPost), false)
+            ->assertDontSee(route('support.index'), false);
+    }
+
+    public function test_canonical_keeps_content_filters_and_page_number_without_tracking_parameters(): void
+    {
+        $url = route('public.blog.index', ['category' => 'Architecture', 'page' => 2]);
+
+        $this->get($url.'&utm_source=newsletter')
+            ->assertOk()
+            ->assertSee('<link rel="canonical" href="'.e($url).'">', false);
+
+        $this->get(route('home', ['utm_source' => 'newsletter']))
+            ->assertOk()
+            ->assertSee('<link rel="canonical" href="'.route('home').'">', false);
+    }
+
     public function test_landing_page_displays_only_published_projects_and_posts(): void
     {
         $publishedProject = Project::factory()->published()->featured()->create([

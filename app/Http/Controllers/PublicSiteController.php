@@ -14,10 +14,58 @@ use App\Models\Project;
 use App\Models\SiteSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
+use XMLWriter;
 
 class PublicSiteController extends Controller
 {
+    public function sitemap(): Response
+    {
+        $urls = [
+            route('home'),
+            route('public.services.index'),
+            route('public.projects.index'),
+            route('public.blog.index'),
+            route('public.orders.create'),
+        ];
+
+        if (SiteSetting::current()->live_support_enabled) {
+            $urls[] = route('support.index');
+        }
+
+        foreach (array_keys(ServicePackage::options(includeUndecided: false)) as $package) {
+            $urls[] = route('public.services.show', ['package' => $package]);
+        }
+
+        $xml = new XMLWriter;
+        $xml->openMemory();
+        $xml->startDocument('1.0', 'UTF-8');
+        $xml->startElement('urlset');
+        $xml->writeAttribute('xmlns', 'http://www.sitemaps.org/schemas/sitemap/0.9');
+
+        foreach ($urls as $url) {
+            $xml->startElement('url');
+            $xml->writeElement('loc', $url);
+            $xml->endElement();
+        }
+
+        foreach ([
+            'public.projects.show' => Project::query()->published()->select('id', 'slug')->lazyById(),
+            'public.blog.show' => Post::query()->published()->select('id', 'slug')->lazyById(),
+        ] as $routeName => $entries) {
+            foreach ($entries as $entry) {
+                $xml->startElement('url');
+                $xml->writeElement('loc', route($routeName, $entry->slug));
+                $xml->endElement();
+            }
+        }
+
+        $xml->endDocument();
+
+        return response($xml->outputMemory(), 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
     /**
      * Display the Loftide public landing page.
      */

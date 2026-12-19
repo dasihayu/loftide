@@ -1,5 +1,9 @@
 <x-layouts.public
-    title="Blog Engineering — Loftide"
+    title="Blog Engineering | Loftide"
+    :canonical="route('public.blog.index', array_filter([
+        'category' => $selectedCategory !== '' ? $selectedCategory : null,
+        'page' => $posts->currentPage() > 1 ? $posts->currentPage() : null,
+    ], static fn ($value) => $value !== null))"
     metaDescription="Artikel teknis, catatan arsitektur, dan pelajaran pengiriman produk dari tim engineering Loftide."
 >
     <section class="border-b border-line bg-surface">
@@ -8,7 +12,7 @@
                 Blog Engineering
             </p>
             <h1 class="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Catatan Lapangan &amp; Arsitektur
+                Catatan Lapangan dan Arsitektur
             </h1>
             <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
                 Pelajaran praktis seputar Laravel, antrean terdistribusi, ketahanan database, dan cara merilis produk software dengan tenang.

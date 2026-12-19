@@ -3,6 +3,7 @@
     'metaDescription' => null,
     'metaKeywords' => null,
     'canonical' => null,
+    'noindex' => false,
     'ogImage' => null,
     'ogType' => 'website',
 ])
@@ -44,8 +45,10 @@
             <meta name="keywords" content="{{ $metaKeywords ?: $siteSettings->meta_keywords }}">
         @endif
 
-        @if ($canonical)
-            <link rel="canonical" href="{{ $canonical }}">
+        @if ($noindex)
+            <meta name="robots" content="noindex">
+        @else
+            <link rel="canonical" href="{{ $canonical ?? url()->current() }}">
         @endif
 
         <meta property="og:title" content="{{ $resolvedTitle }}">
@@ -301,7 +304,7 @@
 
                     <div class="md:col-span-4">
                         <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-300">
-                            Lokasi &amp; Kontak
+                            Lokasi dan Kontak
                         </p>
                         <div class="mt-3.5 space-y-3 text-sm">
                             <div class="flex items-start gap-2.5 text-primary-100">
@@ -440,7 +443,7 @@
 
                             <div class="border-t border-line pt-2.5 text-center">
                                 <a href="{{ route('support.index') }}" class="font-mono text-[11px] font-medium text-ink-muted transition hover:text-primary">
-                                    Pilih paket &amp; topik lengkap di Pusat Bantuan &rarr;
+                                    Pilih paket dan topik lengkap di Pusat Bantuan &rarr;
                                 </a>
                             </div>
                         </div>

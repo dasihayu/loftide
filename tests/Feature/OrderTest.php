@@ -64,6 +64,8 @@ class OrderTest extends TestCase
 
         $this->get(route('public.orders.show', $order))
             ->assertOk()
+            ->assertSee('<meta name="robots" content="noindex">', false)
+            ->assertDontSee('rel="canonical"', false)
             ->assertSee($order->reference_code)
             ->assertSee(ServicePackage::AplikasiProfesional->label())
             ->assertSee('brief-proyek.pdf')

@@ -1,5 +1,9 @@
 <x-layouts.public
-    title="Karya Pilihan — Loftide"
+    title="Karya Pilihan | Loftide"
+    :canonical="route('public.projects.index', array_filter([
+        'category' => $selectedCategory !== '' ? $selectedCategory : null,
+        'page' => $projects->currentPage() > 1 ? $projects->currentPage() : null,
+    ], static fn ($value) => $value !== null))"
     metaDescription="Jelajahi platform web produksi, API, dan studi kasus produk yang direkayasa oleh Loftide."
 >
     <section class="border-b border-line bg-surface">

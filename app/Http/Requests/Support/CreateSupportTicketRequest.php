@@ -30,8 +30,9 @@ class CreateSupportTicketRequest extends FormRequest
     public const CATEGORY_LABELS = [
         'Project Inquiry' => 'Konsultasi Proyek',
         'Technical Support' => 'Bantuan Teknis',
-        'UI/UX & Design' => 'UI/UX & Desain',
-        'Billing' => 'Penagihan & Pembayaran',
+        'UI/UX & Design' => 'UI/UX dan Desain',
+        'UI/UX & Desain' => 'UI/UX dan Desain',
+        'Billing' => 'Penagihan dan Pembayaran',
         'General' => 'Pertanyaan Umum',
     ];
 

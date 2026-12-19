@@ -15,7 +15,7 @@ class ProjectSeeder extends Seeder
     {
         $projects = [
             [
-                'title' => 'KaryaPay Merchant Portal & Core API',
+                'title' => 'KaryaPay Merchant Portal and Core API',
                 'slug' => 'karyapay-merchant-portal-core-api',
                 'client_name' => 'PT KaryaPay Digital',
                 'category' => 'FinTech',

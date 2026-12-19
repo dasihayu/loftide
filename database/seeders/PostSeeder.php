@@ -59,9 +59,9 @@ HTML,
 <h2>Topologi Queue Dasar</h2>
 <p>Di berbagai deployment klien, kami memisahkan beban kerja berdasarkan toleransi latensi dan profil kegagalannya:</p>
 <ol>
-<li><code>mail-critical</code> — OTP, alert login, dan receipt transaksional (&lt; 2 detik SLA).</li>
-<li><code>webhooks</code> — callback pembayaran dan logistik eksternal dengan exponential backoff.</li>
-<li><code>reports</code> — export PDF/CSV berat yang diisolasi ke worker prioritas rendah.</li>
+<li><code>mail-critical</code>: OTP, alert login, dan receipt transaksional (&lt; 2 detik SLA).</li>
+<li><code>webhooks</code>: callback pembayaran dan logistik eksternal dengan exponential backoff.</li>
+<li><code>reports</code>: export PDF/CSV berat yang diisolasi ke worker prioritas rendah.</li>
 </ol>
 <blockquote><p>Selalu pisahkan panggilan HTTP pihak ketiga dari job domain internal supaya gangguan di upstream tidak membuat aplikasi inti kelaparan.</p></blockquote>
 <p>Setel <code>$tries</code>, <code>$backoff</code>, dan <code>maxExceptions</code> secara eksplisit di setiap job class, jangan bergantung pada default worker global.</p>
@@ -122,7 +122,7 @@ HTML,
             ],
             [
                 'author_id' => $authorId,
-                'title' => 'Retrospektif Engineering & Delivery Loftide Q4',
+                'title' => 'Retrospektif Engineering dan Delivery Loftide Q4',
                 'slug' => 'loftide-q4-engineering-delivery-retrospective',
                 'excerpt' => 'Perbaikan latensi, peluncuran klien, dan upgrade tooling yang dikerjakan tim engineering kami sepanjang kuartal ini.',
                 'content' => <<<'HTML'

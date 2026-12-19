@@ -1,5 +1,5 @@
 <x-layouts.public
-    :title="$project->title . ' — Studi Kasus — Loftide'"
+    :title="$project->title . ' | Studi Kasus | Loftide'"
     :metaDescription="$project->summary ?: 'Studi kasus engineering oleh Loftide Software Studio.'"
     :ogImage="$project->coverImageUrl()"
     ogType="article"

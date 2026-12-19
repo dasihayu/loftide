@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'tagline' => 'Software & Creative Studio',
+    'tagline' => 'Software and Creative Studio',
     'services' => 'Websites • UI/UX • Apps • Visual Design',
     'motto' => 'Turning ideas into digital experiences.',
     'email' => env('LOFTIDE_EMAIL', 'loftides@gmail.com'),

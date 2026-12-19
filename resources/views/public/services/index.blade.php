@@ -1,6 +1,6 @@
 @php
     $seo = $seo ?? [];
-    $seoTitle = $seo['title'] ?? ('Paket & Layanan | ' . $siteSettings->site_name . ' Software Studio');
+    $seoTitle = $seo['title'] ?? ('Paket dan Layanan | ' . $siteSettings->site_name . ' Software Studio');
     $seoDescription = $seo['description'] ?? 'Empat paket Loftide: bantuan tugas dan IT, desain dan brand, aplikasi profesional, serta sewa vendor bulanan. Lingkup jelas, penawaran tertulis sebelum mulai.';
     $seoKeywords = $seo['keywords'] ?? 'jasa pembuatan aplikasi semarang, jasa desain brand, bantuan tugas IT, sewa vendor software house, jasa website perusahaan';
     $whatsappUrl = $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat tentang paket layanan Loftide.');
@@ -48,7 +48,7 @@
         <div class="relative mx-auto max-w-6xl px-4 pt-10 pb-10 sm:px-6 sm:pt-16 sm:pb-14 lg:px-8">
             <div class="max-w-3xl">
                 <p class="font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary-600">
-                    Paket &amp; Layanan
+                    Paket dan Layanan
                 </p>
 
                 <h1 class="mt-4 text-[30px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink sm:text-5xl sm:leading-[1.06]">

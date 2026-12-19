@@ -20,6 +20,7 @@ use App\Http\Middleware\EnsureLiveSupportEnabled;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicSiteController::class, 'home'])->name('home');
+Route::get('/sitemap.xml', [PublicSiteController::class, 'sitemap'])->name('sitemap');
 Route::get('/projects', [PublicSiteController::class, 'projects'])->name('public.projects.index');
 Route::get('/projects/{project:slug}', [PublicSiteController::class, 'showProject'])->name('public.projects.show');
 Route::get('/blog', [PublicSiteController::class, 'blog'])->name('public.blog.index');

@@ -91,13 +91,13 @@ class SiteSetting extends Model
     {
         return [
             'site_name' => 'Loftide',
-            'site_subtitle' => 'Software & Creative Studio',
-            'tagline' => 'Software & Creative Studio',
+            'site_subtitle' => 'Software and Creative Studio',
+            'tagline' => 'Software and Creative Studio',
             'services_line' => 'Website • UI/UX • Aplikasi • Desain Visual',
             'logo_path' => null,
             'favicon_path' => null,
             'og_image_path' => null,
-            'meta_title' => 'Loftide — Software & Creative Studio',
+            'meta_title' => 'Loftide | Software and Creative Studio',
             'meta_description' => 'Loftide adalah software dan creative studio yang fokus pada website, UI/UX, aplikasi, dan desain visual. Kami mengubah ide menjadi pengalaman digital.',
             'meta_keywords' => 'studio software, creative studio, web development, desain ui ux, aplikasi mobile, desain visual',
             'hero_headline' => 'Mengubah ide menjadi pengalaman digital.',
@@ -140,25 +140,25 @@ class SiteSetting extends Model
         return [
             [
                 'num' => '01',
-                'title' => 'Website & Web Platform',
+                'title' => 'Website dan Web Platform',
                 'description' => 'Website marketing yang cepat, CMS custom, platform SaaS multi-tenant, dan API yang andal untuk kebutuhan nyata.',
                 'tags' => ['Laravel', 'Next.js', 'PostgreSQL', 'REST APIs'],
             ],
             [
                 'num' => '02',
-                'title' => 'UI/UX & Design System',
+                'title' => 'UI/UX dan Design System',
                 'description' => 'Riset produk, user flow, prototipe interaktif, dan design system yang jelas, cepat, dan efektif.',
                 'tags' => ['Figma', 'UX Research', 'Prototyping', 'Design Systems'],
             ],
             [
                 'num' => '03',
-                'title' => 'Aplikasi Web & Mobile',
+                'title' => 'Aplikasi Web dan Mobile',
                 'description' => 'Pengembangan aplikasi end-to-end untuk iOS, Android, dashboard operasional, dan portal internal yang andal dipakai setiap hari.',
                 'tags' => ['Flutter', 'React Native', 'TypeScript', 'Realtime'],
             ],
             [
                 'num' => '04',
-                'title' => 'Desain Visual & Brand Identity',
+                'title' => 'Desain Visual dan Brand Identity',
                 'description' => 'Arahan visual, brand guideline, materi digital, dan art direction produk yang membuat kehadiran digital Anda mudah dikenali.',
                 'tags' => ['Brand Systems', 'Art Direction', 'Visual Identity'],
             ],

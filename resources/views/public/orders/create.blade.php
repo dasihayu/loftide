@@ -8,7 +8,7 @@
 @endphp
 
 <x-layouts.public
-    :title="'Ajukan Pesanan — ' . $siteSettings->site_name"
+    :title="'Ajukan Pesanan | ' . $siteSettings->site_name"
     metaDescription="Ceritakan kebutuhan Anda dan pilih paket Loftide. Kami balas dengan lingkup serta penawaran tertulis."
 >
     {{-- Header --}}
@@ -309,7 +309,7 @@
                     <ol class="mt-3 space-y-3 text-sm text-primary-100">
                         <li class="flex items-start gap-2.5">
                             <span class="font-mono text-[11px] font-semibold text-primary-300">01</span>
-                            <span>Langsung dapat kode referensi &amp; halaman status (salinannya dikirim ke email).</span>
+                            <span>Langsung dapat kode referensi dan halaman status (salinannya dikirim ke email).</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <span class="font-mono text-[11px] font-semibold text-primary-300">02</span>

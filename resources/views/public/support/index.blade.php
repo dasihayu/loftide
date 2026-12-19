@@ -4,7 +4,7 @@
 @endphp
 
 <x-layouts.public
-    :title="'Live Support — ' . $siteSettings->site_name"
+    :title="'Live Support | ' . $siteSettings->site_name"
     :metaDescription="'Buka tiket support langsung dengan ' . $siteSettings->site_name . ' hanya dengan email dan nomor telepon. Tanpa perlu akun.'"
 >
     <section class="border-b border-line bg-surface">
@@ -12,7 +12,7 @@
             <div class="inline-flex items-center gap-2 rounded-full border border-line bg-surface-subtle px-3 py-1 font-mono text-[11px] font-medium text-primary">
                 <span class="h-1.5 w-1.5 rounded-full {{ $availableAgentsCount > 0 ? 'bg-success' : 'bg-line-strong' }}"></span>
                 <span>
-                    {{ $availableAgentsCount > 0 ? $availableAgentsCount . ' Support Specialist Online' : 'Tim Dukungan Sedang Offline — Tiket Akan Diantrikan' }}
+                    {{ $availableAgentsCount > 0 ? $availableAgentsCount . ' Support Specialist Online' : 'Tim Dukungan Sedang Offline. Tiket Akan Diantrikan' }}
                 </span>
             </div>
 
@@ -20,7 +20,7 @@
                 Live Support Desk
             </h1>
             <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-                Mulai percakapan real-time dengan tim kami — tanpa daftar atau kata sandi. Cukup masukkan email dan nomor telepon untuk membuka tiket privat.
+                Mulai percakapan real-time dengan tim kami, tanpa daftar atau kata sandi. Cukup masukkan email dan nomor telepon untuk membuka tiket privat.
             </p>
         </div>
     </section>
@@ -71,7 +71,7 @@
                         <ol class="mt-6 space-y-4 border-t border-white/15 pt-6 text-sm text-primary-100">
                             <li class="flex items-start gap-3">
                                 <span class="font-mono text-xs font-semibold text-primary-300">01</span>
-                                <span>Masukkan email, nomor telepon, dan topik — tanpa perlu buat akun.</span>
+                                <span>Masukkan email, nomor telepon, dan topik, tanpa perlu buat akun.</span>
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="font-mono text-xs font-semibold text-primary-300">02</span>
@@ -213,7 +213,7 @@
                                 type="text"
                                 required
                                 value="{{ old('subject') }}"
-                                placeholder="Contoh: Konsultasi desain UI/UX & pengembangan website"
+                                placeholder="Contoh: Konsultasi desain UI/UX dan pengembangan website"
                                 class="mt-1.5 block w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/20"
                             >
                             @error('subject')

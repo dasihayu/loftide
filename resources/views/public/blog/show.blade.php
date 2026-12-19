@@ -1,5 +1,5 @@
 <x-layouts.public
-    :title="($post->meta_title ?: $post->title) . ' — Blog Loftide'"
+    :title="($post->meta_title ?: $post->title) . ' | Blog Loftide'"
     :metaDescription="$post->meta_description ?: ($post->excerpt ?: 'Catatan engineering oleh Loftide Software Studio.')"
     :ogImage="$post->coverImageUrl()"
     ogType="article"

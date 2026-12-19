@@ -54,7 +54,7 @@ class SupportSeeder extends Seeder
             'customer_email' => 'clara@meridian.example.com',
             'customer_phone' => '081234500112',
             'subject' => 'Desain ulang UI/UX dan jadwal aplikasi mobile',
-            'category' => 'UI/UX & Desain',
+            'category' => 'UI/UX dan Desain',
             'status' => TicketStatus::Open,
             'last_message_at' => now()->subMinutes(12),
             'created_at' => now()->subMinutes(14),
@@ -92,7 +92,7 @@ class SupportSeeder extends Seeder
             'ticket_id' => $activeTicket->id,
             'sender_type' => MessageSenderType::Agent,
             'sender_id' => $csOne->id,
-            'body' => 'Hi Reza! Checking this right now — could you confirm if your webhook secret was rotated after yesterday\'s deploy?',
+            'body' => 'Hi Reza! Checking this right now. Could you confirm if your webhook secret was rotated after yesterday\'s deploy?',
             'created_at' => now()->subMinutes(41),
         ]);
         SupportMessage::query()->create([
@@ -108,7 +108,7 @@ class SupportSeeder extends Seeder
             'customer_name' => 'Hendra Gunawan',
             'customer_email' => 'hendra@kargoline.example.com',
             'customer_phone' => '081122334455',
-            'subject' => 'Invoice & billing breakdown for Q4 sprint',
+            'subject' => 'Invoice and billing breakdown for Q4 sprint',
             'category' => 'Billing',
             'status' => TicketStatus::Closed,
             'assigned_to' => $csOne->id,
@@ -204,7 +204,7 @@ class SupportSeeder extends Seeder
             'ticket_id' => $ratedThree->id,
             'sender_type' => MessageSenderType::Agent,
             'sender_id' => $csTwo->id,
-            'body' => 'Checked and renewed the certificate — HTTPS is valid for the next 90 days with auto-renewal verified.',
+            'body' => 'Checked and renewed the certificate. HTTPS is valid for the next 90 days with auto-renewal verified.',
             'created_at' => now()->subDays(6)->addMinutes(6),
         ]);
         SupportRating::query()->create([
