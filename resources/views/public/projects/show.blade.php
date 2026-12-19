@@ -13,7 +13,7 @@
 @endphp
 
 <x-layouts.public
-    :title="$project->title . ' — Studi Kasus — ' . $siteSettings->site_name"
+    :title="$project->title . ' | Studi Kasus | ' . $siteSettings->site_name"
     :metaDescription="$project->summary ?: 'Studi kasus pengembangan aplikasi dan desain digital oleh ' . $siteSettings->site_name . '.'"
     :canonical="$projectUrl"
     :ogImage="$project->coverImageUrl()"

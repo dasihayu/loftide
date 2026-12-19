@@ -1,7 +1,7 @@
 @php
     $blogTitle = $selectedCategory !== ''
-        ? "Artikel {$selectedCategory} — Blog Engineering {$siteSettings->site_name}"
-        : "Blog Engineering & Catatan Produk Digital — {$siteSettings->site_name}";
+        ? "Artikel {$selectedCategory} | Blog Engineering {$siteSettings->site_name}"
+        : "Blog Engineering dan Catatan Produk Digital | {$siteSettings->site_name}";
     $blogSchemas = [
         \App\Support\SeoSchema::breadcrumbs([
             ['name' => 'Beranda', 'url' => route('home')],
@@ -13,13 +13,16 @@
 <x-layouts.public
     :title="$blogTitle"
     metaDescription="Artikel teknis, catatan arsitektur Laravel, desain UI/UX, dan pelajaran pengiriman produk software dari tim engineering Loftide."
-    :canonical="route('public.blog.index')"
+    :canonical="route('public.blog.index', array_filter([
+        'category' => $selectedCategory !== '' ? $selectedCategory : null,
+        'page' => $posts->currentPage() > 1 ? $posts->currentPage() : null,
+    ], static fn ($value) => $value !== null))"
     :schemas="$blogSchemas"
 >
     <section class="border-b border-line bg-surface">
         <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
             <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-4xl">
-                Catatan Lapangan &amp; Arsitektur
+                Catatan Lapangan dan Arsitektur
             </h1>
             <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-ink-muted sm:mt-3 sm:text-base">
                 Pelajaran praktis seputar Laravel, antrean terdistribusi, ketahanan database, dan cara merilis produk software dengan tenang.

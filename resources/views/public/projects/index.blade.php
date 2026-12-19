@@ -1,7 +1,7 @@
 @php
     $projectsTitle = $selectedCategory !== ''
-        ? "Portofolio {$selectedCategory} — Studi Kasus {$siteSettings->site_name}"
-        : "Portofolio & Studi Kasus Aplikasi Web — {$siteSettings->site_name}";
+        ? "Portofolio {$selectedCategory} | Studi Kasus {$siteSettings->site_name}"
+        : "Portofolio dan Studi Kasus Aplikasi Web | {$siteSettings->site_name}";
     $projectsSchemas = [
         \App\Support\SeoSchema::breadcrumbs([
             ['name' => 'Beranda', 'url' => route('home')],
@@ -13,7 +13,10 @@
 <x-layouts.public
     :title="$projectsTitle"
     metaDescription="Jelajahi portofolio website, sistem operasional, API, dan studi kasus pengembangan produk digital bersama tim desain dan engineering Loftide."
-    :canonical="route('public.projects.index')"
+    :canonical="route('public.projects.index', array_filter([
+        'category' => $selectedCategory !== '' ? $selectedCategory : null,
+        'page' => $projects->currentPage() > 1 ? $projects->currentPage() : null,
+    ], static fn ($value) => $value !== null))"
     :schemas="$projectsSchemas"
 >
     <section class="border-b border-line bg-surface">

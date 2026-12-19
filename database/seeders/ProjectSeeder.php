@@ -15,7 +15,7 @@ class ProjectSeeder extends Seeder
     {
         $projects = [
             [
-                'title' => 'KaryaPay Merchant Portal & Core API',
+                'title' => 'KaryaPay Merchant Portal and Core API',
                 'slug' => 'karyapay-merchant-portal-core-api',
                 'client_name' => 'PT KaryaPay Digital',
                 'category' => 'FinTech',
@@ -27,7 +27,7 @@ class ProjectSeeder extends Seeder
 <h2>Yang Kami Bangun Bersama Tim KaryaPay</h2>
 <ul>
 <li><strong>Pemrosesan webhook idempoten:</strong> Antrean Redis dan kunci advisory PostgreSQL memastikan satu transaksi hanya tercatat sekali, bahkan saat gateway mengirim ulang callback berkali-kali.</li>
-<li><strong>Buku besar berpasangan &amp; cek otomatis tiap 5 menit:</strong> Anomali saldo langsung terdeteksi sebelum merchant menyadarinya, sehingga tim finance tidak perlu lembur rekonsiliasi manual.</li>
+<li><strong>Buku besar berpasangan dan cek otomatis tiap 5 menit:</strong> Anomali saldo langsung terdeteksi sebelum merchant menyadarinya, sehingga tim finance tidak perlu lembur rekonsiliasi manual.</li>
 <li><strong>Portal merchant dengan respons di bawah satu detik:</strong> Merchant memantau status settlement dan mengunduh laporan pencairan kapan saja, tanpa harus menghubungi tim CS Anda.</li>
 </ul>
 <blockquote><p>Hasil nyata: SLA settlement 99,98% untuk lebih dari 120.000 transaksi harian, dengan nol selisih rekonsiliasi sejak hari pertama rilis.</p></blockquote>
@@ -54,7 +54,7 @@ HTML,
 <ul>
 <li><strong>Alur booking ringkas dari ponsel:</strong> Pasien memilih dokter dan jadwal hanya dalam beberapa ketukan, menekan angka batal booking hingga <strong>34%</strong>.</li>
 <li><strong>Jadwal dokter real-time lintas zona waktu:</strong> Sistem mencegah jadwal ganda secara otomatis, sehingga admin klinik tidak lagi sibuk menggeser antrean pasien.</li>
-<li><strong>Rekam konsultasi terenkripsi &amp; pelacakan resep:</strong> Dokter menulis resep langsung ke apotek mitra, dan pasien tahu persis kapan obat siap diambil.</li>
+<li><strong>Rekam konsultasi terenkripsi dan pelacakan resep:</strong> Dokter menulis resep langsung ke apotek mitra, dan pasien tahu persis kapan obat siap diambil.</li>
 </ul>
 <blockquote><p>Hasil nyata: Pendaftaran pasien lebih lancar dari ponsel, koordinasi dokter-apotek rapi, dan klinik melayani lebih banyak konsultasi tanpa menambah admin.</p></blockquote>
 HTML,
@@ -105,7 +105,7 @@ HTML,
 <ul>
 <li><strong>Persetujuan berjenjang sesuai pusat biaya:</strong> Setiap pengajuan otomatis masuk ke atasan yang tepat sesuai plafon departemen, tanpa menebak siapa yang harus menandatangani.</li>
 <li><strong>Pencocokan otomatis 3 arah (PO, tanda terima, dan faktur):</strong> Sistem menahan pembayaran lebih atau barang kurang sebelum dana keluar ke vendor.</li>
-<li><strong>Jejak audit permanen &amp; ekspor akuntansi sekali klik:</strong> Tim keuangan menutup pembukuan lebih cepat dengan riwayat persetujuan yang siap diaudit kapan saja.</li>
+<li><strong>Jejak audit permanen dan ekspor akuntansi sekali klik:</strong> Tim keuangan menutup pembukuan lebih cepat dengan riwayat persetujuan yang siap diaudit kapan saja.</li>
 </ul>
 <blockquote><p>Hasil nyata: 14 cabang bekerja di satu sumber data yang sama, memangkas proses persetujuan manual dan menutup celah kebocoran anggaran.</p></blockquote>
 HTML,

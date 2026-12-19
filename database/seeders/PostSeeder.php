@@ -30,7 +30,7 @@ class PostSeeder extends Seeder
 <ul>
 <li><strong>Idempotency key yang konsisten:</strong> Periksa ID eksternal sebelum mengubah saldo, sehingga callback berulang tidak pernah memicu pencatatan ganda.</li>
 <li><strong>Tabel transactional outbox:</strong> Simpan event dalam transaksi database yang sama dengan ledger, supaya notifikasi ke layanan lain selalu cocok dengan saldo asli.</li>
-<li><strong>Migrasi expand-and-contract:</strong> Tambah kolom baru dulu, migrasi data bertahap, baru hapus kolom lama — rilis jalan terus tanpa mengunci tabel transaksi Anda.</li>
+<li><strong>Migrasi expand-and-contract:</strong> Tambah kolom baru dulu, migrasi data bertahap, baru hapus kolom lama, rilis jalan terus tanpa mengunci tabel transaksi Anda.</li>
 </ul>
 <blockquote><p>Uji sederhananya begini: kalau consumer webhook Anda tidak aman saat menerima payload yang sama 10 kali berturut-turut, sistem itu belum siap menangani uang sungguhan.</p></blockquote>
 <h3>Pola Ledger Idempoten di Laravel</h3>
@@ -40,7 +40,7 @@ class PostSeeder extends Seeder
         LedgerEntry::recordSettlement($payload);
     }
 });</code></pre>
-<p>Tambahkan cek rekonsiliasi otomatis setiap 5 menit dan alert dead-letter queue. Dengan begitu, tim Anda menangkap selisih dalam hitungan menit — jauh sebelum merchant sempat mengirim tiket komplain.</p>
+<p>Tambahkan cek rekonsiliasi otomatis setiap 5 menit dan alert dead-letter queue. Dengan begitu, tim Anda menangkap selisih dalam hitungan menit, jauh sebelum merchant sempat mengirim tiket komplain.</p>
 HTML,
                 'category' => 'Arsitektur',
                 'tags' => ['Laravel', 'PostgreSQL', 'FinTech', 'Reliability'],
@@ -61,9 +61,9 @@ HTML,
 <h2>Topologi 3 Jalur yang Teruji di Produksi</h2>
 <p>Pisahkan supervisor Laravel Horizon Anda menjadi tiga jalur terpisah agar gangguan di satu tempat tidak merembet ke fitur inti:</p>
 <ol>
-<li><code>mail-critical</code> — OTP, alert keamanan, dan bukti bayar. Pengguna sedang menatap layar menunggu ini, jadi jaga SLA di bawah 2 detik.</li>
-<li><code>webhooks</code> — Callback pembayaran dan ekspedisi pihak ketiga, lengkap dengan jeda ulang bertahap saat server mitra sedang lambat.</li>
-<li><code>reports</code> — Export PDF dan CSV berukuran besar di worker prioritas rendah, agar tidak pernah menyandera transaksi pengguna lain.</li>
+<li><code>mail-critical</code>: OTP, alert keamanan, dan bukti bayar. Pengguna sedang menatap layar menunggu ini, jadi jaga SLA di bawah 2 detik.</li>
+<li><code>webhooks</code>: Callback pembayaran dan ekspedisi pihak ketiga, lengkap dengan jeda ulang bertahap saat server mitra sedang lambat.</li>
+<li><code>reports</code>: Export PDF dan CSV berukuran besar di worker prioritas rendah, agar tidak pernah menyandera transaksi pengguna lain.</li>
 </ol>
 <blockquote><p>Aturan emasnya: pisahkan panggilan HTTP ke layanan luar dari job inti aplikasi Anda. Saat API pihak ketiga melambat, produk Anda tetap responsif.</p></blockquote>
 <p>Terakhir, tulis <code>$tries</code>, <code>$backoff</code>, dan <code>maxExceptions</code> secara eksplisit di setiap kelas job. Jangan biarkan satu konfigurasi global menentukan nasib semua proses penting bisnis Anda.</p>
@@ -71,7 +71,7 @@ HTML,
                 'category' => 'Engineering',
                 'tags' => ['Laravel', 'Redis', 'Queues', 'DevOps'],
                 'cover_image' => null,
-                'meta_title' => 'Topologi Queue Laravel & Horizon untuk Produksi | Loftide',
+                'meta_title' => 'Topologi Queue Laravel dan Horizon untuk Produksi | Loftide',
                 'meta_description' => 'Cara memisahkan queue Laravel Horizon agar export berat dan webhook lambat tidak menunda OTP atau email transaksional pengguna Anda.',
                 'status' => PostStatus::Published,
                 'published_at' => now()->subDays(6),
@@ -80,7 +80,7 @@ HTML,
                 'author_id' => $authorId,
                 'title' => 'Kenapa Tim Produk Anda Sebaiknya Mulai dari Monolith Modular, Bukan Microservices',
                 'slug' => 'why-we-default-to-monolithic-modular-architectures-first',
-                'excerpt' => 'Sebagian besar tim berkembang tidak terhambat oleh batas server — melainkan waktu yang habis untuk mengurus belasan repo. Ini cara merilis 2x lebih cepat dengan batas domain tetap rapi.',
+                'excerpt' => 'Sebagian besar tim berkembang tidak terhambat oleh batas server, melainkan waktu yang habis untuk mengurus belasan repo. Ini cara merilis 2x lebih cepat dengan batas domain tetap rapi.',
                 'content' => <<<'HTML'
 <p>Banyak tim teknologi memecah aplikasi menjadi microservices terlalu cepat, padahal pengguna aktif mereka masih bisa dilayani satu server dengan santai.</p>
 <p>Akibatnya langsung terasa: satu perubahan fitur kecil butuh 4 pull request, koordinasi deploy yang melelahkan, dan debugging lintas jaringan yang menghabiskan akhir pekan.</p>
@@ -92,7 +92,7 @@ HTML,
 <li><strong>Penjaga otomatis di CI:</strong> Architecture test langsung menolak pull request yang melanggar batas namespace sebelum kode sempat masuk branch utama.</li>
 </ul>
 <blockquote><p>Tujuan arsitektur bukan terlihat canggih di papan tulis, melainkan membuat tim Anda tetap cepat merilis fitur di tahun kedua dan ketiga.</p></blockquote>
-<p>Dengan pondasi ini, tim Anda bisa merilis dua kali lebih cepat hari ini — dan tetap mudah memecah bagian tertentu jadi service terpisah nanti, tepat ketika data trafik benar-benar membutuhkannya.</p>
+<p>Dengan pondasi ini, tim Anda bisa merilis dua kali lebih cepat hari ini, dan tetap mudah memecah bagian tertentu jadi service terpisah nanti, tepat ketika data trafik benar-benar membutuhkannya.</p>
 HTML,
                 'category' => 'Arsitektur',
                 'tags' => ['Architecture', 'Domain Design', 'Engineering'],
@@ -114,7 +114,7 @@ HTML,
 <ul>
 <li><strong>Baris invoice yang tidak bisa diubah:</strong> Simpan snapshot harga dan tarif pajak saat tagihan terbit, sehingga perubahan paket di masa depan tidak merusak laporan keuangan lama.</li>
 <li><strong>Hitung proration yang pasti:</strong> Saat klien menambah pengguna di hari ke-17, sistem menghitung selisih tagihan secara konsisten sampai rupiah terakhir.</li>
-<li><strong>Masa tenggang &amp; penagihan ulang otomatis:</strong> Beri pengingat ramah saat kartu gagal terdebit, tanpa langsung memutus akses kerja tim klien secara mendadak.</li>
+<li><strong>Masa tenggang dan penagihan ulang otomatis:</strong> Beri pengingat ramah saat kartu gagal terdebit, tanpa langsung memutus akses kerja tim klien secara mendadak.</li>
 </ul>
 HTML,
                 'category' => 'Product',
@@ -129,7 +129,7 @@ HTML,
                 'author_id' => $authorId,
                 'title' => 'Laporan Lapangan Q4: 120 Ribu Transaksi Harian, Drop-Off Turun 34%, dan Upgrade Stack Kami',
                 'slug' => 'loftide-q4-engineering-delivery-retrospective',
-                'excerpt' => 'Bukan sekadar daftar rilis — ini angka nyata yang dicapai klien kami sepanjang Q4 dan standar baru yang kini Anda dapatkan di setiap proyek Loftide.',
+                'excerpt' => 'Bukan sekadar daftar rilis, ini angka nyata yang dicapai klien kami sepanjang Q4 dan standar baru yang kini Anda dapatkan di setiap proyek Loftide.',
                 'content' => <<<'HTML'
 <p>Setiap akhir kuartal, kami meninjau satu hal penting: seberapa besar dampak nyata yang dirasakan pengguna dari kode yang kami kirim ke produksi.</p>
 <p>Berikut rangkuman pencapaian klien dan peningkatan standar kerja di <strong>Loftide</strong> sepanjang kuartal ini.</p>
@@ -137,14 +137,14 @@ HTML,
 <ul>
 <li><strong>KaryaPay Core API:</strong> Menangani <code>120.000+</code> transaksi setiap hari dengan SLA 99,98% dan nol selisih settlement di puncak gajian.</li>
 <li><strong>MedLink Telehealth:</strong> Redesign alur booking mobile berhasil memangkas pasien yang batal mendaftar sebesar <strong>34%</strong>.</li>
-<li><strong>Standar Starter Stack Baru:</strong> Setiap proyek baru kini langsung berjalan di Laravel 13, Tailwind CSS v4, serta pagar otomatis Pint dan PHPUnit — artinya rilis lebih cepat dengan risiko regresi jauh lebih rendah.</li>
+<li><strong>Standar Starter Stack Baru:</strong> Setiap proyek baru kini langsung berjalan di Laravel 13, Tailwind CSS v4, serta pagar otomatis Pint dan PHPUnit, artinya rilis lebih cepat dengan risiko regresi jauh lebih rendah.</li>
 </ul>
 <blockquote><p>Standar yang lebih rapi di dapur kami berarti waktu rilis yang lebih singkat dan aplikasi yang lebih tenang untuk bisnis Anda.</p></blockquote>
 HTML,
                 'category' => 'Perusahaan',
                 'tags' => ['Loftide', 'Retrospective', 'Delivery'],
                 'cover_image' => null,
-                'meta_title' => 'Laporan Lapangan & Retrospektif Q4 | Loftide',
+                'meta_title' => 'Laporan Lapangan dan Retrospektif Q4 | Loftide',
                 'meta_description' => 'Hasil nyata proyek klien Loftide di Q4: 120 ribu transaksi harian tanpa selisih, drop-off turun 34%, dan standar starter stack terbaru.',
                 'status' => PostStatus::Scheduled,
                 'published_at' => now()->addDays(4),

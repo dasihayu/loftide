@@ -17,7 +17,7 @@ class ExampleTest extends TestCase
         $response
             ->assertOk()
             ->assertSee('Loftide')
-            ->assertSee('Software & Creative Studio')
+            ->assertSee('Software and Creative Studio')
             ->assertSee('Mengubah ide menjadi pengalaman digital.')
             ->assertSee('Mulai Proyek')
             ->assertSee(config('loftide.location'))

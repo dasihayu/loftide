@@ -23,7 +23,7 @@ class FaqSeeder extends Seeder
             ],
             [
                 'question' => 'Bagaimana kalau brief saya belum lengkap?',
-                'answer' => 'Tidak masalah. Tulis saja apa yang ada di kepala Anda saat ini — tim kami akan membantu memecah prioritas, merapikan alur, dan menyusun lingkup kerja yang realistis lewat sesi diskusi singkat.',
+                'answer' => 'Tidak masalah. Tulis saja apa yang ada di kepala Anda saat ini, tim kami akan membantu memecah prioritas, merapikan alur, dan menyusun lingkup kerja yang realistis lewat sesi diskusi singkat.',
             ],
             [
                 'question' => 'Bagaimana skema pembayarannya?',
@@ -35,11 +35,11 @@ class FaqSeeder extends Seeder
             ],
             [
                 'question' => 'Berapa kali saya bisa meminta revisi?',
-                'answer' => 'Paket Desain & Brand sudah mencakup 2 putaran revisi terarah. Untuk Aplikasi Profesional, jumlah revisi tertuang jelas di penawaran dan Anda langsung mendapat garansi perbaikan bug selama 30 hari setelah serah terima.',
+                'answer' => 'Paket Desain dan Brand sudah mencakup 2 putaran revisi terarah. Untuk Aplikasi Profesional, jumlah revisi tertuang jelas di penawaran dan Anda langsung mendapat garansi perbaikan bug selama 30 hari setelah serah terima.',
             ],
             [
                 'question' => 'Bagaimana jika kebutuhan saya berubah di tengah proyek?',
-                'answer' => 'Perubahan di luar lingkup awal tetap bisa kami kerjakan sebagai penawaran tambahan yang terpisah. Anda selalu mendapat rincian dampak biaya dan jadwal terlebih dahulu — tidak ada yang dikerjakan tanpa persetujuan Anda.',
+                'answer' => 'Perubahan di luar lingkup awal tetap bisa kami kerjakan sebagai penawaran tambahan yang terpisah. Anda selalu mendapat rincian dampak biaya dan jadwal terlebih dahulu, tidak ada yang dikerjakan tanpa persetujuan Anda.',
             ],
             [
                 'question' => 'Apakah ide dan data bisnis saya terjamin kerahasiaannya?',

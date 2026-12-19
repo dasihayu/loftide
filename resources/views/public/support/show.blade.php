@@ -3,7 +3,7 @@
 @endphp
 
 <x-layouts.public
-    :title="$ticket->ticket_code . ' — Live Support — ' . $siteSettings->site_name"
+    :title="$ticket->ticket_code . ' | Live Support | ' . $siteSettings->site_name"
     :metaDescription="'Sesi dukungan langsung ' . $ticket->ticket_code . ' dengan ' . $siteSettings->site_name"
     :noindex="true"
 >
@@ -217,7 +217,7 @@
                             </button>
                         @endfor
                         <span data-rating-label class="ml-2 font-mono text-xs font-semibold text-primary">
-                            5 / 5 — Luar biasa
+                            5 / 5: Luar biasa
                         </span>
                     </div>
 
@@ -243,7 +243,7 @@
                         type="submit"
                         class="btn-sweep btn-sweep-primary inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium"
                     >
-                        <span>Kirim Penilaian &amp; Tutup Tiket</span>
+                        <span>Kirim Penilaian dan Tutup Tiket</span>
                         <x-icon.arrow class="btn-arrow" />
                     </button>
                 </form>
@@ -256,7 +256,7 @@
                         <p class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary">
                             <span>Nilai {{ $ticket->rating->score }}/5</span>
                             <i class="fa-solid fa-star text-xs" aria-hidden="true"></i>
-                            <span>&mdash; Terima kasih atas masukan Anda!</span>
+                            <span>Terima kasih atas masukan Anda!</span>
                         </p>
                         @if (is_array($ticket->rating->tags) && count($ticket->rating->tags) > 0)
                             <div class="flex flex-wrap gap-1.5">
