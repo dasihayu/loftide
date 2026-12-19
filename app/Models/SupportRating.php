@@ -44,7 +44,7 @@ class SupportRating extends Model
         'Clear Solution' => 'Solusi Jelas',
         'Friendly' => 'Ramah',
         'Knowledgeable' => 'Menguasai Materi',
-        'Patient' => 'Sabar & Telaten',
+        'Patient' => 'Sabar dan Telaten',
     ];
 
     /**

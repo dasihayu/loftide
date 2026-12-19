@@ -499,7 +499,7 @@
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
             <div data-reveal="left" class="lg:col-span-4">
                 <h2 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-                    Catatan lapangan dari tim desain &amp; engineering kami.
+                    Catatan lapangan dari tim desain dan engineering kami.
                 </h2>
                 <p class="mt-3 text-sm leading-relaxed text-ink-muted">
                     Proses kerja, keputusan teknis, dan pelajaran dari proyek yang sedang atau sudah kami kerjakan.
@@ -591,7 +591,7 @@
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="font-mono text-xs font-semibold text-primary-300">02</span>
-                                <span class="text-primary-100">Proposal desain &amp; arsitektur yang jelas dengan target tahap.</span>
+                                <span class="text-primary-100">Proposal desain dan arsitektur yang jelas dengan target tahap.</span>
                             </li>
                             <li class="flex items-start gap-3">
                                 <span class="font-mono text-xs font-semibold text-primary-300">03</span>

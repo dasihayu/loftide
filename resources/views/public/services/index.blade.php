@@ -1,6 +1,6 @@
 @php
     $seo = $seo ?? [];
-    $seoTitle = $seo['title'] ?? ('Paket & Layanan | ' . $siteSettings->site_name . ' Software Studio');
+    $seoTitle = $seo['title'] ?? ('Paket dan Layanan | ' . $siteSettings->site_name . ' Software Studio');
     $seoDescription = $seo['description'] ?? 'Empat paket Loftide: bantuan tugas dan IT, desain dan brand, aplikasi profesional, serta sewa vendor bulanan. Lingkup jelas, penawaran tertulis sebelum mulai.';
     $seoKeywords = $seo['keywords'] ?? 'jasa pembuatan aplikasi semarang, jasa desain brand, bantuan tugas IT, sewa vendor software house, jasa website perusahaan';
     $whatsappUrl = $siteSettings->whatsappUrl('Halo tim Loftide, saya ingin tanya cepat tentang paket layanan Loftide.');
@@ -43,7 +43,7 @@
         \App\Support\SeoSchema::servicesList($packages, $siteSettings),
         \App\Support\SeoSchema::breadcrumbs([
             ['name' => 'Beranda', 'url' => route('home')],
-            ['name' => 'Paket & Layanan', 'url' => route('public.services.index')],
+            ['name' => 'Paket dan Layanan', 'url' => route('public.services.index')],
         ]),
     ];
 @endphp

@@ -13,7 +13,7 @@
         \App\Support\SeoSchema::service($package, $siteSettings, $packageUrl),
         \App\Support\SeoSchema::breadcrumbs([
             ['name' => 'Beranda', 'url' => route('home')],
-            ['name' => 'Paket & Layanan', 'url' => route('public.services.index')],
+            ['name' => 'Paket dan Layanan', 'url' => route('public.services.index')],
             ['name' => $package['label'], 'url' => $packageUrl],
         ]),
     ];

@@ -16,8 +16,8 @@ enum ServicePackage: string
     public function label(): string
     {
         return match ($this) {
-            self::BantuanTugas => 'Bantuan & Tugas',
-            self::DesainBrand => 'Desain & Brand',
+            self::BantuanTugas => 'Bantuan dan Tugas',
+            self::DesainBrand => 'Desain dan Brand',
             self::AplikasiProfesional => 'Aplikasi Profesional',
             self::Vendor => 'Sewa sebagai Vendor',
             self::BelumYakin => 'Belum yakin, mohon arahan',

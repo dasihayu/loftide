@@ -62,8 +62,8 @@ class SeoTest extends TestCase
             ->assertSee('User-agent: *', false)
             ->assertSee('Disallow: /dashboard', false)
             ->assertSee('Disallow: /login', false)
-            ->assertSee('Disallow: /pesanan/', false)
-            ->assertSee('Disallow: /support/chat/', false)
+            ->assertDontSee('Disallow: /pesanan/', false)
+            ->assertDontSee('Disallow: /support/chat/', false)
             ->assertSee('Sitemap: '.route('sitemap'), false);
     }
 
@@ -131,9 +131,11 @@ class SeoTest extends TestCase
             ->assertOk()
             ->assertSee('<link rel="canonical" href="'.route('public.orders.create').'">', false);
 
-        $this->get(route('public.projects.index', ['category' => 'FinTech']))
+        $canonical = route('public.projects.index', ['category' => 'FinTech', 'page' => 2]);
+
+        $this->get($canonical.'&utm_source=newsletter')
             ->assertOk()
-            ->assertSee('<link rel="canonical" href="'.route('public.projects.index').'">', false);
+            ->assertSee('<link rel="canonical" href="'.e($canonical).'">', false);
     }
 
     public function test_private_token_pages_and_login_are_marked_noindex(): void

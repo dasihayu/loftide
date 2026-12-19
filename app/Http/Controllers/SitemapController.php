@@ -130,8 +130,6 @@ class SitemapController extends Controller
             'User-agent: *',
             'Disallow: /dashboard',
             'Disallow: /login',
-            'Disallow: /pesanan/',
-            'Disallow: /support/chat/',
             '',
             'Sitemap: '.route('sitemap'),
             '',

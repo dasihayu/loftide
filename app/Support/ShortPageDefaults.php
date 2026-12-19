@@ -18,7 +18,7 @@ class ShortPageDefaults
             'storefront-emerald' => [
                 'id' => 'storefront-emerald',
                 'name' => 'Storefront Mint',
-                'tagline' => 'Optimal untuk katalog & produk digital',
+                'tagline' => 'Optimal untuk katalog dan produk digital',
                 'mode' => 'light',
                 'fontFamily' => 'jakarta',
                 'layoutStyle' => 'storefront',
@@ -154,7 +154,7 @@ class ShortPageDefaults
             'editorial-serif' => [
                 'id' => 'editorial-serif',
                 'name' => 'Atelier Serif',
-                'tagline' => 'Estetika majalah & brand premium',
+                'tagline' => 'Estetika majalah dan brand premium',
                 'mode' => 'light',
                 'fontFamily' => 'playfair',
                 'layoutStyle' => 'floating',
@@ -285,7 +285,7 @@ class ShortPageDefaults
                         'type' => 'announcement',
                         'eyebrow' => 'PROMO RESMI LOFTIDE',
                         'title' => 'Diskon hingga 50% untuk Paket Produk Digital Loftide',
-                        'description' => 'Berlaku minggu ini — akses instan langsung aktif setelah pembayaran terkonfirmasi.',
+                        'description' => 'Berlaku minggu ini. Akses instan langsung aktif setelah pembayaran terkonfirmasi.',
                         'tag' => 'Terbatas',
                         'ctaLabel' => 'Buka Halaman Promo',
                         'url' => '/promo',
@@ -304,13 +304,13 @@ class ShortPageDefaults
                         'id' => 'home-sec-links',
                         'type' => 'section_header',
                         'title' => 'Tautan Resmi Loftide',
-                        'subtitle' => 'Akses cepat ke halaman & campaign aktif kami',
+                        'subtitle' => 'Akses cepat ke halaman dan campaign aktif kami',
                         'align' => 'left',
                     ],
                     [
                         'id' => 'home-l1',
                         'type' => 'link',
-                        'title' => 'Promo & Bundling Spesial Loftide',
+                        'title' => 'Promo dan Bundling Spesial Loftide',
                         'subtitle' => 'Halaman penawaran khusus dengan harga bundling hemat',
                         'url' => '/promo',
                         'icon' => 'sparkles',
@@ -321,7 +321,7 @@ class ShortPageDefaults
                         'id' => 'home-l2',
                         'type' => 'link',
                         'title' => 'Katalog Produk Lengkap Loftide',
-                        'subtitle' => 'Lihat seluruh produk digital, template & layanan resmi',
+                        'subtitle' => 'Lihat seluruh produk digital, template dan layanan resmi',
                         'url' => '/produk',
                         'icon' => 'shopping-bag',
                         'badge' => '',
@@ -330,7 +330,7 @@ class ShortPageDefaults
                     [
                         'id' => 'home-l3',
                         'type' => 'link',
-                        'title' => 'Loftide New Release & Early Access',
+                        'title' => 'Loftide New Release and Early Access',
                         'subtitle' => 'Daftar lebih awal untuk fitur dan produk terbaru Loftide',
                         'url' => '/launch',
                         'icon' => 'code',
@@ -341,7 +341,7 @@ class ShortPageDefaults
                         'id' => 'home-sec-prod',
                         'type' => 'section_header',
                         'title' => 'Produk Unggulan Loftide',
-                        'subtitle' => 'Klik produk untuk melihat detail, fitur & cara pemesanan',
+                        'subtitle' => 'Klik produk untuk melihat detail, fitur dan cara pemesanan',
                         'align' => 'left',
                     ],
                     [
@@ -364,12 +364,12 @@ class ShortPageDefaults
                     [
                         'id' => 'home-div',
                         'type' => 'divider',
-                        'label' => 'Update & Bantuan',
+                        'label' => 'Update dan Bantuan',
                     ],
                     [
                         'id' => 'home-video',
                         'type' => 'video_embed',
-                        'title' => 'Mengenal Ekosistem & Produk Loftide dalam 3 Menit',
+                        'title' => 'Mengenal Ekosistem dan Produk Loftide dalam 3 Menit',
                         'caption' => 'Ringkasan cara kerja dan manfaat produk Loftide untuk kebutuhanmu',
                         'thumbnail' => '/images/short-demo/prod-class.svg',
                         'duration' => '03:15',
@@ -378,7 +378,7 @@ class ShortPageDefaults
                     [
                         'id' => 'home-newsletter',
                         'type' => 'newsletter',
-                        'title' => 'Dapatkan Info Promo & Rilis Terbaru Loftide',
+                        'title' => 'Dapatkan Info Promo dan Rilis Terbaru Loftide',
                         'description' => 'Masukkan email kamu untuk mendapatkan voucher khusus dan kabar rilis produk terbaru langsung dari tim Loftide.',
                         'placeholder' => 'nama@email.com',
                         'buttonLabel' => 'Daftar',
@@ -401,14 +401,14 @@ class ShortPageDefaults
                     ],
                 ],
                 'seo' => [
-                    'title' => 'Loftide — Official Links & Products',
+                    'title' => 'Loftide | Official Links and Products',
                     'description' => 'Halaman tautan resmi, katalog produk, dan promo terbaru dari Loftide.',
                 ],
             ]);
 
             ShortPage::query()->create([
                 'slug' => 'promo',
-                'title' => 'Promo & Bundling Spesial',
+                'title' => 'Promo dan Bundling Spesial',
                 'is_home' => false,
                 'is_published' => true,
                 'show_branding' => true,
@@ -416,7 +416,7 @@ class ShortPageDefaults
                     'name' => 'Loftide Promo',
                     'handle' => '@loftide / promo',
                     'roleTag' => 'Limited Offer',
-                    'bio' => 'Penawaran spesial & paket bundling resmi dari Loftide. Kuota harga promo terbatas selama periode campaign berlangsung.',
+                    'bio' => 'Penawaran spesial dan paket bundling resmi dari Loftide. Kuota harga promo terbatas selama periode campaign berlangsung.',
                     'banner' => '/images/short-demo/banner-loftide-promo.svg',
                     'stats' => [],
                 ]),
@@ -449,7 +449,7 @@ class ShortPageDefaults
                     ],
                 ],
                 'seo' => [
-                    'title' => 'Promo & Bundling Spesial — Loftide',
+                    'title' => 'Promo dan Bundling Spesial | Loftide',
                     'description' => 'Penawaran terbatas dan harga bundling resmi produk-produk Loftide.',
                 ],
             ]);
@@ -496,7 +496,7 @@ class ShortPageDefaults
                     ],
                 ],
                 'seo' => [
-                    'title' => 'Loftide New Release & Early Access',
+                    'title' => 'Loftide New Release and Early Access',
                     'description' => 'Rilis terbaru dan akses awal produk dari ekosistem Loftide.',
                 ],
             ]);
@@ -511,8 +511,8 @@ class ShortPageDefaults
         return [
             [
                 'slug' => 'loftide-pro-suite',
-                'title' => 'Loftide Workspace & Brand Kit Pro',
-                'subtitle' => 'Paket lengkap template operasional, aset desain & SOP digital Loftide',
+                'title' => 'Loftide Workspace and Brand Kit Pro',
+                'subtitle' => 'Paket lengkap template operasional, aset desain dan SOP digital Loftide',
                 'category' => 'Digital Product',
                 'price' => 199000,
                 'original_price' => 399000,
@@ -522,10 +522,10 @@ class ShortPageDefaults
                 'stock_left' => 6,
                 'sold_count' => 1240,
                 'rating' => 4.9,
-                'description' => 'Koleksi lengkap resource & template resmi Loftide untuk mempercepat workflow bisnis, branding, dan peluncuran produk digital secara terstruktur.',
+                'description' => 'Koleksi lengkap resource dan template resmi Loftide untuk mempercepat workflow bisnis, branding, dan peluncuran produk digital secara terstruktur.',
                 'highlights' => [
                     'Akses instan langsung dari ekosistem Loftide',
-                    'Termasuk dokumentasi penggunaan & video panduan',
+                    'Termasuk dokumentasi penggunaan dan video panduan',
                     'Update berkala gratis tanpa biaya tambahan',
                 ],
                 'delivery_url' => 'https://loftide.com',
@@ -535,7 +535,7 @@ class ShortPageDefaults
             [
                 'slug' => 'loftide-starter-pack',
                 'title' => 'Loftide Starter Kit (Gratis)',
-                'subtitle' => 'Checklist & template dasar siap pakai dari tim Loftide',
+                'subtitle' => 'Checklist dan template dasar siap pakai dari tim Loftide',
                 'category' => 'Template',
                 'price' => 0,
                 'original_price' => null,
@@ -545,7 +545,7 @@ class ShortPageDefaults
                 'stock_left' => null,
                 'sold_count' => 3420,
                 'rating' => 5.0,
-                'description' => 'Mulai rapiin alur kerja dan perencanaan produk kamu dengan starter kit resmi dari Loftide — 100% gratis tanpa syarat.',
+                'description' => 'Mulai rapiin alur kerja dan perencanaan produk kamu dengan starter kit resmi dari Loftide. 100% gratis tanpa syarat.',
                 'highlights' => [
                     'Siap duplikasi dalam 1 klik',
                     'Format fleksibel untuk tim kecil maupun personal',
@@ -557,8 +557,8 @@ class ShortPageDefaults
             ],
             [
                 'slug' => 'loftide-growth-tracker',
-                'title' => 'Loftide Business & Cashflow Tracker',
-                'subtitle' => 'Rekap penjualan, margin & target bulanan otomatis',
+                'title' => 'Loftide Business and Cashflow Tracker',
+                'subtitle' => 'Rekap penjualan, margin dan target bulanan otomatis',
                 'category' => 'Template',
                 'price' => 119000,
                 'original_price' => 219000,
@@ -571,7 +571,7 @@ class ShortPageDefaults
                 'description' => 'Dashboard pencatatan performa penjualan, arus kas, dan laporan bulanan otomatis dalam format Rupiah (IDR) yang mudah dipantau setiap hari.',
                 'highlights' => [
                     'Grafik tren 12 bulan otomatis',
-                    'Kompatibel dengan Google Sheets & Microsoft Excel',
+                    'Kompatibel dengan Google Sheets dan Microsoft Excel',
                     'Bonus panduan baca laporan keuangan praktis',
                 ],
                 'delivery_url' => 'https://loftide.com',
@@ -594,7 +594,7 @@ class ShortPageDefaults
                 'description' => 'Pelajari strategi riset, pembuatan produk, hingga optimalisasi halaman penjualan agar konversi terus bertumbuh secara konsisten.',
                 'highlights' => [
                     'Akses video HD selamanya',
-                    'Studi kasus nyata & worksheet siap pakai',
+                    'Studi kasus nyata dan worksheet siap pakai',
                     'Grup diskusi komunitas Loftide',
                 ],
                 'delivery_url' => 'https://loftide.com',
@@ -604,7 +604,7 @@ class ShortPageDefaults
             [
                 'slug' => 'loftide-consultation',
                 'title' => 'Sesi Konsultasi 1-on-1 bersama Tim Loftide',
-                'subtitle' => 'Bedah kebutuhan produk, sistem & strategi digital (60 Menit)',
+                'subtitle' => 'Bedah kebutuhan produk, sistem dan strategi digital (60 Menit)',
                 'category' => '1:1 Session',
                 'price' => 350000,
                 'original_price' => 500000,

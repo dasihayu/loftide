@@ -53,7 +53,7 @@ class SupportSeeder extends Seeder
             'customer_name' => 'Clara Wijaya',
             'customer_email' => 'clara@meridian.example.com',
             'customer_phone' => '081234500112',
-            'subject' => 'Estimasi redesign UI/UX & aplikasi booking Flutter',
+            'subject' => 'Estimasi redesign UI/UX dan aplikasi booking Flutter',
             'category' => 'UI/UX & Design',
             'status' => TicketStatus::Open,
             'last_message_at' => now()->subMinutes(12),
@@ -92,7 +92,7 @@ class SupportSeeder extends Seeder
             'ticket_id' => $activeTicket->id,
             'sender_type' => MessageSenderType::Agent,
             'sender_id' => $csOne->id,
-            'body' => 'Halo Reza, saya langsung cek sekarang. Boleh konfirmasi sebentar — apakah webhook secret di staging sempat diganti setelah deploy kemarin?',
+            'body' => 'Halo Reza, saya langsung cek sekarang. Boleh konfirmasi sebentar, apakah webhook secret di staging sempat diganti setelah deploy kemarin?',
             'created_at' => now()->subMinutes(41),
         ]);
         SupportMessage::query()->create([
@@ -146,7 +146,7 @@ class SupportSeeder extends Seeder
             'customer_name' => 'Sarah Lim',
             'customer_email' => 'sarah@solstice.example.com',
             'customer_phone' => '081567890123',
-            'subject' => 'Estimasi identitas brand & website company profile',
+            'subject' => 'Estimasi identitas brand dan website company profile',
             'category' => 'Project Inquiry',
             'status' => TicketStatus::Closed,
             'assigned_to' => $csTwo->id,

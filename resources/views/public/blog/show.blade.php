@@ -14,7 +14,7 @@
 @endphp
 
 <x-layouts.public
-    :title="$post->meta_title ?: ($post->title . ' — Blog ' . $siteSettings->site_name)"
+    :title="$post->meta_title ?: ($post->title . ' | Blog ' . $siteSettings->site_name)"
     :metaDescription="$post->meta_description ?: ($post->excerpt ?: 'Catatan engineering oleh ' . $siteSettings->site_name . '.')"
     :canonical="$postUrl"
     :ogImage="$post->coverImageUrl()"

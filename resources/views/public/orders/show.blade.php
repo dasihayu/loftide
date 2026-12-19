@@ -20,7 +20,7 @@
 @endphp
 
 <x-layouts.public
-    :title="'Status Pesanan ' . $order->reference_code . ' — ' . $siteSettings->site_name"
+    :title="'Status Pesanan ' . $order->reference_code . ' | ' . $siteSettings->site_name"
     metaDescription="Pantau status pesanan Loftide dengan kode referensi Anda."
     :noindex="true"
 >
